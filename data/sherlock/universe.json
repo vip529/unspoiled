@@ -1,0 +1,3081 @@
+{
+  "characters": [
+    {
+      "id": "sherlock-holmes",
+      "name": "Sherlock Holmes",
+      "aliases": [
+        "Holmes",
+        "Mr. Sherlock Holmes",
+        "Altamont",
+        "Sigerson"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "Meets Watson in a hospital chemical laboratory and instantly deduces that he has served in Afghanistan."
+        },
+        {
+          "unlockUnit": 4,
+          "text": "Shares 221B Baker Street with Watson; his knowledge is oddly specialized in chemistry, anatomy, sensational crime and the violin."
+        },
+        {
+          "unlockUnit": 5,
+          "text": "Explains that he is a consulting detective who solves cases for Scotland Yard and private clients."
+        },
+        {
+          "unlockUnit": 148,
+          "text": "Describes Professor Moriarty as the hidden organizer of London crime."
+        },
+        {
+          "unlockUnit": 149,
+          "text": "Admits that Moriarty is his intellectual equal."
+        },
+        {
+          "unlockUnit": 151,
+          "text": "Apparently falls with Moriarty at Reichenbach Falls; Watson believes him dead."
+        },
+        {
+          "unlockUnit": 193,
+          "text": "Reappears after three years in hiding, explaining that he survived Reichenbach."
+        },
+        {
+          "unlockUnit": 287,
+          "text": "Has retired to a small farm on the Sussex Downs to keep bees and write."
+        },
+        {
+          "unlockUnit": 314,
+          "text": "Returns to service in the Great War, disguised as the Irish-American Altamont to trap Von Bork."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 151,
+          "status": "missing"
+        },
+        {
+          "unlockUnit": 193,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "A new flatmate",
+          "text": "Deduces Watson’s Afghan service from his appearance at their first meeting.",
+          "quote": "You have been in Afghanistan, I perceive.",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "What he does",
+          "text": "Reveals his profession as consulting detective and his theory of deduction.",
+          "quote": "I’m a consulting detective, if you can understand what that is.",
+          "unitId": "u5"
+        },
+        {
+          "unlockUnit": 151,
+          "teaseLabel": "The last problem",
+          "text": "Seems to perish with Moriarty at Reichenbach Falls.",
+          "quote": "It was the last that I was ever destined to see of him in this world.",
+          "unitId": "u151"
+        },
+        {
+          "unlockUnit": 193,
+          "teaseLabel": "The empty house",
+          "text": "Returns alive to Watson’s study.",
+          "quote": "Sherlock Holmes was standing smiling at me across my study table.",
+          "unitId": "u193"
+        },
+        {
+          "unlockUnit": 314,
+          "teaseLabel": "The bee book",
+          "text": "Traps the German spy-master Von Bork while disguised as Altamont.",
+          "quote": "As my speech surely shows you, Mr. Altamont of Chicago had no existence in fact. I used him and he is gone.",
+          "unitId": "u314"
+        }
+      ]
+    },
+    {
+      "id": "john-watson",
+      "name": "John H. Watson",
+      "aliases": [
+        "Dr. Watson",
+        "Watson"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "The narrator: his reminiscences are the source of the chronicles."
+        },
+        {
+          "unlockUnit": 2,
+          "text": "An army surgeon invalided home from Afghanistan, weak, poor and without friends in England."
+        },
+        {
+          "unlockUnit": 4,
+          "text": "Becomes Holmes’s lodger and partner at 221B Baker Street."
+        },
+        {
+          "unlockUnit": 32,
+          "text": "Meets Mary Morstan when she brings her strange case to Holmes."
+        },
+        {
+          "unlockUnit": 48,
+          "text": "Engaged to Mary Morstan after the Agra treasure proves to be an empty box."
+        },
+        {
+          "unlockUnit": 54,
+          "text": "Married; his home life draws him away from Holmes."
+        },
+        {
+          "unlockUnit": 194,
+          "text": "Widowed; back at Baker Street when Holmes returns."
+        },
+        {
+          "unlockUnit": 294,
+          "text": "Sells his Kensington practice and returns to share Baker Street again."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "The wound",
+          "text": "A Jezail bullet cripples him and his health is ruined.",
+          "quote": "There I was struck on the shoulder by a Jezail bullet",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 48,
+          "teaseLabel": "A proposal",
+          "text": "Proposes to Mary Morstan after the treasure vanishes.",
+          "quote": "Because I love you, Mary, as truly as ever a man loved a woman.",
+          "unitId": "u48"
+        },
+        {
+          "unlockUnit": 193,
+          "teaseLabel": "The return",
+          "text": "Faints at the sight of Holmes alive.",
+          "quote": "it appears that I must have fainted for the first and the last time in my life",
+          "unitId": "u193"
+        }
+      ]
+    },
+    {
+      "id": "mrs-hudson",
+      "name": "Mrs. Hudson",
+      "aliases": [
+        "Mrs. Hudson"
+      ],
+      "firstAppearanceUnit": 31,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 31,
+          "text": "The long-suffering landlady of 221B Baker Street."
+        },
+        {
+          "unlockUnit": 309,
+          "text": "Fears for Holmes’s health when he seems to be dying."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 31,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "lestrade",
+      "name": "Lestrade",
+      "aliases": [
+        "Mr. Lestrade",
+        "Inspector Lestrade"
+      ],
+      "firstAppearanceUnit": 4,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 4,
+          "text": "A sallow, rat-faced Scotland Yard detective who consults Holmes."
+        },
+        {
+          "unlockUnit": 13,
+          "text": "Brings the news that Stangerson has been murdered."
+        },
+        {
+          "unlockUnit": 28,
+          "text": "His and Gregson’s grand case ends with the capture of Hope by Holmes."
+        },
+        {
+          "unlockUnit": 195,
+          "text": "Reappears in the Empty House affair and arrests Moran with Holmes’s help."
+        },
+        {
+          "unlockUnit": 198,
+          "text": "Handles the Norwood Builder case, at first confidently and then humbly."
+        },
+        {
+          "unlockUnit": 200,
+          "text": "Is shown up by Holmes’s discovery of Oldacre."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 4,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "The official mind",
+          "text": "Scoffs at Holmes’s deductions at Lauriston Gardens.",
+          "quote": "Lestrade and Gregson glanced at each other with an incredulous smile.",
+          "unitId": "u7"
+        },
+        {
+          "unlockUnit": 195,
+          "teaseLabel": "The old firm",
+          "text": "Greets Holmes after his return.",
+          "quote": "It’s good to see you back in London, sir.",
+          "unitId": "u195"
+        },
+        {
+          "unlockUnit": 200,
+          "teaseLabel": "The pupil",
+          "text": "Admits Holmes has beaten him in the Norwood case.",
+          "quote": "this is the brightest thing that you have done yet",
+          "unitId": "u200"
+        }
+      ]
+    },
+    {
+      "id": "gregson",
+      "name": "Tobias Gregson",
+      "aliases": [
+        "Gregson",
+        "Inspector Gregson"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "A fair-haired Scotland Yard detective, smarter than most and jealous of Lestrade."
+        },
+        {
+          "unlockUnit": 12,
+          "text": "Presents his confident case against Arthur Charpentier."
+        },
+        {
+          "unlockUnit": 28,
+          "text": "Gets no credit for the solution of the Hope affair."
+        },
+        {
+          "unlockUnit": 287,
+          "text": "Turns up again in the Wisteria Lodge affair."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The rival",
+          "text": "Holmes calls him the smartest of the Yarders.",
+          "quote": "Gregson is the smartest of the Scotland Yarders",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 12,
+          "teaseLabel": "The confident case",
+          "text": "Announces that he has solved the murder.",
+          "quote": "I have made the whole thing as clear as day",
+          "unitId": "u12"
+        }
+      ]
+    },
+    {
+      "id": "mycroft-holmes",
+      "name": "Mycroft Holmes",
+      "aliases": [
+        "Mycroft"
+      ],
+      "firstAppearanceUnit": 138,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 138,
+          "text": "Holmes’s elder brother, seven years his senior, with even greater powers of observation but no ambition."
+        },
+        {
+          "unlockUnit": 138,
+          "text": "One of the founders of the Diogenes Club, where members may not speak."
+        },
+        {
+          "unlockUnit": 150,
+          "text": "Drives the brougham disguised as a coachman during Holmes’s flight from Moriarty."
+        },
+        {
+          "unlockUnit": 295,
+          "text": "A government auditor, “the most indispensable man in the country,” who brings Holmes the Bruce-Partington case."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 138,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 138,
+          "teaseLabel": "The brother",
+          "text": "Holmes reveals he has an even cleverer brother.",
+          "quote": "my brother Mycroft possesses it in a larger degree than I do.",
+          "unitId": "u138"
+        }
+      ]
+    },
+    {
+      "id": "professor-moriarty",
+      "name": "Professor James Moriarty",
+      "aliases": [
+        "Moriarty",
+        "the Napoleon of crime"
+      ],
+      "firstAppearanceUnit": 148,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 148,
+          "text": "The hidden organizer of London’s underworld, a mathematical genius and Holmes’s greatest enemy."
+        },
+        {
+          "unlockUnit": 149,
+          "text": "Visits Holmes in person and warns him to drop the case."
+        },
+        {
+          "unlockUnit": 151,
+          "text": "Dies at Reichenbach Falls after attacking Holmes."
+        },
+        {
+          "unlockUnit": 193,
+          "text": "Holmes reports that the Moriarty gang was broken up."
+        },
+        {
+          "unlockUnit": 252,
+          "text": "His frightened subordinate Porlock writes in cipher to Holmes."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 148,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 151,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 149,
+          "teaseLabel": "The spider calls",
+          "text": "Moriarty comes to Baker Street and warns Holmes to give up.",
+          "quote": "You must drop it, Mr. Holmes",
+          "unitId": "u149"
+        },
+        {
+          "unlockUnit": 151,
+          "teaseLabel": "The fall",
+          "text": "Holmes and Moriarty grapple at Reichenbach; Moriarty goes over.",
+          "quote": "the most dangerous criminal and the foremost champion of the law of their generation.",
+          "unitId": "u151"
+        }
+      ]
+    },
+    {
+      "id": "sebastian-moran",
+      "name": "Sebastian Moran",
+      "aliases": [
+        "Colonel Moran",
+        "Colonel Sebastian Moran"
+      ],
+      "firstAppearanceUnit": 195,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 195,
+          "text": "Moriarty’s chief of staff and the marksman who shot Ronald Adair with an air-gun; captured by Holmes."
+        },
+        {
+          "unlockUnit": 196,
+          "text": "A decorated Indian Army colonel, author of hunting books, described by Holmes as the second most dangerous man in London."
+        },
+        {
+          "unlockUnit": 254,
+          "text": "Described again as Moriarty’s right-hand man."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 195,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 195,
+          "teaseLabel": "The air-gun",
+          "text": "Caught in the empty house opposite 221B.",
+          "quote": "Colonel Sebastian Moran, who shot the Honourable Ronald Adair with an expanding bullet from an air-gun",
+          "unitId": "u195"
+        },
+        {
+          "unlockUnit": 196,
+          "teaseLabel": "The record",
+          "text": "Holmes’s index gives his respectable and sinister past.",
+          "quote": "The second most dangerous man in London.",
+          "unitId": "u196"
+        }
+      ]
+    },
+    {
+      "id": "irene-adler",
+      "name": "Irene Adler",
+      "aliases": [
+        "the woman",
+        "Irene Norton",
+        "Miss Irene Adler"
+      ],
+      "firstAppearanceUnit": 54,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 54,
+          "text": "An opera singer remembered by Holmes as “the woman”; he keeps her photograph."
+        },
+        {
+          "unlockUnit": 55,
+          "text": "Born in New Jersey, prima donna at Warsaw, now living in London."
+        },
+        {
+          "unlockUnit": 57,
+          "text": "Marries Godfrey Norton and flees England after outwitting Holmes."
+        },
+        {
+          "unlockUnit": 78,
+          "text": "Holmes still refers to “the Irene Adler papers” as one of his cases."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 54,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 55,
+          "teaseLabel": "The adversary",
+          "text": "The King describes her beauty and resolve.",
+          "quote": "She has the face of the most beautiful of women, and the mind of the most resolute of men.",
+          "unitId": "u55"
+        },
+        {
+          "unlockUnit": 58,
+          "teaseLabel": "The better woman",
+          "text": "Leaves a letter explaining that she has the photograph and has left England.",
+          "quote": "the best plans of Mr. Sherlock Holmes were beaten by a woman’s wit",
+          "unitId": "u58"
+        }
+      ]
+    },
+    {
+      "id": "king-of-bohemia",
+      "name": "King of Bohemia",
+      "aliases": [
+        "Wilhelm Gottsreich Sigismond von Ormstein",
+        "Count Von Kramm"
+      ],
+      "firstAppearanceUnit": 55,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 55,
+          "text": "The masked client is the hereditary King of Bohemia, about to marry a Scandinavian princess."
+        },
+        {
+          "unlockUnit": 57,
+          "text": "His attempt to recover Irene Adler’s photograph fails."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 55,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 55,
+          "teaseLabel": "The masked client",
+          "text": "Confesses his old affair with Irene Adler.",
+          "quote": "I am the King",
+          "unitId": "u55"
+        },
+        {
+          "unlockUnit": 57,
+          "teaseLabel": "A royal admirer",
+          "text": "Admits Irene would have made a queen.",
+          "quote": "What a woman—oh, what a woman!",
+          "unitId": "u57"
+        }
+      ]
+    },
+    {
+      "id": "mary-morstan",
+      "name": "Mary Morstan",
+      "aliases": [
+        "Miss Morstan",
+        "Mrs. Watson"
+      ],
+      "firstAppearanceUnit": 31,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 32,
+          "text": "A governess whose father vanished in 1878; she has received an anonymous pearl every year."
+        },
+        {
+          "unlockUnit": 33,
+          "text": "Learns that Major Sholto, her father’s old friend, died just before the pearls began."
+        },
+        {
+          "unlockUnit": 48,
+          "text": "Opens the Agra treasure box with Watson and finds it empty; accepts his proposal."
+        },
+        {
+          "unlockUnit": 54,
+          "text": "Marries Watson."
+        },
+        {
+          "unlockUnit": 194,
+          "text": "Dead by the time Holmes returns; Watson is a widower."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 31,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 194,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 32,
+          "teaseLabel": "The pearls",
+          "text": "Shows Holmes the six pearls sent anonymously.",
+          "quote": "You can see for yourselves that they are very handsome.",
+          "unitId": "u32"
+        },
+        {
+          "unlockUnit": 48,
+          "teaseLabel": "The empty box",
+          "text": "The treasure is gone, freeing her from wealth.",
+          "quote": "The treasure is lost",
+          "unitId": "u48"
+        },
+        {
+          "unlockUnit": 48,
+          "teaseLabel": "The engagement",
+          "text": "She accepts Watson.",
+          "quote": "Then I say, ‘Thank God,’ too",
+          "unitId": "u48"
+        }
+      ]
+    },
+    {
+      "id": "jefferson-hope",
+      "name": "Jefferson Hope",
+      "aliases": [
+        "the cabman",
+        "Hope"
+      ],
+      "firstAppearanceUnit": 15,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 15,
+          "text": "The cabman arrested as the murderer of Drebber and Stangerson."
+        },
+        {
+          "unlockUnit": 19,
+          "text": "Meets Lucy Ferrier when he saves her from a cattle stampede."
+        },
+        {
+          "unlockUnit": 22,
+          "text": "Comes to help the Ferriers escape from the Mormons."
+        },
+        {
+          "unlockUnit": 25,
+          "text": "Learns that Lucy has married Drebber and died; he takes her wedding ring."
+        },
+        {
+          "unlockUnit": 26,
+          "text": "Found to have an aortic aneurism."
+        },
+        {
+          "unlockUnit": 27,
+          "text": "Confesses and says he acted as judge, jury, and executioner."
+        },
+        {
+          "unlockUnit": 28,
+          "text": "Dies of his aneurism in his cell before trial."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 15,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 28,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 15,
+          "teaseLabel": "The cabman",
+          "text": "Holmes arrests his own cabman.",
+          "quote": "Mr. Jefferson Hope, the murderer of Enoch Drebber and of Joseph Stangerson",
+          "unitId": "u15"
+        },
+        {
+          "unlockUnit": 28,
+          "teaseLabel": "The end",
+          "text": "Dies before he can be tried.",
+          "quote": "the aneurism burst, and he was found in the morning stretched upon the floor of the cell",
+          "unitId": "u28"
+        }
+      ]
+    },
+    {
+      "id": "enoch-drebber",
+      "name": "Enoch J. Drebber",
+      "aliases": [
+        "Enoch J. Drebber",
+        "Elder Drebber"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "An American gentleman found murdered at Lauriston Gardens; his card says Cleveland, Ohio."
+        },
+        {
+          "unlockUnit": 22,
+          "text": "The son of Elder Drebber, one of the two young Mormons who demand Lucy’s hand."
+        },
+        {
+          "unlockUnit": 24,
+          "text": "Marries Lucy Ferrier."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The body",
+          "text": "Found murdered in an empty house.",
+          "quote": "the body of a gentleman, well dressed, and having cards in his pocket bearing the name of ‘Enoch J. Drebber, Cleveland, Ohio, U.S.A.’",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 24,
+          "teaseLabel": "The forced husband",
+          "text": "Marries Lucy Ferrier against her will.",
+          "quote": "She was married yesterday to young Drebber.",
+          "unitId": "u24"
+        }
+      ]
+    },
+    {
+      "id": "joseph-stangerson",
+      "name": "Joseph Stangerson",
+      "aliases": [
+        "Joseph Stangerson",
+        "Mr. Stangerson"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "Drebber’s companion; his pocket-book and letters are found by the body."
+        },
+        {
+          "unlockUnit": 13,
+          "text": "Murdered at Halliday’s Private Hotel."
+        },
+        {
+          "unlockUnit": 22,
+          "text": "The son of Elder Stangerson, the other suitor for Lucy."
+        },
+        {
+          "unlockUnit": 25,
+          "text": "Said to have shot Lucy’s father."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "missing"
+        },
+        {
+          "unlockUnit": 13,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 13,
+          "teaseLabel": "The second victim",
+          "text": "Murdered at his hotel.",
+          "quote": "was murdered at Halliday’s Private Hotel about six o’clock this morning.",
+          "unitId": "u13"
+        },
+        {
+          "unlockUnit": 25,
+          "teaseLabel": "The other suitor",
+          "text": "Lucy was married to Drebber after Stangerson shot her father.",
+          "quote": "Stangerson had shot her father",
+          "unitId": "u25"
+        }
+      ]
+    },
+    {
+      "id": "john-ferrier",
+      "name": "John Ferrier",
+      "aliases": [
+        "Ferrier"
+      ],
+      "firstAppearanceUnit": 18,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 18,
+          "text": "A starving prospector found in the desert with little Lucy; saved by the Mormon caravan."
+        },
+        {
+          "unlockUnit": 19,
+          "text": "A prospering Utah farmer, celibate in defiance of Mormon custom."
+        },
+        {
+          "unlockUnit": 21,
+          "text": "Refuses Brigham Young’s command that Lucy marry a Mormon elder."
+        },
+        {
+          "unlockUnit": 22,
+          "text": "Plans flight with Lucy and Hope."
+        },
+        {
+          "unlockUnit": 24,
+          "text": "Killed by the Danites during the escape and buried beside the trail."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 18,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 24,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 18,
+          "teaseLabel": "The rescue",
+          "text": "Accepts the Mormon faith to save himself and the child.",
+          "quote": "Guess I’ll come with you on any terms",
+          "unitId": "u18"
+        },
+        {
+          "unlockUnit": 21,
+          "teaseLabel": "The clear month",
+          "text": "Decides to flee Utah after Young’s ultimatum.",
+          "quote": "We have a clear month before us",
+          "unitId": "u21"
+        },
+        {
+          "unlockUnit": 24,
+          "teaseLabel": "The grave",
+          "text": "His death is marked by a wooden cross.",
+          "quote": "Died August 4th, 1860.",
+          "unitId": "u24"
+        }
+      ]
+    },
+    {
+      "id": "lucy-ferrier",
+      "name": "Lucy Ferrier",
+      "aliases": [
+        "Lucy Ferrier"
+      ],
+      "firstAppearanceUnit": 17,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 17,
+          "text": "A five-year-old girl found with Ferrier in the desert, her mother dead."
+        },
+        {
+          "unlockUnit": 18,
+          "text": "Adopted as Lucy Ferrier by John Ferrier."
+        },
+        {
+          "unlockUnit": 19,
+          "text": "Grown into a beautiful young woman; falls in love with Jefferson Hope."
+        },
+        {
+          "unlockUnit": 21,
+          "text": "Forced by Brigham Young to choose between two Mormon suitors."
+        },
+        {
+          "unlockUnit": 24,
+          "text": "Married to Drebber against her will."
+        },
+        {
+          "unlockUnit": 25,
+          "text": "Dies within a month, heartbroken."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 17,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 25,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 19,
+          "teaseLabel": "The flower of Utah",
+          "text": "Her beauty and her love for Hope.",
+          "quote": "the bud blossomed into a flower",
+          "unitId": "u19"
+        },
+        {
+          "unlockUnit": 24,
+          "teaseLabel": "The forced marriage",
+          "text": "Married to Drebber.",
+          "quote": "She was married yesterday to young Drebber.",
+          "unitId": "u24"
+        },
+        {
+          "unlockUnit": 25,
+          "teaseLabel": "The death",
+          "text": "Dies of grief.",
+          "quote": "poor Lucy never held up her head again, but pined away and died within a month",
+          "unitId": "u25"
+        }
+      ]
+    },
+    {
+      "id": "brigham-young",
+      "name": "Brigham Young",
+      "aliases": [
+        "the Prophet",
+        "Brigham Young"
+      ],
+      "firstAppearanceUnit": 18,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 18,
+          "text": "The Mormon leader who receives the castaways and demands obedience."
+        },
+        {
+          "unlockUnit": 21,
+          "text": "Visits Ferrier and orders Lucy to marry one of the Mormon elders."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 18,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 21,
+          "teaseLabel": "The Prophet’s visit",
+          "text": "Threatens Ferrier with annihilation.",
+          "quote": "It were better for you, John Ferrier",
+          "unitId": "u21"
+        },
+        {
+          "unlockUnit": 21,
+          "teaseLabel": "The month of grace",
+          "text": "Gives Lucy a month to choose.",
+          "quote": "She shall have a month to choose",
+          "unitId": "u21"
+        }
+      ]
+    },
+    {
+      "id": "jonathan-small",
+      "name": "Jonathan Small",
+      "aliases": [
+        "Small"
+      ],
+      "firstAppearanceUnit": 33,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 33,
+          "text": "His name appears with three Sikhs on Captain Morstan’s chart: “the sign of the four.”"
+        },
+        {
+          "unlockUnit": 47,
+          "text": "Captured after the Thames chase; his wooden leg is stuck in the mud."
+        },
+        {
+          "unlockUnit": 49,
+          "text": "Begins the story of the Agra treasure and his years in the Andamans."
+        },
+        {
+          "unlockUnit": 53,
+          "text": "Ends his story: Major Sholto betrayed the four and kept the treasure."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 33,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 47,
+          "teaseLabel": "The wooden leg",
+          "text": "Caught when his stump sinks into the bank.",
+          "quote": "In vain he struggled and writhed.",
+          "unitId": "u47"
+        }
+      ]
+    },
+    {
+      "id": "tonga",
+      "name": "Tonga",
+      "aliases": [
+        "the Islander"
+      ],
+      "firstAppearanceUnit": 47,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 47,
+          "text": "Small’s Andaman Islander accomplice, armed with a blow-pipe; killed during the chase."
+        },
+        {
+          "unlockUnit": 48,
+          "text": "Revealed to have killed Bartholomew Sholto with a poisoned dart."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 47,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 47,
+          "teaseLabel": "The dart",
+          "text": "Nearly kills Watson during the river chase.",
+          "quote": "stuck one of those murderous darts",
+          "unitId": "u47"
+        },
+        {
+          "unlockUnit": 48,
+          "teaseLabel": "The killer",
+          "text": "Small says Tonga killed Sholto.",
+          "quote": "It was that little hell-hound Tonga who shot one of his cursed darts into him.",
+          "unitId": "u48"
+        }
+      ]
+    },
+    {
+      "id": "thaddeus-sholto",
+      "name": "Thaddeus Sholto",
+      "aliases": [
+        "Thaddeus Sholto"
+      ],
+      "firstAppearanceUnit": 34,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 34,
+          "text": "Bartholomew’s twin; sends the pearls and invites Mary Morstan to his house."
+        },
+        {
+          "unlockUnit": 35,
+          "text": "Tells the story of his father’s deathbed confession and the hidden treasure."
+        },
+        {
+          "unlockUnit": 39,
+          "text": "Arrested on suspicion, then released."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 34,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 34,
+          "teaseLabel": "The pearl sender",
+          "text": "Introduces himself to Mary and Holmes.",
+          "quote": "Mr. Thaddeus Sholto",
+          "unitId": "u34"
+        }
+      ]
+    },
+    {
+      "id": "major-sholto",
+      "name": "Major John Sholto",
+      "aliases": [
+        "Major Sholto"
+      ],
+      "firstAppearanceUnit": 32,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 32,
+          "text": "Morstan’s only friend in London, a retired major of the 34th Bombay Infantry."
+        },
+        {
+          "unlockUnit": 33,
+          "text": "Holmes finds that he died in April 1882, just before the pearls began."
+        },
+        {
+          "unlockUnit": 35,
+          "text": "His deathbed confession: he quarreled with Morstan, hid the body, and kept the Agra treasure."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 33,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 33,
+          "teaseLabel": "The death",
+          "text": "Holmes reads of his death.",
+          "quote": "died upon the 28th of April, 1882",
+          "unitId": "u33"
+        },
+        {
+          "unlockUnit": 35,
+          "teaseLabel": "The confession",
+          "text": "Admits concealing Morstan’s body and the treasure.",
+          "quote": "we concealed not only the body, but also the treasure",
+          "unitId": "u35"
+        }
+      ]
+    },
+    {
+      "id": "captain-morstan",
+      "name": "Captain Arthur Morstan",
+      "aliases": [
+        "Captain Morstan"
+      ],
+      "firstAppearanceUnit": 32,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 32,
+          "text": "Mary’s father; an Indian Army officer who vanished in 1878."
+        },
+        {
+          "unlockUnit": 34,
+          "text": "Died of a weak heart in Major Sholto’s house; his body was hidden."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 32,
+          "status": "missing"
+        },
+        {
+          "unlockUnit": 34,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 34,
+          "teaseLabel": "The missing captain",
+          "text": "His death is at last explained.",
+          "quote": "When I stooped over him I found, to my horror, that he was dead.",
+          "unitId": "u34"
+        }
+      ]
+    },
+    {
+      "id": "stapleton",
+      "name": "Stapleton",
+      "aliases": [
+        "Mr. Stapleton",
+        "Vandeleur",
+        "Rodger Baskerville"
+      ],
+      "firstAppearanceUnit": 156,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 156,
+          "text": "A naturalist living at Merripit House, friendly to Sir Charles."
+        },
+        {
+          "unlockUnit": 168,
+          "text": "Shows Watson the Grimpen Mire and the prehistoric huts."
+        },
+        {
+          "unlockUnit": 173,
+          "text": "Angrily interrupts Sir Henry’s proposal to his “sister.”"
+        },
+        {
+          "unlockUnit": 181,
+          "text": "Holmes reveals that “Miss Stapleton” is really his wife."
+        },
+        {
+          "unlockUnit": 184,
+          "text": "His face matches the old Baskerville portrait: he is a Baskerville."
+        },
+        {
+          "unlockUnit": 188,
+          "text": "Vanishes into the Grimpen Mire and is presumed dead."
+        },
+        {
+          "unlockUnit": 189,
+          "text": "Exposed as the keeper of the hound and the murderer of Sir Charles."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 156,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 188,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 184,
+          "teaseLabel": "The portrait",
+          "text": "Holmes sees him in the family picture.",
+          "quote": "The face of Stapleton had sprung out of the canvas.",
+          "unitId": "u184"
+        },
+        {
+          "unlockUnit": 189,
+          "teaseLabel": "The plot",
+          "text": "Explains his use of the painted hound.",
+          "quote": "The use of artificial means to make the creature diabolical was a flash of genius upon his part.",
+          "unitId": "u189"
+        }
+      ]
+    },
+    {
+      "id": "beryl-stapleton",
+      "name": "Beryl Stapleton",
+      "aliases": [
+        "Miss Stapleton",
+        "Beryl Garcia",
+        "Mrs. Stapleton"
+      ],
+      "firstAppearanceUnit": 167,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 167,
+          "text": "A beautiful dark woman introduced as Stapleton’s sister."
+        },
+        {
+          "unlockUnit": 168,
+          "text": "Warns Watson to take Sir Henry away from the moor."
+        },
+        {
+          "unlockUnit": 181,
+          "text": "Revealed to be Stapleton’s wife, not his sister."
+        },
+        {
+          "unlockUnit": 187,
+          "text": "Found bound and beaten; she helps lead Holmes through the mire."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 167,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 168,
+          "teaseLabel": "The warning",
+          "text": "Urgently tells Watson to leave.",
+          "quote": "Go straight back to London, instantly.",
+          "unitId": "u168"
+        },
+        {
+          "unlockUnit": 181,
+          "teaseLabel": "The wife",
+          "text": "Holmes tells Watson the truth.",
+          "quote": "The lady who has passed here as Miss Stapleton is in reality his wife.",
+          "unitId": "u181"
+        }
+      ]
+    },
+    {
+      "id": "henry-baskerville",
+      "name": "Henry Baskerville",
+      "aliases": [
+        "Sir Henry Baskerville"
+      ],
+      "firstAppearanceUnit": 160,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 160,
+          "text": "The last Baskerville heir, a sturdy young Canadian, arrives in London."
+        },
+        {
+          "unlockUnit": 165,
+          "text": "Goes to Baskerville Hall despite the warnings."
+        },
+        {
+          "unlockUnit": 186,
+          "text": "Attacked by the hound and saved by Holmes."
+        },
+        {
+          "unlockUnit": 191,
+          "text": "Leaves on a world voyage to recover."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 160,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 160,
+          "teaseLabel": "The warning letter",
+          "text": "Receives a note telling him to keep away from the moor.",
+          "quote": "As you value your life or your reason keep away from the moor.",
+          "unitId": "u160"
+        },
+        {
+          "unlockUnit": 186,
+          "teaseLabel": "The hound",
+          "text": "Saved just as the beast springs.",
+          "quote": "But the next instant Holmes had emptied five barrels of his revolver into the creature’s flank.",
+          "unitId": "u186"
+        }
+      ]
+    },
+    {
+      "id": "james-mortimer",
+      "name": "James Mortimer",
+      "aliases": [
+        "Dr. Mortimer"
+      ],
+      "firstAppearanceUnit": 153,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 153,
+          "text": "A country doctor and Baskerville friend who brings the case to Holmes."
+        },
+        {
+          "unlockUnit": 157,
+          "text": "Reports the footprints of a gigantic hound near Sir Charles’s body."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 153,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 157,
+          "teaseLabel": "The footprints",
+          "text": "Reveals what he saw at the death scene.",
+          "quote": "Mr. Holmes, they were the footprints of a gigantic hound!",
+          "unitId": "u157"
+        }
+      ]
+    },
+    {
+      "id": "selden",
+      "name": "Selden",
+      "aliases": [
+        "the convict",
+        "Selden the Notting Hill murderer"
+      ],
+      "firstAppearanceUnit": 165,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 165,
+          "text": "The escaped murderer hiding on the moor."
+        },
+        {
+          "unlockUnit": 174,
+          "text": "Fed secretly by the Barrymores; he is Mrs. Barrymore’s brother."
+        },
+        {
+          "unlockUnit": 182,
+          "text": "Killed by the hound while wearing Sir Henry’s old clothes."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 165,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 182,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 182,
+          "teaseLabel": "The wrong victim",
+          "text": "Found dead, mistaken for Sir Henry.",
+          "quote": "It is not the baronet—it is—why, it is my neighbour, the convict!",
+          "unitId": "u182"
+        }
+      ]
+    },
+    {
+      "id": "hilton-cubitt",
+      "name": "Hilton Cubitt",
+      "aliases": [
+        "Mr. Hilton Cubitt"
+      ],
+      "firstAppearanceUnit": 201,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 201,
+          "text": "A Norfolk squire who brings Holmes the dancing-men papers."
+        },
+        {
+          "unlockUnit": 203,
+          "text": "Shot at home; dies before help arrives."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 201,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 203,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 201,
+          "teaseLabel": "The dancing men",
+          "text": "Fears for his wife’s secret.",
+          "quote": "It is frightening her to death.",
+          "unitId": "u201"
+        },
+        {
+          "unlockUnit": 203,
+          "teaseLabel": "The shooting",
+          "text": "Killed at Riding Thorpe Manor.",
+          "quote": "They are shot, both Mr. Hilton Cubitt and his wife.",
+          "unitId": "u203"
+        }
+      ]
+    },
+    {
+      "id": "elsie-cubitt",
+      "name": "Elsie Cubitt",
+      "aliases": [
+        "Elsie Patrick",
+        "Mrs. Hilton Cubitt"
+      ],
+      "firstAppearanceUnit": 201,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 201,
+          "text": "Hilton Cubitt’s American wife, whose past has left her terrified."
+        },
+        {
+          "unlockUnit": 203,
+          "text": "Wounded in the shooting which kills her husband."
+        },
+        {
+          "unlockUnit": 206,
+          "text": "Recovers fully and remains a widow."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 201,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "abe-slaneу",
+      "name": "Abe Slaney",
+      "aliases": [
+        "Abe Slaney"
+      ],
+      "firstAppearanceUnit": 204,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 204,
+          "text": "Identified as the Chicago crook behind the dancing-men messages."
+        },
+        {
+          "unlockUnit": 205,
+          "text": "Arrives at Riding Thorpe and is arrested by Holmes."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 204,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 205,
+          "teaseLabel": "The arrest",
+          "text": "Captured by Holmes’s decoy note.",
+          "quote": "In an instant Holmes clapped a pistol to his head, and Martin slipped the handcuffs over his wrists.",
+          "unitId": "u205"
+        }
+      ]
+    },
+    {
+      "id": "boss-mcginty",
+      "name": "Boss McGinty",
+      "aliases": [
+        "Boss McGinty",
+        "Black Jack McGinty",
+        "Councillor McGinty"
+      ],
+      "firstAppearanceUnit": 269,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 269,
+          "text": "The giant saloon-keeper and Scowrer boss of Vermissa Valley."
+        },
+        {
+          "unlockUnit": 273,
+          "text": "Chairs the lodge and forces Baldwin to swallow his feud with McMurdo."
+        },
+        {
+          "unlockUnit": 286,
+          "text": "Hanged after the Scowrer trials."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 269,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 286,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 273,
+          "teaseLabel": "The boss",
+          "text": "His authority is absolute in the lodge.",
+          "quote": "But so long as I am the chief I’ll have no man lift his voice against me or my rulings.",
+          "unitId": "u273"
+        },
+        {
+          "unlockUnit": 286,
+          "teaseLabel": "The scaffold",
+          "text": "Executed with his followers.",
+          "quote": "McGinty met his fate upon the scaffold, cringing and whining when the last hour came.",
+          "unitId": "u286"
+        }
+      ]
+    },
+    {
+      "id": "john-douglas",
+      "name": "John Douglas",
+      "aliases": [
+        "Jack Douglas",
+        "Birdy Edwards"
+      ],
+      "firstAppearanceUnit": 253,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 253,
+          "text": "Master of Birlstone Manor House, reported horribly murdered."
+        },
+        {
+          "unlockUnit": 256,
+          "text": "A popular, fearless Sussex squire with a fortune from America."
+        },
+        {
+          "unlockUnit": 266,
+          "text": "Revealed alive: he faked his death to escape the Scowrers."
+        },
+        {
+          "unlockUnit": 285,
+          "text": "Identified as Birdy Edwards, the Pinkerton agent who broke the Vermissa lodge."
+        },
+        {
+          "unlockUnit": 286,
+          "text": "Lost overboard on the way to South Africa; Holmes suspects murder."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 266,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 286,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 266,
+          "teaseLabel": "The hidden man",
+          "text": "Steps out of a hidden corner, well and alive.",
+          "quote": "There’s the story of the Valley of Fear.",
+          "unitId": "u266"
+        },
+        {
+          "unlockUnit": 286,
+          "teaseLabel": "The end",
+          "text": "Reported drowned; Holmes suspects murder.",
+          "quote": "Jack has been lost overboard in gale off St. Helena.",
+          "unitId": "u286"
+        }
+      ]
+    },
+    {
+      "id": "ettie-shafter",
+      "name": "Ettie Shafter",
+      "aliases": [
+        "Miss Ettie Shafter"
+      ],
+      "firstAppearanceUnit": 270,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 270,
+          "text": "Pretty daughter of the boarding-house keeper; McMurdo meets her at the door."
+        },
+        {
+          "unlockUnit": 271,
+          "text": "Tells McMurdo that another man, Baldwin, has a prior claim."
+        },
+        {
+          "unlockUnit": 272,
+          "text": "Baldwin confronts them; she tries to keep the peace."
+        },
+        {
+          "unlockUnit": 286,
+          "text": "Marries McMurdo in Chicago and leaves the valley."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 270,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 280,
+          "teaseLabel": "The plea",
+          "text": "Begs Jack to leave the Scowrers.",
+          "quote": "For my sake, for God’s sake, give it up!",
+          "unitId": "u280"
+        },
+        {
+          "unlockUnit": 286,
+          "teaseLabel": "The wedding",
+          "text": "Married in Chicago.",
+          "quote": "Ten days later they were married in Chicago",
+          "unitId": "u286"
+        }
+      ]
+    },
+    {
+      "id": "miss-burnet",
+      "name": "Miss Burnet",
+      "aliases": [
+        "Signora Victor Durando"
+      ],
+      "firstAppearanceUnit": 291,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 291,
+          "text": "English governess at High Gable, described by Holmes as a woman of rare character."
+        },
+        {
+          "unlockUnit": 292,
+          "text": "Revealed as the widow of a San Pedro minister murdered by Murillo; she was drugged and imprisoned."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 291,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 292,
+          "teaseLabel": "The avenger",
+          "text": "Explains her part in the hunt for Murillo.",
+          "quote": "I join in it because there is no other way in the world by which justice can be gained.",
+          "unitId": "u292"
+        }
+      ]
+    },
+    {
+      "id": "don-murillo",
+      "name": "Don Murillo",
+      "aliases": [
+        "Mr. Henderson",
+        "the Tiger of San Pedro"
+      ],
+      "firstAppearanceUnit": 291,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 291,
+          "text": "A rich, violent recluse at High Gable with a secretary and a governess."
+        },
+        {
+          "unlockUnit": 292,
+          "text": "Exposed as the former dictator of San Pedro, living under an assumed name."
+        },
+        {
+          "unlockUnit": 292,
+          "text": "Escapes England and is later murdered in Madrid."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 291,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 292,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 292,
+          "teaseLabel": "The tyrant unmasked",
+          "text": "His identity is revealed by Baynes.",
+          "quote": "is Don Murillo, once called the Tiger of San Pedro.",
+          "unitId": "u292"
+        }
+      ]
+    },
+    {
+      "id": "baron-gruner",
+      "name": "Baron Adelbert Gruner",
+      "aliases": [
+        "Baron Gruner"
+      ],
+      "firstAppearanceUnit": 316,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 316,
+          "text": "An Austrian baron suspected of murdering his first wife; engaged to Violet de Merville."
+        },
+        {
+          "unlockUnit": 317,
+          "text": "Receives Holmes and warns him off with veiled threats."
+        },
+        {
+          "unlockUnit": 319,
+          "text": "Has vitriol thrown in his face by Kitty Winter; blinded and disfigured."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 316,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 317,
+          "teaseLabel": "The warning",
+          "text": "Tells Holmes he has no cards to play.",
+          "quote": "Not a colour card there, Mr. Holmes, nothing but the smallest of the small.",
+          "unitId": "u317"
+        }
+      ]
+    },
+    {
+      "id": "kitty-winter",
+      "name": "Kitty Winter",
+      "aliases": [
+        "Miss Kitty Winter"
+      ],
+      "firstAppearanceUnit": 317,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 317,
+          "text": "A ruined former mistress of Gruner who offers to help Holmes."
+        },
+        {
+          "unlockUnit": 319,
+          "text": "Throws vitriol in Gruner’s face and is later tried."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 317,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "violet-de-merville",
+      "name": "Violet de Merville",
+      "aliases": [
+        "Miss Violet de Merville"
+      ],
+      "firstAppearanceUnit": 316,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 316,
+          "text": "General de Merville’s daughter, blindly in love with Gruner."
+        },
+        {
+          "unlockUnit": 319,
+          "text": "The marriage is announced as broken off after the revelations."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 316,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 316,
+          "teaseLabel": "The infatuation",
+          "text": "Refuses to hear anything against Gruner.",
+          "quote": "She dotes upon him, she is obsessed by him.",
+          "unitId": "u316"
+        }
+      ]
+    },
+    {
+      "id": "nathan-garrideb",
+      "name": "Nathan Garrideb",
+      "aliases": [
+        "Mr. Nathan Garrideb"
+      ],
+      "firstAppearanceUnit": 332,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 332,
+          "text": "An elderly collector who believes a Garrideb inheritance will make him rich."
+        },
+        {
+          "unlockUnit": 335,
+          "text": "His cellar is found to contain a counterfeiter’s outfit; he is left broken-hearted."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 332,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 335,
+          "teaseLabel": "The cellar",
+          "text": "The secret plant is discovered under his floor.",
+          "quote": "A printing press--a counterfeiter’s outfit",
+          "unitId": "u335"
+        }
+      ]
+    },
+    {
+      "id": "killer-evans",
+      "name": "Killer Evans",
+      "aliases": [
+        "John Garrideb",
+        "James Winter"
+      ],
+      "firstAppearanceUnit": 332,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 332,
+          "text": "Poses as an American lawyer named John Garrideb."
+        },
+        {
+          "unlockUnit": 334,
+          "text": "Holmes identifies him as James Winter, alias Killer Evans."
+        },
+        {
+          "unlockUnit": 335,
+          "text": "Caught in Nathan’s cellar; shoots Watson in the leg."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 332,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 334,
+          "teaseLabel": "The identity",
+          "text": "Holmes names him from Scotland Yard records.",
+          "quote": "He is none other than ‘Killer’ Evans, of sinister and murderous reputation.",
+          "unitId": "u334"
+        },
+        {
+          "unlockUnit": 335,
+          "teaseLabel": "The shot",
+          "text": "Wounds Watson as he is captured.",
+          "quote": "In an instant he had whisked out a revolver from his breast and had fired two shots.",
+          "unitId": "u335"
+        }
+      ]
+    },
+    {
+      "id": "neil-gibson",
+      "name": "Neil Gibson",
+      "aliases": [
+        "Mr. Neil Gibson",
+        "the Gold King"
+      ],
+      "firstAppearanceUnit": 335,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 335,
+          "text": "A millionaire whose wife was shot at Thor Bridge; he hires Holmes to clear the governess."
+        },
+        {
+          "unlockUnit": 336,
+          "text": "Admits his love for Grace Dunbar but says nothing improper occurred."
+        },
+        {
+          "unlockUnit": 338,
+          "text": "Learns his wife killed herself to frame Miss Dunbar."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 335,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 335,
+          "teaseLabel": "The appeal",
+          "text": "Begs Holmes to save Miss Dunbar.",
+          "quote": "I can’t see the best woman God ever made go to her death without doing all that is possible to save her.",
+          "unitId": "u335"
+        }
+      ]
+    },
+    {
+      "id": "grace-dunbar",
+      "name": "Grace Dunbar",
+      "aliases": [
+        "Miss Dunbar"
+      ],
+      "firstAppearanceUnit": 336,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 336,
+          "text": "The governess accused of murdering Mrs. Gibson."
+        },
+        {
+          "unlockUnit": 338,
+          "text": "Her innocence is proved by Holmes’s experiment with the revolver and string."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 336,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "professor-presbury",
+      "name": "Professor Presbury",
+      "aliases": [
+        "Professor Presbury"
+      ],
+      "firstAppearanceUnit": 339,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 339,
+          "text": "A famous Camford physiologist acting strangely after a trip to Prague."
+        },
+        {
+          "unlockUnit": 341,
+          "text": "Seen crawling down the passage at night; his wolf-hound attacks him."
+        },
+        {
+          "unlockUnit": 342,
+          "text": "Revealed to have taken a rejuvenating monkey serum from Lowenstein."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 339,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 341,
+          "teaseLabel": "The crawling man",
+          "text": "Bennett sees him on all fours.",
+          "quote": "He was crawling, Mr. Holmes--crawling!",
+          "unitId": "u341"
+        }
+      ]
+    },
+    {
+      "id": "fitzroy-mcpherson",
+      "name": "Fitzroy McPherson",
+      "aliases": [
+        "Fitzroy McPherson"
+      ],
+      "firstAppearanceUnit": 343,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 343,
+          "text": "Science master at Stackhurst’s school, found dying on the cliff path."
+        },
+        {
+          "unlockUnit": 345,
+          "text": "Killed by the lion’s mane jellyfish, not by a human hand."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 343,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 343,
+          "teaseLabel": "The dying words",
+          "text": "Leaves a warning about the lion’s mane.",
+          "quote": "the lion’s mane.",
+          "unitId": "u343"
+        }
+      ]
+    },
+    {
+      "id": "eugenia-ronder",
+      "name": "Eugenia Ronder",
+      "aliases": [
+        "Mrs. Ronder"
+      ],
+      "firstAppearanceUnit": 347,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 347,
+          "text": "A veiled lodger who has hidden her face for seven years."
+        },
+        {
+          "unlockUnit": 348,
+          "text": "Tells how her brutal husband was killed by Leonardo and how the lion mauled her; Leonardo deserted her."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 347,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 348,
+          "teaseLabel": "The unveiled face",
+          "text": "Shows the horror she has hidden.",
+          "quote": "Two living and beautiful brown eyes looking sadly out from that grisly ruin",
+          "unitId": "u348"
+        }
+      ]
+    },
+    {
+      "id": "josiah-amberley",
+      "name": "Josiah Amberley",
+      "aliases": [
+        "Mr. Josiah Amberley"
+      ],
+      "firstAppearanceUnit": 351,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 351,
+          "text": "A retired colourman who reports his wife’s elopement and the theft of his savings."
+        },
+        {
+          "unlockUnit": 353,
+          "text": "Exposed as the murderer of his wife and Dr. Ernest; tries to poison himself."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 351,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 353,
+          "teaseLabel": "The question",
+          "text": "Holmes names the real crime.",
+          "quote": "What did you do with the bodies?",
+          "unitId": "u353"
+        }
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "baker-street-household",
+      "name": "Baker Street household",
+      "description": "Holmes’s rooms at 221B and the small circle who keep them running.",
+      "members": [
+        "sherlock-holmes",
+        "john-watson",
+        "mrs-hudson"
+      ]
+    },
+    {
+      "id": "scotland-yard",
+      "name": "Scotland Yard",
+      "description": "London’s official detective force, alternately skeptical of Holmes and dependent upon him.",
+      "members": [
+        "lestrade",
+        "gregson"
+      ]
+    },
+    {
+      "id": "mormon-pilgrims",
+      "name": "Mormon pilgrims",
+      "description": "The Latter Day Saints caravan that settles Utah and rules it through the Prophet and the Danite Band.",
+      "members": [
+        "brigham-young",
+        "john-ferrier",
+        "lucy-ferrier",
+        "enoch-drebber",
+        "joseph-stangerson"
+      ]
+    },
+    {
+      "id": "moriarty-organization",
+      "name": "Moriarty’s organization",
+      "description": "A vast criminal network run by Professor Moriarty, with agents in every branch of London crime.",
+      "members": [
+        "professor-moriarty",
+        "sebastian-moran"
+      ]
+    },
+    {
+      "id": "the-scowrers",
+      "name": "The Scowrers",
+      "description": "The criminal lodge of the Eminent Order of Freemen in the Vermissa Valley, terrorizing the coal and iron country.",
+      "members": [
+        "boss-mcginty"
+      ]
+    },
+    {
+      "id": "the-four",
+      "name": "The sign of the four",
+      "description": "Jonathan Small and his three Sikh companions, who took the Agra treasure.",
+      "members": [
+        "jonathan-small"
+      ]
+    },
+    {
+      "id": "san-pedro-avengers",
+      "name": "The avengers of San Pedro",
+      "description": "Victims of Don Murillo’s tyranny who have banded together to hunt him down.",
+      "members": [
+        "miss-burnet"
+      ]
+    },
+    {
+      "id": "merripit-household",
+      "name": "Merripit House",
+      "description": "The moorland household of the naturalist Stapleton and the woman presented as his sister.",
+      "members": [
+        "stapleton",
+        "beryl-stapleton"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "sherlock-holmes",
+      "to": "john-watson",
+      "type": "ally",
+      "unlockUnit": 4,
+      "description": "They become lodgers and partners; Watson will chronicle Holmes’s cases.",
+      "quote": "We met next day as he had arranged, and inspected the rooms at No. 221B, Baker Street, of which he had spoken at our meeting.",
+      "unitId": "u4"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "lestrade",
+      "type": "rival",
+      "unlockUnit": 7,
+      "description": "Holmes’s methods are mocked by the official detective.",
+      "quote": "Lestrade and Gregson glanced at each other with an incredulous smile.",
+      "unitId": "u7"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "lestrade",
+      "type": "ally",
+      "unlockUnit": 195,
+      "description": "Years later Lestrade welcomes Holmes back and works with him.",
+      "quote": "It’s good to see you back in London, sir.",
+      "unitId": "u195"
+    },
+    {
+      "from": "lestrade",
+      "to": "gregson",
+      "type": "rival",
+      "unlockUnit": 6,
+      "description": "The two Scotland Yard men are jealous of each other.",
+      "quote": "They have their knives into one another, too.",
+      "unitId": "u6"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "mycroft-holmes",
+      "type": "family",
+      "unlockUnit": 138,
+      "description": "Brothers, with Mycroft the elder and even more observant.",
+      "quote": "my brother Mycroft possesses it in a larger degree than I do.",
+      "unitId": "u138"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "professor-moriarty",
+      "type": "rival",
+      "unlockUnit": 148,
+      "description": "Holmes hunts the hidden head of London crime.",
+      "quote": "He is the Napoleon of crime, Watson.",
+      "unitId": "u148"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "sebastian-moran",
+      "type": "rival",
+      "unlockUnit": 195,
+      "description": "Holmes traps Moriarty’s marksman in the empty house.",
+      "quote": "Colonel Sebastian Moran, who shot the Honourable Ronald Adair with an expanding bullet from an air-gun",
+      "unitId": "u195"
+    },
+    {
+      "from": "sebastian-moran",
+      "to": "professor-moriarty",
+      "type": "ally",
+      "unlockUnit": 254,
+      "description": "Moran is Moriarty’s chief of staff.",
+      "quote": "His chief of staff is Colonel Sebastian Moran",
+      "unitId": "u254"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "irene-adler",
+      "type": "rival",
+      "unlockUnit": 58,
+      "description": "She outwits him; he keeps her photograph with respect.",
+      "quote": "the best plans of Mr. Sherlock Holmes were beaten by a woman’s wit",
+      "unitId": "u58"
+    },
+    {
+      "from": "irene-adler",
+      "to": "king-of-bohemia",
+      "type": "betrayal",
+      "unlockUnit": 57,
+      "description": "She leaves the King for a better man and keeps the photograph as a safeguard.",
+      "quote": "I love and am loved by a better man than he.",
+      "unitId": "u57"
+    },
+    {
+      "from": "john-watson",
+      "to": "mary-morstan",
+      "type": "family",
+      "unlockUnit": 48,
+      "description": "They become engaged after the Agra treasure vanishes.",
+      "quote": "Because I love you, Mary, as truly as ever a man loved a woman.",
+      "unitId": "u48"
+    },
+    {
+      "from": "jefferson-hope",
+      "to": "lucy-ferrier",
+      "type": "ally",
+      "unlockUnit": 19,
+      "description": "They fall deeply in love.",
+      "quote": "The love which had sprung up in his heart was not the sudden, changeable fancy of a boy",
+      "unitId": "u19"
+    },
+    {
+      "from": "john-ferrier",
+      "to": "lucy-ferrier",
+      "type": "family",
+      "unlockUnit": 18,
+      "description": "He adopts the orphan girl.",
+      "quote": "She’s Lucy Ferrier from this day on.",
+      "unitId": "u18"
+    },
+    {
+      "from": "brigham-young",
+      "to": "john-ferrier",
+      "type": "rival",
+      "unlockUnit": 21,
+      "description": "The Prophet threatens the farmer who resists his orders.",
+      "quote": "It were better for you, John Ferrier",
+      "unitId": "u21"
+    },
+    {
+      "from": "stapleton",
+      "to": "beryl-stapleton",
+      "type": "family",
+      "unlockUnit": 181,
+      "description": "They are husband and wife, though he passes her off as his sister.",
+      "quote": "The lady who has passed here as Miss Stapleton is in reality his wife.",
+      "unitId": "u181"
+    },
+    {
+      "from": "stapleton",
+      "to": "henry-baskerville",
+      "type": "rival",
+      "unlockUnit": 173,
+      "description": "Stapleton angrily rejects Sir Henry’s attentions to Beryl.",
+      "quote": "What was I doing with the lady? How dared I offer her attentions which were distasteful to her?",
+      "unitId": "u173"
+    },
+    {
+      "from": "henry-baskerville",
+      "to": "beryl-stapleton",
+      "type": "ally",
+      "unlockUnit": 173,
+      "description": "He falls in love with her.",
+      "quote": "I just felt that she was made for me",
+      "unitId": "u173"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "stapleton",
+      "type": "rival",
+      "unlockUnit": 184,
+      "description": "Holmes recognizes the Baskerville likeness and sees through the naturalist.",
+      "quote": "The face of Stapleton had sprung out of the canvas.",
+      "unitId": "u184"
+    },
+    {
+      "from": "abe-slaneу",
+      "to": "elsie-cubitt",
+      "type": "rival",
+      "unlockUnit": 205,
+      "description": "He claims a prior right to her and threatens her husband.",
+      "quote": "I tell you that I had the first right to her, and that I was only claiming my own.",
+      "unitId": "u205"
+    },
+    {
+      "from": "john-douglas",
+      "to": "ettie-shafter",
+      "type": "family",
+      "unlockUnit": 286,
+      "description": "They marry after the Scowrer case is over.",
+      "quote": "Ten days later they were married in Chicago",
+      "unitId": "u286"
+    },
+    {
+      "from": "don-murillo",
+      "to": "miss-burnet",
+      "type": "rival",
+      "unlockUnit": 292,
+      "description": "She has hunted him since he murdered her husband and imprisoned her.",
+      "quote": "I join in it because there is no other way in the world by which justice can be gained.",
+      "unitId": "u292"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "baron-gruner",
+      "type": "rival",
+      "unlockUnit": 316,
+      "description": "Holmes is hired to stop Gruner’s marriage to Violet de Merville.",
+      "quote": "I should say that there is no more dangerous man in Europe.",
+      "unitId": "u316"
+    },
+    {
+      "from": "baron-gruner",
+      "to": "violet-de-merville",
+      "type": "ally",
+      "unlockUnit": 316,
+      "description": "They are engaged, and she is utterly infatuated.",
+      "quote": "She dotes upon him, she is obsessed by him.",
+      "unitId": "u316"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "killer-evans",
+      "type": "rival",
+      "unlockUnit": 334,
+      "description": "Holmes exposes the false Garrideb as a dangerous criminal.",
+      "quote": "He is none other than ‘Killer’ Evans, of sinister and murderous reputation.",
+      "unitId": "u334"
+    },
+    {
+      "from": "killer-evans",
+      "to": "john-watson",
+      "type": "rival",
+      "unlockUnit": 335,
+      "description": "He shoots Watson during his capture.",
+      "quote": "In an instant he had whisked out a revolver from his breast and had fired two shots.",
+      "unitId": "u335"
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "lauriston-gardens-murder",
+      "title": "The Lauriston Gardens murder",
+      "question": "Who killed Enoch Drebber in the empty house, and why?",
+      "openedUnit": 6,
+      "resolvedUnit": 15,
+      "quotes": [
+        {
+          "unitId": "u6",
+          "quote": "There has been a bad business during the night at 3, Lauriston Gardens, off the Brixton Road."
+        },
+        {
+          "unitId": "u15",
+          "quote": "Mr. Jefferson Hope, the murderer of Enoch Drebber and of Joseph Stangerson"
+        }
+      ]
+    },
+    {
+      "id": "agra-treasure",
+      "title": "The Agra treasure",
+      "question": "Where did Mary Morstan’s pearls come from, and what became of the treasure?",
+      "openedUnit": 32,
+      "resolvedUnit": 53,
+      "quotes": [
+        {
+          "unitId": "u32",
+          "quote": "a small card-board box addressed to me, which I found to contain a very large and lustrous pearl."
+        }
+      ]
+    },
+    {
+      "id": "captain-morstan-fate",
+      "title": "The fate of Captain Morstan",
+      "question": "What happened to Mary’s father after he vanished in 1878?",
+      "openedUnit": 32,
+      "resolvedUnit": 35,
+      "quotes": [
+        {
+          "unitId": "u32",
+          "quote": "no word has ever been heard of my unfortunate father"
+        },
+        {
+          "unitId": "u35",
+          "quote": "we concealed not only the body, but also the treasure"
+        }
+      ]
+    },
+    {
+      "id": "bartholomew-murder",
+      "title": "The murder of Bartholomew Sholto",
+      "question": "Who killed Bartholomew Sholto, and how?",
+      "openedUnit": 36,
+      "resolvedUnit": 48,
+      "quotes": [
+        {
+          "unitId": "u36",
+          "quote": "There is something amiss with Bartholomew!"
+        },
+        {
+          "unitId": "u48",
+          "quote": "It was that little hell-hound Tonga who shot one of his cursed darts into him."
+        }
+      ]
+    },
+    {
+      "id": "bohemia-photograph",
+      "title": "The Bohemian photograph",
+      "question": "How can the King recover the compromising photograph from Irene Adler?",
+      "openedUnit": 55,
+      "resolvedUnit": 58,
+      "quotes": [
+        {
+          "unitId": "u55",
+          "quote": "Threatens to send them the photograph."
+        },
+        {
+          "unitId": "u58",
+          "quote": "the best plans of Mr. Sherlock Holmes were beaten by a woman’s wit"
+        }
+      ]
+    },
+    {
+      "id": "red-headed-league",
+      "title": "The Red-Headed League",
+      "question": "What is the real purpose of the absurd league which employs Jabez Wilson?",
+      "openedUnit": 58,
+      "resolvedUnit": 62,
+      "quotes": [
+        {
+          "unitId": "u58",
+          "quote": "TO THE RED-HEADED LEAGUE: On account of the bequest of the late Ezekiah Hopkins"
+        },
+        {
+          "unitId": "u62",
+          "quote": "it was perfectly obvious from the first that the only possible object of this rather fantastic business"
+        }
+      ]
+    },
+    {
+      "id": "speckled-band",
+      "title": "The speckled band",
+      "question": "What killed Julia Stoner in her locked room, and what is the “band”?",
+      "openedUnit": 81,
+      "resolvedUnit": 85,
+      "quotes": [
+        {
+          "unitId": "u85",
+          "quote": "The idea of a snake instantly occurred to me"
+        }
+      ]
+    },
+    {
+      "id": "baskerville-hound",
+      "title": "The Hound of the Baskervilles",
+      "question": "Is the spectral hound real, and who is behind the deaths at Baskerville Hall?",
+      "openedUnit": 155,
+      "resolvedUnit": 189,
+      "quotes": [
+        {
+          "unitId": "u155",
+          "quote": "there stood a foul thing, a great, black beast, shaped like a hound, yet larger than any hound that ever mortal eye has rested upon."
+        },
+        {
+          "unitId": "u189",
+          "quote": "The use of artificial means to make the creature diabolical was a flash of genius upon his part."
+        }
+      ]
+    },
+    {
+      "id": "holmes-death",
+      "title": "The death of Sherlock Holmes",
+      "question": "Did Holmes really die at Reichenbach Falls?",
+      "openedUnit": 151,
+      "resolvedUnit": 193,
+      "quotes": [
+        {
+          "unitId": "u151",
+          "quote": "It was the last that I was ever destined to see of him in this world."
+        },
+        {
+          "unitId": "u193",
+          "quote": "Sherlock Holmes was standing smiling at me across my study table."
+        }
+      ]
+    },
+    {
+      "id": "moriarty-organization",
+      "title": "The Moriarty organization",
+      "question": "Who is the hidden force behind London crime, and can he be broken?",
+      "openedUnit": 148,
+      "resolvedUnit": 195,
+      "quotes": [
+        {
+          "unitId": "u148",
+          "quote": "He is the Napoleon of crime, Watson."
+        },
+        {
+          "unitId": "u195",
+          "quote": "Colonel Sebastian Moran, who shot the Honourable Ronald Adair with an expanding bullet from an air-gun"
+        }
+      ]
+    },
+    {
+      "id": "yellow-face",
+      "title": "The yellow face",
+      "question": "Who is the livid-faced creature in the cottage, and why is Effie Munro so secretive?",
+      "openedUnit": 113,
+      "resolvedUnit": 115,
+      "quotes": [
+        {
+          "unitId": "u113",
+          "quote": "there was something unnatural and inhuman about the face."
+        },
+        {
+          "unitId": "u115",
+          "quote": "My husband died at Atlanta. My child survived."
+        }
+      ]
+    },
+    {
+      "id": "copper-beeches",
+      "title": "The Copper Beeches",
+      "question": "Why has Violet Hunter been hired on such strange terms, and who is imprisoned in the wing?",
+      "openedUnit": 101,
+      "resolvedUnit": 102,
+      "quotes": [
+        {
+          "unitId": "u101",
+          "quote": "The centre door was closed, and across the outside of it had been fastened one of the broad bars of an iron bed"
+        },
+        {
+          "unitId": "u102",
+          "quote": "She was never happy at home, Miss Alice wasn’t"
+        }
+      ]
+    },
+    {
+      "id": "silver-blaze",
+      "title": "Silver Blaze",
+      "question": "Where is the champion horse, and who killed its trainer?",
+      "openedUnit": 103,
+      "resolvedUnit": 107,
+      "quotes": [
+        {
+          "unitId": "u103",
+          "quote": "the singular disappearance of the favourite for the Wessex Cup, and the tragic murder of its trainer."
+        },
+        {
+          "unitId": "u107",
+          "quote": "Straker had led out the horse to a hollow where his light would be invisible."
+        }
+      ]
+    },
+    {
+      "id": "blue-carbuncle",
+      "title": "The blue carbuncle",
+      "question": "How did the stolen Countess’s carbuncle come to be inside a Christmas goose?",
+      "openedUnit": 78,
+      "resolvedUnit": 81,
+      "quotes": [
+        {
+          "unitId": "u78",
+          "quote": "Not the Countess of Morcar’s blue carbuncle!"
+        },
+        {
+          "unitId": "u81",
+          "quote": "This fellow will not go wrong again; he is too terribly frightened."
+        }
+      ]
+    },
+    {
+      "id": "norwood-builder",
+      "title": "The Norwood Builder",
+      "question": "Did John McFarlane murder Jonas Oldacre, and where is Oldacre’s body?",
+      "openedUnit": 196,
+      "resolvedUnit": 200,
+      "quotes": [
+        {
+          "unitId": "u200",
+          "quote": "Lestrade, allow me to present you with your principal missing witness, Mr. Jonas Oldacre."
+        }
+      ]
+    },
+    {
+      "id": "dancing-men",
+      "title": "The dancing men",
+      "question": "Who is sending the grotesque dancing figures, and what do they threaten?",
+      "openedUnit": 201,
+      "resolvedUnit": 205,
+      "quotes": [
+        {
+          "unitId": "u201",
+          "quote": "It is frightening her to death."
+        },
+        {
+          "unitId": "u205",
+          "quote": "The most dangerous crook in Chicago."
+        }
+      ]
+    },
+    {
+      "id": "second-stain",
+      "title": "The second stain",
+      "question": "Who stole the European Secretary’s secret letter?",
+      "openedUnit": 245,
+      "resolvedUnit": 249,
+      "quotes": [
+        {
+          "unitId": "u245",
+          "quote": "That is a State secret of the utmost importance"
+        },
+        {
+          "unitId": "u249",
+          "quote": "We also have our diplomatic secrets"
+        }
+      ]
+    },
+    {
+      "id": "birlstone-murder",
+      "title": "The Birlstone tragedy",
+      "question": "Who killed John Douglas in the moated Manor House?",
+      "openedUnit": 253,
+      "resolvedUnit": 266,
+      "quotes": [
+        {
+          "unitId": "u253",
+          "quote": "Mr. Douglas of Birlstone Manor House was horribly murdered last night!"
+        },
+        {
+          "unitId": "u266",
+          "quote": "There’s the story of the Valley of Fear."
+        }
+      ]
+    },
+    {
+      "id": "scourrers",
+      "title": "The Scowrers",
+      "question": "What is the criminal society which rules the coal valley, and can it be broken?",
+      "openedUnit": 270,
+      "resolvedUnit": 286,
+      "quotes": [
+        {
+          "unitId": "u270",
+          "quote": "There’s only one set of affairs that you’ll hear of in these parts, and that’s the affairs of the Scowrers."
+        },
+        {
+          "unitId": "u286",
+          "quote": "The cloud was lifted forever from the valley."
+        }
+      ]
+    },
+    {
+      "id": "wisteria-lodge",
+      "title": "Wisteria Lodge",
+      "question": "Why did Garcia’s household vanish, and who is the strange recluse at High Gable?",
+      "openedUnit": 287,
+      "resolvedUnit": 292,
+      "quotes": [
+        {
+          "unitId": "u287",
+          "quote": "Have just had most incredible and grotesque experience."
+        },
+        {
+          "unitId": "u292",
+          "quote": "is Don Murillo, once called the Tiger of San Pedro."
+        }
+      ]
+    },
+    {
+      "id": "bruce-partington",
+      "title": "The Bruce-Partington plans",
+      "question": "How did the stolen submarine plans come to be on the dead clerk Cadogan West?",
+      "openedUnit": 293,
+      "resolvedUnit": 298,
+      "quotes": [
+        {
+          "unitId": "u298",
+          "quote": "In his trunk were found the invaluable Bruce-Partington plans"
+        }
+      ]
+    },
+    {
+      "id": "devil-foot",
+      "title": "The Devil’s Foot",
+      "question": "What drove the Tregennis family mad and killed Brenda?",
+      "openedUnit": 298,
+      "resolvedUnit": 301,
+      "quotes": [
+        {
+          "unitId": "u298",
+          "quote": "The sister lay back stone-dead in her chair, while the two brothers sat on each side of her laughing, shouting, and singing, the senses stricken clean out of them."
+        }
+      ]
+    },
+    {
+      "id": "red-circle",
+      "title": "The Red Circle",
+      "question": "Who is the unseen lodger, and why is a woman in terror of the Red Circle?",
+      "openedUnit": 302,
+      "resolvedUnit": 305,
+      "quotes": [
+        {
+          "unitId": "u305",
+          "quote": "By George! it’s Black Gorgiano himself!"
+        }
+      ]
+    },
+    {
+      "id": "lady-frances",
+      "title": "The disappearance of Lady Frances Carfax",
+      "question": "Where has Lady Frances Carfax gone, and who are the missionary couple escorting her?",
+      "openedUnit": 306,
+      "resolvedUnit": 309,
+      "quotes": [
+        {
+          "unitId": "u306",
+          "quote": "Nearly five weeks have passed without a word."
+        },
+        {
+          "unitId": "u309",
+          "quote": "It’s a missing lady, Sergeant, and we think she is in that house."
+        }
+      ]
+    },
+    {
+      "id": "dying-detective",
+      "title": "The dying detective",
+      "question": "Is Holmes really dying, and who is the doctor he insists upon seeing?",
+      "openedUnit": 309,
+      "resolvedUnit": 311,
+      "quotes": []
+    },
+    {
+      "id": "sussex-vampire",
+      "title": "The Sussex vampire",
+      "question": "Is Mrs. Ferguson really a vampire who drinks her baby’s blood?",
+      "openedUnit": 329,
+      "resolvedUnit": 331,
+      "quotes": []
+    },
+    {
+      "id": "thor-bridge",
+      "title": "The problem of Thor Bridge",
+      "question": "Who killed Mrs. Neil Gibson, and why was the revolver in the governess’s wardrobe?",
+      "openedUnit": 336,
+      "resolvedUnit": 338,
+      "quotes": [
+        {
+          "unitId": "u336",
+          "quote": "The wife was found in the grounds nearly half a mile from the house, late at night, clad in her dinner dress, with a shawl over her shoulders and a revolver bullet through her brain."
+        }
+      ]
+    },
+    {
+      "id": "veiled-lodger",
+      "title": "The veiled lodger",
+      "question": "What terrible secret hides behind the veil of Mrs. Ronder?",
+      "openedUnit": 347,
+      "resolvedUnit": 348,
+      "quotes": [
+        {
+          "unitId": "u347",
+          "quote": "It was in the night, and it fair rang through the house and sent the shivers through me."
+        },
+        {
+          "unitId": "u348",
+          "quote": "Two living and beautiful brown eyes looking sadly out from that grisly ruin"
+        }
+      ]
+    },
+    {
+      "id": "shoscombe-old-place",
+      "title": "Shoscombe Old Place",
+      "question": "Why has Sir Robert quarrelled with his sister, and what is he doing in the crypt?",
+      "openedUnit": 349,
+      "resolvedUnit": 350,
+      "quotes": [
+        {
+          "unitId": "u349",
+          "quote": "I believe Shoscombe Prince and the Derby have turned his brain."
+        }
+      ]
+    },
+    {
+      "id": "retired-colourman",
+      "title": "The retired colourman",
+      "question": "Did Josiah Amberley’s wife really elope with his savings, or is his story a lie?",
+      "openedUnit": 351,
+      "resolvedUnit": 353,
+      "quotes": [
+        {
+          "unitId": "u353",
+          "quote": "What did you do with the bodies?"
+        }
+      ]
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "drebber-is-lucys-husband",
+      "fromUnit": 6,
+      "toUnit": 24,
+      "note": "The murdered American at Lauriston Gardens is later shown to be Lucy Ferrier’s forced husband, which explains Hope’s vengeance.",
+      "quotes": [
+        {
+          "unitId": "u6",
+          "quote": "Enoch J. Drebber, Cleveland, Ohio, U.S.A."
+        },
+        {
+          "unitId": "u24",
+          "quote": "She was married yesterday to young Drebber."
+        }
+      ]
+    },
+    {
+      "id": "the-wedding-ring",
+      "fromUnit": 9,
+      "toUnit": 25,
+      "note": "The ring found by the corpse was taken by Hope from Lucy’s finger after her death.",
+      "quotes": [
+        {
+          "unitId": "u9",
+          "quote": "The ring, man, the ring: that was what he came back for."
+        },
+        {
+          "unitId": "u25",
+          "quote": "he took the wedding-ring from her finger."
+        }
+      ]
+    },
+    {
+      "id": "cocaine-habit",
+      "fromUnit": 30,
+      "toUnit": 53,
+      "note": "Holmes’s cocaine habit, shown at the start of the Sign of Four, returns in its final line.",
+      "quotes": [
+        {
+          "unitId": "u30",
+          "quote": "Three times a day for many months I had witnessed this performance"
+        },
+        {
+          "unitId": "u53",
+          "quote": "there still remains the cocaine-bottle."
+        }
+      ]
+    },
+    {
+      "id": "irene-adler-remembered",
+      "fromUnit": 54,
+      "toUnit": 78,
+      "note": "Holmes’s defeat by Irene Adler is still remembered years later as one of his notable cases.",
+      "quotes": [
+        {
+          "unitId": "u54",
+          "quote": "To Sherlock Holmes she is always _the_ woman."
+        }
+      ]
+    },
+    {
+      "id": "jezail-wound",
+      "fromUnit": 2,
+      "toUnit": 30,
+      "note": "Watson’s old Afghan wound recurs, though its location shifts from shoulder to leg.",
+      "quotes": [
+        {
+          "unitId": "u2",
+          "quote": "There I was struck on the shoulder by a Jezail bullet"
+        },
+        {
+          "unitId": "u30",
+          "quote": "I had a Jezail bullet through it some time before"
+        }
+      ]
+    },
+    {
+      "id": "watson-marriage-and-loss",
+      "fromUnit": 54,
+      "toUnit": 194,
+      "note": "Watson’s marriage separated him from Holmes; by the time Holmes returns Watson is widowed and back at Baker Street.",
+      "quotes": [
+        {
+          "unitId": "u54",
+          "quote": "My marriage had drifted us away from each other."
+        },
+        {
+          "unitId": "u194",
+          "quote": "In some manner he had learned of my own sad bereavement"
+        }
+      ]
+    },
+    {
+      "id": "holmes-returns",
+      "fromUnit": 151,
+      "toUnit": 193,
+      "note": "Watson’s account of Holmes’s death is reversed when Holmes reappears.",
+      "quotes": [
+        {
+          "unitId": "u151",
+          "quote": "It was the last that I was ever destined to see of him in this world."
+        },
+        {
+          "unitId": "u193",
+          "quote": "Sherlock Holmes was standing smiling at me across my study table."
+        }
+      ]
+    },
+    {
+      "id": "moran-again",
+      "fromUnit": 195,
+      "toUnit": 254,
+      "note": "Moran, captured in the Empty House affair, is described in the Valley of Fear as Moriarty’s right-hand man.",
+      "quotes": [
+        {
+          "unitId": "u195",
+          "quote": "Colonel Sebastian Moran, who shot the Honourable Ronald Adair with an expanding bullet from an air-gun"
+        },
+        {
+          "unitId": "u254",
+          "quote": "His chief of staff is Colonel Sebastian Moran"
+        }
+      ]
+    },
+    {
+      "id": "the-scowrers-explained",
+      "fromUnit": 252,
+      "toUnit": 270,
+      "note": "The vague cipher warning about Douglas is tied to the American Scowrers whose history fills Part II.",
+      "quotes": [
+        {
+          "unitId": "u252",
+          "quote": "It is obviously an attempt to convey secret information."
+        },
+        {
+          "unitId": "u270",
+          "quote": "There’s only one set of affairs that you’ll hear of in these parts, and that’s the affairs of the Scowrers."
+        }
+      ]
+    },
+    {
+      "id": "douglas-is-edwards",
+      "fromUnit": 253,
+      "toUnit": 286,
+      "note": "The murdered Sussex squire proves to be the Pinkerton detective who broke the Scowrers.",
+      "quotes": [
+        {
+          "unitId": "u253",
+          "quote": "Mr. Douglas of Birlstone Manor House was horribly murdered last night!"
+        },
+        {
+          "unitId": "u286",
+          "quote": "They tell me his name is Edwards"
+        }
+      ]
+    },
+    {
+      "id": "mycroft-again",
+      "fromUnit": 138,
+      "toUnit": 295,
+      "note": "Mycroft, first met in the Greek Interpreter, becomes the government official who calls Holmes into the Bruce-Partington case.",
+      "quotes": [
+        {
+          "unitId": "u138",
+          "quote": "my brother Mycroft possesses it in a larger degree than I do."
+        }
+      ]
+    },
+    {
+      "id": "moriarty-returns",
+      "fromUnit": 148,
+      "toUnit": 252,
+      "note": "Holmes’s long war with Moriarty reappears in the Valley of Fear, where a frightened informer writes in cipher.",
+      "quotes": [
+        {
+          "unitId": "u148",
+          "quote": "He is the Napoleon of crime, Watson."
+        },
+        {
+          "unitId": "u252",
+          "quote": "You have heard me speak of Professor Moriarty?"
+        }
+      ]
+    },
+    {
+      "id": "the-family-legend",
+      "fromUnit": 155,
+      "toUnit": 186,
+      "note": "The old Baskerville legend of a monstrous hound is finally embodied in the beast Holmes shoots on the moor.",
+      "quotes": [
+        {
+          "unitId": "u155",
+          "quote": "a great, black beast, shaped like a hound, yet larger than any hound that ever mortal eye has rested upon."
+        },
+        {
+          "unitId": "u186",
+          "quote": "A hound it was, an enormous coal-black hound, but not such a hound as mortal eyes have ever seen."
+        }
+      ]
+    },
+    {
+      "id": "the-birlstone-corpse",
+      "fromUnit": 256,
+      "toUnit": 267,
+      "note": "The dead man in the Manor House is not Douglas but his enemy Ted Baldwin.",
+      "quotes": [
+        {
+          "unitId": "u256",
+          "quote": "The dead man lay on his back, sprawling with outstretched limbs in the centre of the room."
+        },
+        {
+          "unitId": "u267",
+          "quote": "there I was, staring down at all that was left of Ted Baldwin."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "title": "The Complete Sherlock Holmes",
+    "corpusId": "sherlock",
+    "unitCount": 355,
+    "corpusHash": "c637d0c54bcb4de8d498887f39dabc5d00467be228bd43626ea63c49233e6227",
+    "model": "subq-savant-1.4",
+    "promptVersion": "world-compiler-v1",
+    "compilerVersion": "0.1.0",
+    "createdAt": "2026-12-10T03:26:46.855Z"
+  }
+}

@@ -1,6 +1,10 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import {
   BenchQuestionFileSchema,
+  UniverseSchema,
+  applyLeakFixes,
+  auditDeterministic,
+  auditWithSavant,
   ingestCorpus,
   loadManifest,
   loadUnits,
@@ -148,11 +152,37 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === "audit") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const universePath = str(flags.universe) ?? `${dataDir}/universe.json`;
+    const universe = UniverseSchema.parse(JSON.parse(await readFile(universePath, "utf8")));
+    const units = await loadUnits(dataDir);
+    let leaks = auditDeterministic(universe, units);
+    console.log(`deterministic audit: ${leaks.length} leaks`);
+    if (flags.llm) {
+      const llmLeaks = await auditWithSavant({
+        universe,
+        units,
+        client: makeClient(),
+        log: (line) => console.log(line),
+      });
+      console.log(`savant audit: ${llmLeaks.length} leaks`);
+      leaks = leaks.concat(llmLeaks);
+    }
+    const fixed = applyLeakFixes(universe, leaks);
+    const outPath = str(flags.out) ?? universePath;
+    await writeFile(outPath, JSON.stringify(fixed, null, 2), "utf8");
+    console.log(`audited universe written -> ${outPath} (${leaks.length} fixed)`);
+    return;
+  }
+
   console.log(`Unspoiled CLI
 
 Usage:
   unspoiled ingest  --corpus <id> [--input corpora/<id>] [--out data/<id>] [--max-unit-chars N]
   unspoiled compile --corpus <id> [--data data/<id>] [--max-units N] [--out <file>]
+  unspoiled audit   --corpus <id> [--llm] [--universe <file>] [--out <file>]
   unspoiled ask     --corpus <id> --unit N --question "..." [--data data/<id>]
   unspoiled recap   --corpus <id> --unit N [--data data/<id>]
   unspoiled bench   --corpus <id> [--questions <file>] [--limit N] [--out <file>]

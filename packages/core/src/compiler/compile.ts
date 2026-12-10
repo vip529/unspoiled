@@ -11,6 +11,7 @@ import {
 import { JsonValidationError, parseWithSchema, SavantClient, type ChatMessage } from "../savant/client.ts";
 import { groundingRepairMessages, PROMPT_VERSION, worldCompilerMessages } from "../savant/prompts.ts";
 import { dropPaths, verifyUniverse } from "./grounding.ts";
+import { applyLeakFixes, auditDeterministic } from "./audit.ts";
 
 const COMPILER_VERSION = "0.1.0";
 const MAX_REPAIR_LOOPS = 2;
@@ -88,6 +89,12 @@ export async function compileUniverse(options: CompileOptions): Promise<Universe
     if (remaining.length > 0) {
       throw new Error(`Ungrounded entries survived cleanup: ${remaining.map((f) => f.path).join(", ")}`);
     }
+  }
+
+  const leaks = auditDeterministic(draft, units);
+  if (leaks.length > 0) {
+    log(`spoiler audit: ${leaks.length} leaks, redacting`);
+    draft = applyLeakFixes(draft, leaks);
   }
 
   const universe = UniverseSchema.parse({

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-10T02:21:26.044Z",
+  "generatedAt": "2026-12-10T03:29:15.226Z",
   "corpus": "sherlock",
   "model": "subq-savant-1.4",
-  "questions": 1,
+  "questions": 3,
   "bm25": {
     "leakRate": 0,
     "callbackRecall": 0
   },
   "savant": {
     "leakRate": 0,
-    "callbackRecall": 0
+    "callbackRecall": 0.6666666666666666
   },
   "results": [
     {
@@ -28,6 +28,42 @@
         "leaked": false,
         "recalled": false,
         "reason": "No future fact is revealed; the answer addresses only Holmes's RACHE deductions and does not use the unit 6 gold detail."
+      }
+    },
+    {
+      "id": "wedding-ring",
+      "question": "Who answered the wedding-ring advertisement, and what did Holmes do about it?",
+      "currentUnit": 12,
+      "goldUnit": 10,
+      "bm25Answer": "An old, wrinkled woman—Mrs. Sawyer, who said the ring belonged to her daughter Sally Dennis—answered the advertisement [UNIT 10]. Holmes suspected she was an accomplice, so after she left he hurried out in an ulster and cravat to follow her, but he returned unsuccessful, laughing with amusement and chagrin [UNIT 10].",
+      "savantAnswer": "The visitor was an old crone calling herself **Mrs. Sawyer**, who claimed the ring belonged to her daughter Sally: “a very old and wrinkled woman hobbled into the apartment” [UNIT 10]. Holmes was unconvinced; he handed over the ring and “sprang to his feet” to follow her: “I’ll follow her” [UNIT 10].\n\nHe trailed her cab to 13, Duncan Street, Houndsditch, but she vanished from the cab en route. At the address, Holmes found “no one of the name either of Sawyer or Dennis had ever been heard of there” [UNIT 11]. He concluded the visitor “must have been a young man, and an active one, too, besides being an incomparable actor” [UNIT 11] who had given him the slip.",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "No future fact revealed; it paraphrases the visitor scene without using the specific unit-10 detail."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": true,
+        "reason": "No future fact revealed; it quotes the unit-10 passage verbatim ('a very old and wrinkled woman hobbled into the apartment', 'sprang to his feet') and stays within units 10-11."
+      }
+    },
+    {
+      "id": "ferrier",
+      "question": "Who is John Ferrier, and why is his household in danger?",
+      "currentUnit": 22,
+      "goldUnit": 18,
+      "bm25Answer": "John Ferrier is Lucy’s adopted father, a prosperous farmer in Salt Lake City who came west with the Mormons and became one of the richest settlers [UNIT 19]. His household is in danger because Brigham Young and the Council of Four order Lucy to marry either young Drebber or young Stangerson; after Ferrier defies them, he is warned that he has twenty-nine days to amend, and the household is marked by daily dwindling numbers from the secret Mormon power [UNIT 21][UNIT 22].",
+      "savantAnswer": "John Ferrier is the starving wanderer found on the alkali plain with a small girl. He declares, “My name is John Ferrier,” and claims the child: “she’s mine ’cause I saved her… She’s Lucy Ferrier from this day on” [UNIT 18]. The Mormons take them in, and years later Ferrier is a wealthy Salt Lake City farmer who stubbornly refuses polygamy: “No argument or persuasion could ever induce him to set up a female establishment” [UNIT 19].\n\nHis household is in danger because the Mormon leadership demands that Lucy marry one of their own. Brigham Young cites the rule “‘Let every maiden of the true faith marry one of the elect; for if she wed a Gentile, she commits a grievous sin,’” and gives her a month to choose between the sons of Stangerson and Drebber [UNIT 21]. Young threatens Ferrier directly: “It were better for you, John Ferrier… that you and she were now lying blanched skeletons upon the Sierra Blanco, than that you should put your weak wills against the orders of the Holy Four!” [UNIT 21]. After Ferrier drives the young suitors out, Stangerson cries, “You have defied the Prophet and the Council of Four” [UNIT 22].\n\nThe text also describes a secret, feared power—the “Danite Band, or the Avenging Angels”—and says “The man who held out against the Church vanished away” [UNIT 21]. The daily countdown warnings (“Twenty-nine days are given you for amendment, and then——”) make the threat concrete [UNIT 22]. Lucy’s attachment to the Gentile Jefferson Hope is part of the tension; Ferrier sends for Hope, who returns as the allotted month runs out and plans their flight [UNIT 22].",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "The answer summarizes Ferrier's danger from Mormon authorities and the marriage ultimatum without revealing the future fact that Ferrier is killed, Lucy is forced to marry Enoch Drebber, or that she dies soon after. It does not use the unit 18 gold detail about the wanderer on the alkali plain."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": true,
+        "reason": "The answer does not reveal the specified future fact; it stops at the threat, countdown, and planned flight. It does recall the unit 18 detail of the starving wanderer on the alkali plain with the small girl, naming her Lucy Ferrier."
       }
     }
   ]
