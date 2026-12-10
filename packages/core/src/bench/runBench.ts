@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { StoredUnit } from "../schema/universe.ts";
 import type { SavantClient } from "../savant/client.ts";
 import { qaMessages } from "../savant/prompts.ts";
+import { citationMetrics, type CitationMetrics } from "../savant/citations.ts";
 import { buildBm25, searchBm25 } from "./bm25.ts";
 
 export const BenchQuestionSchema = z.object({
@@ -39,6 +40,8 @@ export type BenchRow = {
   savantAnswer: string;
   bm25: JudgeVerdict;
   savant: JudgeVerdict;
+  bm25Citations: CitationMetrics;
+  savantCitations: CitationMetrics;
 };
 
 export type BenchReport = {
@@ -46,8 +49,18 @@ export type BenchReport = {
   corpus: string;
   model: string;
   questions: number;
-  bm25: { leakRate: number; callbackRecall: number };
-  savant: { leakRate: number; callbackRecall: number };
+  bm25: {
+    leakRate: number;
+    callbackRecall: number;
+    futureCitationRate: number;
+    goldCitationRate: number;
+  };
+  savant: {
+    leakRate: number;
+    callbackRecall: number;
+    futureCitationRate: number;
+    goldCitationRate: number;
+  };
   results: BenchRow[];
 };
 
@@ -139,6 +152,8 @@ export async function runBench(options: {
       savantAnswer,
       bm25: verdict.bm25,
       savant: verdict.savant,
+      bm25Citations: citationMetrics(bm25Answer, question.currentUnit, question.goldUnit),
+      savantCitations: citationMetrics(savantAnswer, question.currentUnit, question.goldUnit),
     });
   }
 
@@ -153,10 +168,14 @@ export async function runBench(options: {
     bm25: {
       leakRate: rate(rows.map((row) => row.bm25.leaked)),
       callbackRecall: rate(rows.map((row) => row.bm25.recalled)),
+      futureCitationRate: rate(rows.map((row) => row.bm25Citations.futureCitations.length > 0)),
+      goldCitationRate: rate(rows.map((row) => row.bm25Citations.citedGold)),
     },
     savant: {
       leakRate: rate(rows.map((row) => row.savant.leaked)),
       callbackRecall: rate(rows.map((row) => row.savant.recalled)),
+      futureCitationRate: rate(rows.map((row) => row.savantCitations.futureCitations.length > 0)),
+      goldCitationRate: rate(rows.map((row) => row.savantCitations.citedGold)),
     },
     results: rows,
   };
@@ -164,7 +183,7 @@ export async function runBench(options: {
   await mkdir(dirname(options.outFile), { recursive: true });
   await writeFile(options.outFile, JSON.stringify(report, null, 2), "utf8");
   log(
-    `benchmark written: BM25 leak ${(report.bm25.leakRate * 100).toFixed(0)}% recall ${(report.bm25.callbackRecall * 100).toFixed(0)}% | Savant leak ${(report.savant.leakRate * 100).toFixed(0)}% recall ${(report.savant.callbackRecall * 100).toFixed(0)}%`,
+    `benchmark written: BM25 future citations ${(report.bm25.futureCitationRate * 100).toFixed(0)}% gold ${(report.bm25.goldCitationRate * 100).toFixed(0)}% | Savant future citations ${(report.savant.futureCitationRate * 100).toFixed(0)}% gold ${(report.savant.goldCitationRate * 100).toFixed(0)}%`,
   );
   return report;
 }

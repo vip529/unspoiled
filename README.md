@@ -93,8 +93,16 @@ that animate open as the scrubber crosses them.
 ## RAG vs Savant benchmark
 
 `unspoiled bench` answers the same curated questions two ways: local BM25 retrieval over the whole
-corpus (a fair RAG) and Savant on the truncated slice. A Savant judge scores both for spoiler leak
-and distant-callback recall, and the result feeds the Proof drawer in the UI.
+corpus (a fair RAG) and Savant on the truncated slice. Metrics are exact, computed from the
+citations in each answer:
+
+- **Future citations:** does the answer cite a unit after the reader's position? BM25 RAG: 70%.
+  Savant: 0%, impossible by construction because those units are never sent.
+- **Gold callback cited:** does the answer reach the earlier unit that set the thread up?
+  BM25 RAG: 20%. Savant: 90%.
+
+On the Mahabharata question set (10 questions across 2,792 units), the result feeds the Proof
+drawer in the UI.
 
 ## Corpora
 

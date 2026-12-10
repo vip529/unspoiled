@@ -42,23 +42,23 @@ export function ProofDrawer({ corpus, onClose }: { corpus: string; onClose: () =
             <div className="scorecard">
               <div className="scorecard-title">BM25 RAG</div>
               <div className="scorecard-row">
-                <span>Spoiler leak</span>
-                <strong className="bad">{percent(benchmark.bm25?.leakRate)}</strong>
+                <span>Future citations</span>
+                <strong className="bad">{percent(benchmark.bm25?.futureCitationRate)}</strong>
               </div>
               <div className="scorecard-row">
-                <span>Callback recall</span>
-                <strong>{percent(benchmark.bm25?.callbackRecall)}</strong>
+                <span>Gold callback cited</span>
+                <strong>{percent(benchmark.bm25?.goldCitationRate)}</strong>
               </div>
             </div>
             <div className="scorecard highlight">
               <div className="scorecard-title">SubQ Savant 4M</div>
               <div className="scorecard-row">
-                <span>Spoiler leak</span>
-                <strong className="good">{percent(benchmark.savant?.leakRate)}</strong>
+                <span>Future citations</span>
+                <strong className="good">{percent(benchmark.savant?.futureCitationRate)}</strong>
               </div>
               <div className="scorecard-row">
-                <span>Callback recall</span>
-                <strong className="good">{percent(benchmark.savant?.callbackRecall)}</strong>
+                <span>Gold callback cited</span>
+                <strong className="good">{percent(benchmark.savant?.goldCitationRate)}</strong>
               </div>
             </div>
           </div>
@@ -69,8 +69,8 @@ export function ProofDrawer({ corpus, onClose }: { corpus: string; onClose: () =
             <thead>
               <tr>
                 <th>Question</th>
-                <th>BM25</th>
-                <th>Savant</th>
+                <th>BM25 RAG</th>
+                <th>Savant 4M</th>
               </tr>
             </thead>
             <tbody>
@@ -78,16 +78,18 @@ export function ProofDrawer({ corpus, onClose }: { corpus: string; onClose: () =
                 <tr key={index}>
                   <td>{row.question}</td>
                   <td>
-                    <span className={row.bm25Leaked ? "bad" : "good"}>
-                      {row.bm25Leaked ? "leak" : "safe"}
-                    </span>{" "}
-                    / {row.bm25Recalled ? "recall" : "miss"}
+                    <span className={(row.bm25Citations?.futureCitations.length ?? 0) > 0 ? "bad" : "good"}>
+                      future cites {row.bm25Citations?.futureCitations.length ?? 0}
+                    </span>
+                    {" · "}
+                    {row.bm25Citations?.citedGold ? "gold hit" : "gold miss"}
                   </td>
                   <td>
-                    <span className={row.savantLeaked ? "bad" : "good"}>
-                      {row.savantLeaked ? "leak" : "safe"}
-                    </span>{" "}
-                    / {row.savantRecalled ? "recall" : "miss"}
+                    <span className={(row.savantCitations?.futureCitations.length ?? 0) > 0 ? "bad" : "good"}>
+                      future cites {row.savantCitations?.futureCitations.length ?? 0}
+                    </span>
+                    {" · "}
+                    {row.savantCitations?.citedGold ? "gold hit" : "gold miss"}
                   </td>
                 </tr>
               ))}

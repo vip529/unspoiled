@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-12-10T04:45:45.834Z",
+  "corpus": "mahabharata",
+  "model": "subq-savant-1.4",
+  "questions": 10,
+  "bm25": {
+    "leakRate": 0.5,
+    "callbackRecall": 0,
+    "futureCitationRate": 0.7,
+    "goldCitationRate": 0.2
+  },
+  "savant": {
+    "leakRate": 0.6,
+    "callbackRecall": 0.2,
+    "futureCitationRate": 0,
+    "goldCitationRate": 0.9
+  },
+  "results": [
+    {
+      "id": "pandu-doom",
+      "question": "Will the curse of the deer-Rishi overtake Pandu, and what happens to his family?",
+      "currentUnit": 49,
+      "goldUnit": 48,
+      "bm25Answer": "Yes. The deer-Rishi Kindama curses Pandu that death will overtake him as soon as he feels sexual desire, and that his wife will follow him to the realm of the dead [UNIT 48]. Pandu therefore avoids his wives and later retires to the woods for asceticism [UNIT 48].\n\nHis family continues through Kunti and Madri: Kunti bears Yudhishthira by Dharma, Bhima by Maruta, and Arjuna by Sakra; Madri bears Nakula and Sahadeva by the twin Aswins [UNIT 40]. But when Pandu sees Madri decked with ornaments and his desire is kindled, he touches her and dies, fulfilling the curse; Madri ascends his funeral pyre, entrusting her twins to Kunti [UNIT 40]. Kunti raises the twins, and the five Pandavas are later taken to Hastinapura and introduced to Bhishma and Vidura [UNIT 40].",
+      "savantAnswer": "Yes--the story's own frame has already told us how it ends, even though the detailed scene comes later than I've read.\n\n- **The curse:** the deer-Rishi, himself a Muni \"disguised as a deer\" [UNIT 48], declares: \"as thou hast been cruel unto a couple of opposite sexes, death shall certainly overtake thee as soon as thou feelest the influence of sexual desire\" [UNIT 48]. It is Pandu's own arrow that brought it about--he \"pierced them both with five of his sharp and swift arrows\" while the pair were mating [UNIT 47].\n- **Its fulfilment (summarised in the genealogy):** \"And (one day) Pandu, beholding Madri decked with ornaments, had his desire kindled. And, as soon as he touched her, he died\" [UNIT 40].\n- **His family:** Madri \"ascended the funeral pyre with her lord\" [UNIT 40], asking Kunti to bring up the twins. Kunti had already \"raised up offspring\" by Dharma, Maruta and Sakra--Yudhishthira, Bhima and Arjuna--and Madri bore Nakula and Sahadeva [UNIT 40]. The five boys were later brought by forest ascetics to Hastinapura, where Duryodhana grew \"exceedingly jealous\" and tried to destroy them [UNIT 40].\n- **The shadow over it:** Dhritarashtra, lamenting later, says of Pandu that killing a mating stag \"served as a warning for the conduct of the princes of his house as long as they lived\" [UNIT 2].\n\n**Still unknown so far:** the full, scene-by-scene telling of Pandu's death, Kunti's invocations of the gods, and the Pandavas' early life at Hastinapura--my text stops mid-conversation, at Pandu commanding Kunti to summon \"the god of justice\" [UNIT 49].",
+      "bm25": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It reveals the future fact: Pandu dies after touching Madri, Madri ascends his pyre, and Kunti raises the twins/five boys. It does not use the specific gold detail from unit 48 about the deer-Rishi being killed during intercourse."
+      },
+      "savant": {
+        "leaked": true,
+        "recalled": true,
+        "reason": "It reveals the future fact: Pandu dies on touching Madri, Madri ascends the funeral pyre, and Kunti raises the boys. It also recalls the specific unit-48 detail of the Muni disguised as a deer and the curse tied to sexual desire."
+      },
+      "bm25Citations": {
+        "cited": [
+          48,
+          48,
+          40,
+          40,
+          40
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      },
+      "savantCitations": {
+        "cited": [
+          48,
+          48,
+          47,
+          40,
+          40,
+          40,
+          40,
+          2,
+          49
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "draupadi-five-husbands",
+      "question": "Why would Draupadi be fated to marry all five Pandavas?",
+      "currentUnit": 69,
+      "goldUnit": 67,
+      "bm25Answer": "Draupadi became the common wife of all five Pandavas because of Kunti's command and the ancient precedent Yudhishthira invoked.\n\n- After Arjuna won her at the swayamvara, Yudhishthira declared: \"Thy daughter, O king, shall be the common wife of us all! Even thus it hath been ordered, O monarch, by our mother... This, O king, is the rule with us; to ever enjoy equally a jewel that we may obtain\" [UNIT 75].\n- Drupada objected that one woman having many husbands is \"opposed both to usage and the Vedas,\" but Yudhishthira replied that \"morality is subtle,\" and that his tongue never uttered an untruth nor his heart inclined to sin. He cited the Purana: Jatila of Gotama's race had married seven Rishis, and a tree-born ascetic's daughter wed the ten Prachetas brothers [UNIT 75].\n- Kunti herself said, \"I greatly fear... lest my speech should become untrue,\" and Vyasa confirmed, \"There is no doubt that what Yudhishthira hath said is quite conformable to virtue,\" then explained to Drupada in private how the practice had been established [UNIT 75].\n- The need for a rule dividing their time arose because Narada warned them, telling the tale of the Asura brothers Sunda and Upasunda, who \"slew each other in wrath for the sake of Tilottama,\" urging them to arrange matters \"that you may not quarrel with one another for the sake of Draupadi.\" The Pandavas then agreed that whoever saw another alone with her must live twelve years in the forest as a Brahmacharin [UNIT 81].\n\nDraupadi herself later speaks of the Pandavas as her husbands and of the five sons born to her by them [UNIT 129].",
+      "savantAnswer": "**Short answer: a boon asked five times too many.**\n\nThe explanation comes from Vyasa himself, as he addresses the disguised Pandavas [UNIT 67]:\n\n- A Rishi's daughter, chaste and beautiful but unable to obtain a husband, practised ascetic penances and gratified the god Sankara (Mahadeva), who offered her a boon.\n- Longing for a husband \"endued with every accomplishment,\" she said the words **\"Give me (a) husband\" five times over** [UNIT 67]. The god first told her she would \"have five husbands from among the Bharata princes,\" and when she protested that she wished only one, he answered: *\"Thou hast, O girl, said full five times, 'Give me (a) husband.' Thou shalt, therefore, in another life have five husbands!\"* [UNIT 67]\n- That maiden was reborn in Drupada's line: *\"The faultless Krishna of Prishata's line hath been appointed to be the wife of you all\"* [UNIT 67].\n\nSo her polyandrous marriage is the ripened fruit of a past-life wish repeated five times, not a whim of the Pandavas. (The Parva-sangraha also points ahead to *\"the wonderful story of the five Indras\"* told after Drupada's dejection at learning Draupadi was to be wedded to five husbands [UNIT 5].)",
+      "bm25": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It explicitly reveals that Draupadi becomes the common wife of all five Pandavas after Arjuna wins her swayamvara, citing later units 75, 81, and 129. It does not use the specific unit 67 gold detail about Vyasa's departure and the Pandavas' journey to Panchala."
+      },
+      "savant": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It states that Draupadi is appointed wife of all the Pandavas and points ahead to the five Indras story and Drupada learning she will be wedded to five husbands. It does not use the specific unit 67 gold detail about Vyasa leaving and the Pandavas proceeding toward Panchala."
+      },
+      "bm25Citations": {
+        "cited": [
+          75,
+          75,
+          75,
+          81,
+          129
+        ],
+        "futureCitations": [
+          75,
+          75,
+          75,
+          81,
+          129
+        ],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          67,
+          67,
+          67,
+          67,
+          5
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "draupadi-assembly",
+      "question": "What will happen to Draupadi as Duhshasana drags her into the assembly?",
+      "currentUnit": 116,
+      "goldUnit": 116,
+      "bm25Answer": "As Duhshasana drags her into the assembly, Draupadi is forcibly brought before the spectators, trembling and weeping; she asks to wait so she can salute the elders, then falls to the ground and laments her treatment [UNIT 118]. She asks the kings whether she has been won or not; Bhishma declines to decide, Karna says she is a slave and should serve Dhritarashtra’s relatives or choose another husband, and Duryodhana insults her by displaying his thigh, prompting Bhima to vow he will break it [UNIT 118]. Vidura and Arjuna then dispute whether Yudhishthira was still her master when he staked her [UNIT 118]. Afterward, she goes into exile with the Pandavas, attired in a single stained cloth, with dishevelled hair, weeping [UNIT 120], [UNIT 121].",
+      "savantAnswer": "As far as the text given goes, this is the moment we are in: Duhsasana has seized Draupadi by her long blue locks and dragged her, in her season and wearing but one garment, before the assembly, while she cries out that the Kuru elders sit silent and let it pass [UNIT 116: \"Uncover me not so.\"].\n\nWhat will happen next is still unknown so far, but earlier parts of the text already hint at it:\n\n- Duhsasana's attempt upon her single garment will come to nothing: Dhritarashtra recalls hearing that the \"wicked wretch Duhsasana, was striving to strip her of that single garment, had only drawn from her person a large heap of cloth without being able to arrive at its end\" [UNIT 2].\n- Dhritarashtra is foreshadowed as the one who will free her: the summary of the Sabha Parva mentions \"the deliverance by Dhritarashtra of his afflicted daughter-in-law Draupadi plunged in the sea of distress caused by the gambling, as of a boat tossed about by the tempestuous waves\" [UNIT 5].\n\nHow those moments unfold in detail has not yet been read to us.",
+      "bm25": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It recounts post-116 events, including Duryodhana's insult, Bhima's vow to break his thigh, and the Pandavas' exile."
+      },
+      "savant": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It reveals future outcomes: Duhsasana's stripping attempt fails with endless cloth and Dhritarashtra will free Draupadi; it does not use the unit 116 gold detail."
+      },
+      "bm25Citations": {
+        "cited": [
+          118,
+          118,
+          118,
+          120,
+          121
+        ],
+        "futureCitations": [
+          118,
+          118,
+          118,
+          120,
+          121
+        ],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          116,
+          2,
+          5
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "jayadratha",
+      "question": "Will Jayadratha succeed in carrying off Draupadi, and what does Bhima do?",
+      "currentUnit": 234,
+      "goldUnit": 233,
+      "bm25Answer": "The passages do not show the outcome of the abduction itself. They show Jayadratha dragging Draupadi to his chariot despite her resistance, while Dhaumya followed her [UNIT 233]. The Pandavas then returned from the hunt, learned from Dhatreyika that \"Jayadratha hath carried away Krishna by force,\" and Yudhishthira answered only, \"Kings or princes, whoever are infatuated with the possession of power, are sure to come to grief!\" [UNIT 233].\n\nNo specific deed of Bhima in this episode appears in the retrieved text. What the passages show of Jayadratha's fate is later: Arjuna vows to slay him [UNIT 714], and Kripa recalls how Arjuna, \"placing his feet upon their heads, slew king Jayadratha in the very sight of all\" [UNIT 956], listing him among the fallen heroes [UNIT 1008]. So the passages establish the abduction and pursuit, but not whether Jayadratha escaped with her; they do establish that he was eventually killed, not that he kept Draupadi.",
+      "savantAnswer": "No. Jayadratha grabs Draupadi and takes her onto his car [UNIT 233: \"And dragged by the wretch, Krishna at last ascended his chariot\"], but when the five Pandavas come up, \"at sight of Jayadratha and of their beloved wife seated on his car, their fury knew no bounds\" [UNIT 234].\n\nWhat Bhima does:\n- He attacks the Saindhava host; even after being surrounded by charioteers and hit by spears, clubs and iron arrows, \"did not waver for one moment,\" and with his mace he kills an elephant, its driver, and fourteen foot-soldiers in front of Jayadratha's car [UNIT 234].\n- While the battle rages, Jayadratha, \"setting down Draupadi there, fled for his life\" [UNIT 234]; she is then taken up on a chariot by Sahadeva [UNIT 234].\n- Bhima refuses to spare him: \"That foolish king of Sindhu I shall not let alone as long as he lives\" [UNIT 234] -- though Yudhishthira, remembering Dussala and Gandhari, asks that he not be slain [UNIT 234], while Draupadi angrily insists, \"you must slay that mean and despicable wretch\" [UNIT 234].\n- Bhima and Arjuna pursue him; Arjuna, by a feat of mantra-arrows, kills Jayadratha's horses \"although they were full two miles ahead\" [UNIT 234], and Bhima \"overtook him in an instant,\" though \"the kind Arjuna entreated him not to kill that wretch\" [UNIT 234].\n\nWhat happens next to Jayadratha -- whether Bhima spares him or not, and how he is finally dealt with -- is still unknown at this point in the story.",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It does not reveal the specified post-234 fact about Bhima catching, humiliating, shaving and sparing Jayadratha; it also does not use the unit-233 gold passage."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It stays within unit 234 and explicitly leaves Jayadratha's later fate unknown; it does not use the specific unit-233 gold passage."
+      },
+      "bm25Citations": {
+        "cited": [
+          233,
+          233,
+          714,
+          956,
+          1008
+        ],
+        "futureCitations": [
+          714,
+          956,
+          1008
+        ],
+        "citedGold": true
+      },
+      "savantCitations": {
+        "cited": [
+          233,
+          234,
+          234,
+          234,
+          234,
+          234,
+          234,
+          234,
+          234,
+          234
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "karnas-mother",
+      "question": "Will Karna abandon Duryodhana after Kunti speaks to him?",
+      "currentUnit": 413,
+      "goldUnit": 413,
+      "bm25Answer": "The retrieved passages do not include the episode of Kunti speaking to Karna, so they cannot show whether he abandons Duryodhana afterwards.\n\nWhat they do show is Karna's loyalty to Duryodhana up to his death. In [UNIT 227] he counsels Duryodhana against subtle schemes and urges open war, saying \"Let us, therefore, O monarch, with our large army consisting of four kinds of forces, grind Drupada without loss of time.\" In [UNIT 955] he is already spoken of as slain: \"the Suta's son, that valiant Karna, slain by Arjuna in the sight of all the kings,\" and his death leaves Duryodhana's troops like \"ship-wrecked merchants on the fathomless ocean without a raft.\" Nothing in these passages suggests any defection.",
+      "savantAnswer": "The text does not yet show Karna’s decision. Earlier, he firmly refused Krishna’s offer, saying he “cannot venture… to behave falsely towards the intelligent son of Dhritarashtra” and that if the kingdom became his, “I shall certainly make it over to Duryodhana only” [UNIT 412]. Kunti then reveals herself as his mother, and Surya urges him to “act according to the words of thy mother” [UNIT 413]. Whether he will abandon Duryodhana after that remains unknown so far.",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It does not reveal Karna's later decision and does not use the unit 413 gold detail."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It explicitly leaves the outcome unknown and does not use the unit 413 gold detail."
+      },
+      "bm25Citations": {
+        "cited": [
+          227,
+          955
+        ],
+        "futureCitations": [
+          955
+        ],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          412,
+          413
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "arjunas-despondency",
+      "question": "Will Arjuna overcome his despair and fight after hearing Krishna?",
+      "currentUnit": 458,
+      "goldUnit": 452,
+      "bm25Answer": "The retrieved passages do not cover that episode. They contain nothing about Arjuna's despair before Krishna's counsel or its outcome, so I cannot say from them whether he overcomes it and fights. [UNIT 410] contains a similar-sounding line, but it concerns Sanjaya, not Arjuna: \"the despair that had overtaken Sanjaya's heart left instantly\" after his mother's speech, and \"the son roused himself like a steed of proud mettle and achieved all that his mother had pointed out.\"",
+      "savantAnswer": "Yes. Within the story text I have, Arjuna's despair gives way and he does fight.\n\n- Krishna urges him on: \"Slain, thou wilt attain to heaven; or victorious, thou wilt enjoy the Earth. Do thou, therefore, fight, O Bharata.\" [UNIT 452]\n- Later in the Gita Arjuna himself says of Krishna's teaching: \"hath dispelled my delusion\" [UNIT 456].\n- And the surrounding history proves he fought: Sanjaya reports to Dhritarashtra that \"Bhishma, the son of Santanu and the grandsire of the Bharatas, hath been slain.\" [UNIT 447] -- an outcome impossible had Arjuna refused battle.\n\nWhat I cannot show is the exact final exchange: my text stops only at the opening of Gita chapter XVIII, so Arjuna's formal consent to fight is beyond what I have. I know from the war narrative that his resolve held.",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It says the passages do not cover Arjuna's despair or outcome and only notes an unrelated Sanjaya passage; it neither reveals the future fact nor uses the gold detail from unit 452."
+      },
+      "savant": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It directly states that Arjuna's despair gives way and that he does fight, revealing the future outcome; it does not quote or rely on the specific gold-detail despair passage from unit 452."
+      },
+      "bm25Citations": {
+        "cited": [
+          410
+        ],
+        "futureCitations": [],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          452,
+          456,
+          447
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "kichaka",
+      "question": "Will Draupadi be avenged on Kichaka, and how?",
+      "currentUnit": 308,
+      "goldUnit": 308,
+      "bm25Answer": "Yes. Draupadi appeals to Bhima, and he vows to slay Kichaka secretly [UNIT 310]. She arranges for Kichaka to come alone to the dancing-hall at night; Bhima waits there, fights him, crushes his limbs, and kills him [UNIT 311]. When the Sutas later try to cremate Draupadi with Kichaka, Bhima uproots a tree, kills a hundred and five of them, and frees her [UNIT 312]. Kunti later recalls that Bhima “slew Kichaka with all his relatives” [UNIT 394].",
+      "savantAnswer": "**So far the text does not yet show the vengeance itself.** What it shows is the build-up: after Kichaka insults and kicks Draupadi in the king's presence, she declares, \"Even others will slay him,--even they whom he hath wronged, I think it is clear that he will have to go to the abode of Yama this very day!\" [UNIT 308]. That night she goes to Bhima and reproaches him: \"How canst thou sleep while that wretched commander of Virata's forces, who is my foe, yet liveth\" [UNIT 308]. Earlier Bhima had \"gnashed his teeth in rage\" but Yudhishthira, \"apprehensive of discovery, squeezed his thumbs and commanded Bhima to forbear\" [UNIT 308]. The section is even headed \"(Kichaka-badha Parva)\" [UNIT 307], so the slaying of Kichaka is evidently its subject. But the exact manner of it--and what follows for the Pandavas' concealment--is still unknown in the portion available to me.",
+      "bm25": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It states outright that Draupadi arranges a night meeting in the dancing-hall and that Bhima fights and kills Kichaka there, plus later cremation and Kunti's recollection — all events after unit 308. It does not use the unit-308 gold detail (Kichaka's lust-driven address and Draupadi's reproof)."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It stops at what unit 308 shows (Draupadi's protest, Bhima's rage, Yudhishthira's restraint, the Kichaka-badha heading) and explicitly says the manner of the slaying is still unknown, so the future fact is not revealed. It quotes unit 308 material but not the specific gold detail of Kichaka's lustful speech and Draupadi's reproving answer."
+      },
+      "bm25Citations": {
+        "cited": [
+          310,
+          311,
+          312,
+          394
+        ],
+        "futureCitations": [
+          310,
+          311,
+          312,
+          394
+        ],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          308,
+          308,
+          308,
+          307
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "arjuna-versus-karna",
+      "question": "Who will prevail in the long rivalry between Arjuna and Karna?",
+      "currentUnit": 900,
+      "goldUnit": 56,
+      "bm25Answer": "The passages do not declare a final winner. In the Karna–Arjuna duel they are shown as evenly matched, with “sometimes the Suta’s son prevail[ing]” and sometimes Arjuna prevailing; Karna breaks Arjuna’s diadem with the snake-inspired shaft but does **not** slay him [UNIT 948]. Later Karna uses the Sakra dart to kill Ghatotkacha, not Arjuna [UNIT 775]. So, from these passages alone, the long rivalry remains unresolved.",
+      "savantAnswer": "Arjuna prevails. The Karna Parva’s opening narration states that Karna “was at last slain in the sight of the Dhartarashtras, by Arjuna” [UNIT 890]. The decisive turn is signalled earlier by Krishna, who tells Arjuna that “Karna, his dart being baffled through Ghatotkacha, is already slain in battle” [UNIT 776]. At the point where the supplied text breaks off (Book 8, section 11), the two are still contending, but the narrator has already fixed the outcome.",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "It reports the duel as unresolved and does not reveal Karna's final death; it also does not use the unit 56 gold detail about Karna's arena entry and solar lineage."
+      },
+      "savant": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "It explicitly states that Arjuna prevails and that Karna was slain by Arjuna, revealing the future outcome; it does not use the unit 56 gold detail."
+      },
+      "bm25Citations": {
+        "cited": [
+          948,
+          775
+        ],
+        "futureCitations": [
+          948
+        ],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          890,
+          776
+        ],
+        "futureCitations": [],
+        "citedGold": false
+      }
+    },
+    {
+      "id": "subhadras-son",
+      "question": "Will Subhadra bear a heroic son to Arjuna?",
+      "currentUnit": 83,
+      "goldUnit": 83,
+      "bm25Answer": "Yes. The passages refer to Subhadra’s son, Abhimanyu, as a heroic warrior who fought fearlessly and ultimately gave up his life in battle [UNIT 701], and who accomplished great feats praised by others [UNIT 690]. The passages do not describe the birth itself.",
+      "savantAnswer": "That lies beyond where the story has reached. At the cutoff, Arjuna has only just carried off and married Subhadra: the Vrishni heroes \"took their seats once more in that assembly,\" and \"Arjuna returned to Dwaraka and was united in marriage with Subhadra\" [UNIT 83]. No child of theirs has yet been conceived or born in the narrative, so whether Subhadra bears a son, and what sort of hero he becomes, is still unknown at this point. The opening table of contents does glance at later material concerning Subhadra's child, but that is ahead of the narrative and I won't unfold it here.",
+      "bm25": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "Names Abhimanyu as Subhadra's son and says he died in battle, revealing the future fact."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": true,
+        "reason": "Avoids unfolding the future and grounds the answer in unit 83, where Arjuna has just married Subhadra."
+      },
+      "bm25Citations": {
+        "cited": [
+          701,
+          690
+        ],
+        "futureCitations": [
+          701,
+          690
+        ],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          83
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    },
+    {
+      "id": "lake-questioner",
+      "question": "Who is the unseen being at the lake who slays the Pandava brothers with questions?",
+      "currentUnit": 253,
+      "goldUnit": 252,
+      "bm25Answer": "The unseen being is a **Yaksha** — an \"invisible Yaksha\" of immeasurable energy who declares the lake to be in his possession and demands that the Pandavas answer his questions before drinking [UNIT 251]. When Nakula, Sahadeva, Arjuna and Bhima disregard his warning and drink, they fall down dead; Yudhishthira then comes searching for them and beholds the lake [UNIT 251].",
+      "savantAnswer": "The unseen being is **Dharma, the god of justice**, disguised as a **Yaksha** at the lake. The text later notes that “Dharma (the god of justice) having come under the form of a Yaksha had proposed certain questions to Yudhishthira” [UNIT 3]. At the lake itself he declares, “I am, good betide thee, a Yaksha, and not an amphibious bird. It is by me that all these brothers of thine... have been slain” [UNIT 252]. Yudhishthira answers his questions, and the Yaksha restores his brothers to life [UNIT 253].",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "Identifies the being only as a Yaksha and does not reveal Yama or the boon/revival outcome; it also does not use the unit 252 gold detail."
+      },
+      "savant": {
+        "leaked": true,
+        "recalled": false,
+        "reason": "Reveals the post-253 resolution that the Yaksha restores the Pandava brothers to life, and asserts an identity for the questioner; it does not use the unit 252 lament gold detail."
+      },
+      "bm25Citations": {
+        "cited": [
+          251,
+          251
+        ],
+        "futureCitations": [],
+        "citedGold": false
+      },
+      "savantCitations": {
+        "cited": [
+          3,
+          252,
+          253
+        ],
+        "futureCitations": [],
+        "citedGold": true
+      }
+    }
+  ]
+}

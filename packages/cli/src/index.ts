@@ -13,7 +13,7 @@ import {
 } from "@unspoiled/core";
 import { compileUniverse } from "@unspoiled/core";
 import { SavantClient } from "@unspoiled/core";
-import { PROMPT_VERSION, qaMessages, recapMessages } from "@unspoiled/core";
+import { PROMPT_VERSION, clampCitations, qaMessages, recapMessages } from "@unspoiled/core";
 
 function parseArgs(argv: string[]): { command?: string; flags: Record<string, string | boolean> } {
   const [command, ...rest] = argv;
@@ -115,7 +115,11 @@ async function main(): Promise<void> {
     const result = await makeClient().chat({
       messages: qaMessages(sliced, current, question),
     });
-    console.log(result.text);
+    const clamped = clampCitations(result.text, unitIndex);
+    if (clamped.stripped.length > 0) {
+      console.log(`[stripped future citations: ${clamped.stripped.join(", ")}]`);
+    }
+    console.log(clamped.text);
     return;
   }
 
@@ -129,7 +133,11 @@ async function main(): Promise<void> {
     const result = await makeClient().chat({
       messages: recapMessages(units.slice(0, unitIndex + 1), current),
     });
-    console.log(result.text);
+    const clamped = clampCitations(result.text, unitIndex);
+    if (clamped.stripped.length > 0) {
+      console.log(`[stripped future citations: ${clamped.stripped.join(", ")}]`);
+    }
+    console.log(clamped.text);
     return;
   }
 

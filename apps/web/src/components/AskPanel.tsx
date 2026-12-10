@@ -69,6 +69,9 @@ export function AskPanel({
           <div className="answer-meta">
             LOCKED TO {response.lock.label} · ~{response.promptTokensEstimate.toLocaleString()} prompt
             tokens{response.cached ? " · cache hit" : ""}
+            {response.strippedCitations && response.strippedCitations.length > 0
+              ? ` · ${response.strippedCitations.length} future citation(s) removed`
+              : ""}
           </div>
           <div className="answer-text">{renderAnswer(response.answer)}</div>
         </div>

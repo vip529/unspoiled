@@ -3,6 +3,7 @@ export * from "./ingest/tokenizer.ts";
 export * from "./ingest/txt.ts";
 export * from "./cache/diskCache.ts";
 export * from "./savant/client.ts";
+export * from "./savant/citations.ts";
 export * from "./savant/prompts.ts";
 export * from "./compiler/grounding.ts";
 export * from "./compiler/audit.ts";

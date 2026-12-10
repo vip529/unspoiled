@@ -772,6 +772,13 @@ input[type="range"]::-moz-range-thumb {
   margin-top: 8px;
 }
 
+.muted-row {
+  color: var(--muted);
+  font-size: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
 .bad {
   color: var(--red);
 }

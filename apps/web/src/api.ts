@@ -21,23 +21,35 @@ export type AskResponse = {
   cached: boolean;
   lock: { from: number; to: number; label: string };
   promptTokensEstimate: number;
+  strippedCitations?: number[];
+};
+
+export type ScoreBlock = {
+  leakRate?: number;
+  callbackRecall?: number;
+  futureCitationRate?: number;
+  goldCitationRate?: number;
 };
 
 export type Benchmark = {
   generatedAt?: string;
   corpus?: string;
   questions?: number;
-  savant?: { leakRate?: number; callbackRecall?: number };
-  bm25?: { leakRate?: number; callbackRecall?: number };
+  savant?: ScoreBlock;
+  bm25?: ScoreBlock;
   results?: {
+    id?: string;
     question: string;
     currentUnit?: number;
+    goldUnit?: number;
     bm25Answer?: string;
     savantAnswer?: string;
     bm25Leaked?: boolean;
     savantLeaked?: boolean;
     bm25Recalled?: boolean;
     savantRecalled?: boolean;
+    bm25Citations?: { cited: number[]; futureCitations: number[]; citedGold: boolean };
+    savantCitations?: { cited: number[]; futureCitations: number[]; citedGold: boolean };
   }[];
 };
 

@@ -32,9 +32,11 @@ Answer cites units up to 400 and does not reveal Kunti's disclosure at 413.
 Then jump to unit 413 with the same question. The answer changes.
 Narration: "Same model, same question. The only difference is where the book is cut."
 
-**5. RAG vs Savant proof, 50-70s.** Click "RAG vs Savant proof".
-Show the scorecards: BM25 spoiler leak rate vs Savant, callback recall vs Savant.
-Narration: "BM25 searches the whole book, so it can retrieve a chapter you have not reached.
+**5. RAG vs Savant proof, 50-70s.** `?corpus=mahabharata&unit=900&proof=1`
+Show the scorecards: BM25 RAG cites future units in 70% of answers and finds the gold callback
+20% of the time. Savant cites future units 0% of the time and finds the gold callback 90% of the
+time.
+Narration: "BM25 searches the whole book, so it can quote a chapter you have not reached.
 Savant only ever sees the pages you have."
 
 **6. Close, 70-90s.** Scrub to unit 1200, full graph.

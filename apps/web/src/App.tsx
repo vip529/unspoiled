@@ -20,6 +20,7 @@ const INITIAL_TAB: Tab =
 const RAW_UNIT = Number(PARAMS.get("unit"));
 const HAS_UNIT = PARAMS.get("unit") !== null && Number.isFinite(RAW_UNIT);
 const INITIAL_CHAR = PARAMS.get("char");
+const INITIAL_PROOF = PARAMS.get("proof") === "1";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "web", label: "Web" },
@@ -35,7 +36,7 @@ export function App() {
   const [unitText, setUnitText] = useState<UnitText | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(INITIAL_CHAR);
   const [tab, setTab] = useState<Tab>(INITIAL_TAB);
-  const [proofOpen, setProofOpen] = useState(false);
+  const [proofOpen, setProofOpen] = useState(INITIAL_PROOF);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

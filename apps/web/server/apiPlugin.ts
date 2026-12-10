@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import {
   PROMPT_VERSION,
   SavantClient,
+  clampCitations,
   qaMessages,
   recapMessages,
   type StoredUnit,
@@ -162,8 +163,13 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const messages =
       rest[1] === "ask" ? qaMessages(sliced, current, question) : recapMessages(sliced, current);
     const result = await client.chat({ messages });
+    const clamped = clampCitations(result.text, unitIndex);
+    if (clamped.stripped.length > 0) {
+      console.warn(`stripped future citations from answer: ${clamped.stripped.join(", ")}`);
+    }
     sendJson(res, 200, {
-      answer: result.text,
+      answer: clamped.text,
+      strippedCitations: clamped.stripped,
       cached: result.cached,
       lock: { from: 0, to: unitIndex, label: current.label },
       promptTokensEstimate: sliced.reduce((sum, unit) => sum + unit.tokens, 0),
