@@ -13,3 +13,4 @@ corpora/
 data/*/units.jsonl
 data/*/compile.log
 data/*/ask-test.json
+artifacts/

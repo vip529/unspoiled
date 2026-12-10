@@ -42,6 +42,13 @@ Savant only ever sees the pages you have."
 **6. Close, 70-90s.** Scrub to unit 1200, full graph.
 Narration: "One 4M request compiled 2,792 units. Zero tokens past your progress at runtime."
 
+## Recording
+
+`node scripts/record-demo.mjs` drives the running app with Playwright and writes
+`artifacts/demo-video/unspoiled-demo.webm` (1440x900, 25fps). It needs the dev server on
+`http://localhost:5173`, the Mahabharata universe loaded, and the Ask scene question pre-warmed in
+cache (`Who are the Pandavas enemies so far?` at unit 116).
+
 ## Notes
 
 - Record at 1440x900, dark mode, font size default.
