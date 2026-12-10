@@ -5,6 +5,7 @@ import {
   applyLeakFixes,
   auditDeterministic,
   auditWithSavant,
+  enrichUniverse,
   ingestCorpus,
   loadManifest,
   loadUnits,
@@ -152,6 +153,24 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === "enrich") {
+    const corpusId = str(flags.corpus) ?? "mahabharata";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const universePath = str(flags.universe) ?? `${dataDir}/universe.json`;
+    const universe = UniverseSchema.parse(JSON.parse(await readFile(universePath, "utf8")));
+    const units = await loadUnits(dataDir);
+    const enriched = await enrichUniverse({
+      universe,
+      units,
+      client: makeClient(),
+      log: (line) => console.log(line),
+    });
+    const outPath = str(flags.out) ?? universePath;
+    await writeFile(outPath, JSON.stringify(enriched, null, 2), "utf8");
+    console.log(`enriched universe written -> ${outPath}`);
+    return;
+  }
+
   if (command === "audit") {
     const corpusId = str(flags.corpus) ?? "sherlock";
     const dataDir = str(flags.data) ?? `data/${corpusId}`;
@@ -182,6 +201,7 @@ async function main(): Promise<void> {
 Usage:
   unspoiled ingest  --corpus <id> [--input corpora/<id>] [--out data/<id>] [--max-unit-chars N]
   unspoiled compile --corpus <id> [--data data/<id>] [--max-units N] [--out <file>]
+  unspoiled enrich  --corpus <id> [--universe <file>] [--out <file>]
   unspoiled audit   --corpus <id> [--llm] [--universe <file>] [--out <file>]
   unspoiled ask     --corpus <id> --unit N --question "..." [--data data/<id>]
   unspoiled recap   --corpus <id> --unit N [--data data/<id>]

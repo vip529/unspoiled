@@ -6,6 +6,7 @@ export * from "./savant/client.ts";
 export * from "./savant/prompts.ts";
 export * from "./compiler/grounding.ts";
 export * from "./compiler/audit.ts";
+export * from "./compiler/enrich.ts";
 export * from "./compiler/compile.ts";
 export * from "./domain/slice.ts";
 export * from "./bench/bm25.ts";

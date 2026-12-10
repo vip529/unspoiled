@@ -1,0 +1,1601 @@
+{
+  "characters": [
+    {
+      "id": "vyasa",
+      "name": "Vyasa",
+      "aliases": [
+        "Krishna-Dwaipayana",
+        "Dwaipayana",
+        "Island-born Krishna",
+        "Veda-Vyasa",
+        "son of Parasara",
+        "son of Satyavati"
+      ],
+      "firstAppearanceUnit": 0,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 0,
+          "text": "The sage Vyasa is named as the author of the great work."
+        },
+        {
+          "unlockUnit": 1,
+          "text": "He is said to have divided and arranged the Veda and to have composed the Bharata, having Ganesa for its writer."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 0,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 1,
+          "teaseLabel": "The great poem is set in motion",
+          "text": "Vyasa composes the Mahabharata and Ganesa is invoked to write it.",
+          "quote": "afterwards composed this holy history",
+          "unitId": "u1"
+        },
+        {
+          "unlockUnit": 1,
+          "teaseLabel": "A scribe for the eternal poem",
+          "text": "Brahma directs that Ganesa be thought of for writing the poem.",
+          "quote": "Let Ganesa be thought of, O Muni, for the purpose of writing the poem.",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "sauti",
+      "name": "Sauti",
+      "aliases": [
+        "Ugrasrava",
+        "son of Lomaharshana",
+        "Suta"
+      ],
+      "firstAppearanceUnit": 0,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 0,
+          "text": "The son of Lomaharshana, Ugrasrava Sauti, versed in the Puranas, is the narrator of the whole recital at Naimisha."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 0,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 0,
+          "teaseLabel": "The voice that tells the tale",
+          "text": "Sauti is introduced as the reciter of the Mahabharata in the forest of Naimisha.",
+          "quote": "Ugrasrava, the son of Lomaharshana, surnamed Sauti",
+          "unitId": "u0"
+        }
+      ]
+    },
+    {
+      "id": "saunaka",
+      "name": "Saunaka",
+      "aliases": [
+        "Kulapati"
+      ],
+      "firstAppearanceUnit": 0,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 0,
+          "text": "The aged Kulapati Saunaka presides over the twelve years sacrifice at Naimisha where the Bharata is recited."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 0,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 0,
+          "teaseLabel": "The head of the conclave",
+          "text": "Saunaka is named as the leader of the assembled ascetics.",
+          "quote": "Saunaka, surnamed Kulapati",
+          "unitId": "u0"
+        }
+      ]
+    },
+    {
+      "id": "janamejaya",
+      "name": "Janamejaya",
+      "aliases": [
+        "son of Parikshit",
+        "Kuru king"
+      ],
+      "firstAppearanceUnit": 0,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 0,
+          "text": "A Kuru king at whose snake-sacrifice the Mahabharata is said to have been recited."
+        },
+        {
+          "unlockUnit": 8,
+          "text": "He is the son of Parikshit, and is seen attending his long sacrifice on Kurukshetra with his brothers."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 0,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 0,
+          "teaseLabel": "The sacrifice of the snakes",
+          "text": "The whole history is recited at Janamejaya's snake-sacrifice.",
+          "quote": "the Snake-sacrifice of the high-souled royal sage Janamejaya",
+          "unitId": "u0"
+        }
+      ]
+    },
+    {
+      "id": "bhishma",
+      "name": "Bhishma",
+      "aliases": [
+        "Devavrata",
+        "son of Santanu",
+        "Gangeya",
+        "son of Ganga",
+        "grandsire of the Kurus"
+      ],
+      "firstAppearanceUnit": 5,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 5,
+          "text": "The Kuru grandsire, born of Santanu and Ganga and named Devavrata, is one of the great heroes of the saga."
+        },
+        {
+          "unlockUnit": 6,
+          "text": "He becomes the commander-in-chief of the Kaurava forces."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 5,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "Born of the Vasus",
+          "text": "He is the son of Santanu and Ganga, a portion of the Vasus.",
+          "quote": "the birth of Bhishma",
+          "unitId": "u5"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The battle against him is joined",
+          "text": "The great battle with Bhishma is fought for ten days, ending in his fall.",
+          "quote": "the death of Bhishma",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 505,
+          "teaseLabel": "The grandsire goes down",
+          "text": "Struck by countless arrows, Bhishma falls from his car, his head towards the east.",
+          "quote": "he fell down from his car with his head to the east",
+          "unitId": "u505"
+        }
+      ]
+    },
+    {
+      "id": "drona",
+      "name": "Drona",
+      "aliases": [
+        "son of Bharadwaja",
+        "preceptor of the Kurus",
+        "the pot-born"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "The great preceptor in arms, Drona, becomes commander of the Kuru army after Bhishma."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "karna",
+      "name": "Karna",
+      "aliases": [
+        "Vasusena",
+        "Radha's son",
+        "son of Surya",
+        "Vaikartana",
+        "the Suta's son"
+      ],
+      "firstAppearanceUnit": 3,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 3,
+          "text": "The hero Karna, invincible in battle, is one of those whose death Dhritarashtra laments after the war."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 3,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 3,
+          "teaseLabel": "A hero's fall",
+          "text": "Karna is slain by Arjuna in the great war.",
+          "quote": "the infinitely brave Karna, invincible in battle, was slain by Arjuna",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "arjuna",
+      "name": "Arjuna",
+      "aliases": [
+        "Phalguna",
+        "Partha",
+        "Vibhatsu",
+        "Savyasachin",
+        "Dhananjaya",
+        "Kiritin",
+        "Jishnu",
+        "Gudakesa",
+        "the wielder of Gandiva",
+        "son of Indra"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "One of the five sons of Pandu, born of Kunti by Indra. He wins Draupadi at her Swayamvara and afterwards takes Subhadra away by force."
+        },
+        {
+          "unlockUnit": 2,
+          "text": "He fights for the Pandava cause and is one of the great bowmen of his time."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 1,
+          "teaseLabel": "The bride won by archery",
+          "text": "Arjuna wins Draupadi at her Swayamvara by shooting a difficult mark.",
+          "quote": "Arjuna obtained the virgin Krishna at the swayamvara",
+          "unitId": "u1"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "A single-handed victory",
+          "text": "Arjuna defeats the whole Kuru host single-handed during the seizure of Virata's kine.",
+          "quote": "the defeat in battle of all the Kurus by the single-handed Arjuna",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 452,
+          "teaseLabel": "The hero refuses the battle",
+          "text": "Overwhelmed by grief at the sight of kinsmen, Arjuna refuses to fight.",
+          "quote": "I will not fight",
+          "unitId": "u452"
+        },
+        {
+          "unlockUnit": 456,
+          "teaseLabel": "The universal form is shown",
+          "text": "Krishna displays his vast universal form to Arjuna.",
+          "quote": "Behold, O son of Pritha, my forms by hundreds and thousands",
+          "unitId": "u456"
+        }
+      ]
+    },
+    {
+      "id": "yudhishthira",
+      "name": "Yudhishthira",
+      "aliases": [
+        "Dharmaraja",
+        "Ajatasatru",
+        "son of Dharma",
+        "son of Kunti",
+        "king of the Kurus"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "The eldest son of Pandu, born of Kunti by Dharma, and ever devoted to truth."
+        },
+        {
+          "unlockUnit": 2,
+          "text": "He performs the Rajasuya sacrifice and afterwards loses all at the game of dice."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "The royal sacrificer",
+          "text": "Yudhishthira slays Jarasandha with Vasudeva's counsel and Bhima's and Arjuna's valour, and obtains the right to the Rajasuya sacrifice.",
+          "quote": "Yudhishthira, after having, through the wise counsels of Vasudeva and by the valour of Bhimasena and Arjuna, slain Jarasandha",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 254,
+          "teaseLabel": "Meeting his father by the lake",
+          "text": "The Yaksha who questioned Yudhishthira at the lake reveals himself as Dharma, his father.",
+          "quote": "I am even thy father, the Lord of justice",
+          "unitId": "u254"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "The final ascent",
+          "text": "After the great war and his rule, Yudhishthira leaves the human body in the celestial Ganges and attains his merited region.",
+          "quote": "Yudhishthira, after leaving the human body by a plunge in the celestial Ganges, attained to that region which his acts merited",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "bhima",
+      "name": "Bhima",
+      "aliases": [
+        "Vrikodara",
+        "Bhimasena",
+        "son of Vayu",
+        "son of the Wind-god"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "The second son of Pandu, born of Kunti by Vayu, famous for his immense strength."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "Valour at the Rajasuya",
+          "text": "Yudhishthira wins his kingdom with Bhima's valour as well as Krishna's counsel.",
+          "quote": "by the valour of Bhimasena and Arjuna",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "A forest demon slain",
+          "text": "In the forest Bhima slays Hidimba, the brother of Hidimva, and afterwards marries Hidimva.",
+          "quote": "the slaying of her brother Hidimba by Bhima of great prowess",
+          "unitId": "u5"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The tormentor of Draupadi slain",
+          "text": "Kichaka, who sought Draupadi's dishonour, is killed by Bhima in Virata's city.",
+          "quote": "the slaying by Bhima of the wicked Kichaka",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "nakula",
+      "name": "Nakula",
+      "aliases": [
+        "son of Madri",
+        "one of the twins"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "One of the twin sons of Pandu by Madri through the Aswins."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "sahadeva",
+      "name": "Sahadeva",
+      "aliases": [
+        "son of Madri",
+        "one of the twins"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "The other twin son of Pandu by Madri through the Aswins."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "draupadi",
+      "name": "Draupadi",
+      "aliases": [
+        "Krishna",
+        "Panchali",
+        "Yajnaseni",
+        "daughter of Drupada"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "The princess of Panchala who becomes the common wife of the five Pandava brothers."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 1,
+          "teaseLabel": "The bride of the five brothers",
+          "text": "Draupadi is won by Arjuna at her Swayamvara and married to the five Pandavas.",
+          "quote": "Arjuna obtained the virgin Krishna at the swayamvara",
+          "unitId": "u1"
+        },
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "A celebrated Swayamvara",
+          "text": "The Parva list names the Swayamvara of Draupadi as one of the chief events.",
+          "quote": "the Swayamvara of Draupadi",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna",
+      "aliases": [
+        "Vasudeva",
+        "Kesava",
+        "Govinda",
+        "Janardana",
+        "Madhava",
+        "Hrishikesa",
+        "Narayana",
+        "Achyuta",
+        "Damodara",
+        "the slayer of Madhu",
+        "lord of the Vrishnis"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "The great Yadava hero and counsellor of the Pandavas, whose wisdom and might support their cause."
+        },
+        {
+          "unlockUnit": 6,
+          "text": "In the Udyoga Parva he goes as an envoy to the Kurus for peace, and when war becomes inevitable he chooses to accompany Arjuna as an unfighting counsellor."
+        },
+        {
+          "unlockUnit": 2784,
+          "text": "At last he causes the destruction of his own race and departs from the world."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 2784,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "The counsellor at the royal sacrifice",
+          "text": "Krishna's wise counsels help Yudhishthira achieve the Rajasuya.",
+          "quote": "through the wise counsels of Vasudeva",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The choice of the two princes",
+          "text": "Krishna offers himself as an unfighting counsellor to one side and an Akshauhini of troops to the other; Arjuna chooses Krishna.",
+          "quote": "a counsellor in myself who will not fight and one Akshauhini of troops",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "He runs at the grandsire",
+          "text": "Seeing the Pandava army hard pressed, Krishna runs with whip in hand to slay Bhishma himself.",
+          "quote": "to effect the death of Bhishma",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "The end of the Vrishnis",
+          "text": "Krishna and Balarama, after the extermination of their race, do not overcome all-destroying Time.",
+          "quote": "both Balarama and Kesava (Krishna) after causing the extermination of their race, their hour having come, themselves did not rise superior to the sway of all-destroying Time",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "duryodhana",
+      "name": "Duryodhana",
+      "aliases": [
+        "Suyodhana",
+        "son of Dhritarashtra",
+        "Kuru king"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "The eldest son of Dhritarashtra, leader of the Kaurava party and rival of the Pandavas."
+        },
+        {
+          "unlockUnit": 6,
+          "text": "He rejects Krishna's embassy for peace."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "Envy at the Rajasuya",
+          "text": "Duryodhana comes to Yudhishthira's Rajasuya and is consumed with envy at its splendour.",
+          "quote": "he was filled with envy and became exceedingly displeased",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The embassy rejected",
+          "text": "Duryodhana rejects the peace brought by Krishna.",
+          "quote": "the rejection by prince Duryodhana of the embassy of Krishna",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "sakuni",
+      "name": "Sakuni",
+      "aliases": [
+        "son of Suvala",
+        "king of Gandhara",
+        "maternal uncle of Duryodhana"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "The Gambler king of Gandhara, uncle of Duryodhana and contriver of the fatal match at dice."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 3,
+          "teaseLabel": "The root of the feud",
+          "text": "Dhritarashtra calls Sakuni the root of the gambling and the feud.",
+          "quote": "the wicked Suvala of magic power, the root of the gaming and the feud",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "dhritarashtra",
+      "name": "Dhritarashtra",
+      "aliases": [
+        "son of Ambika",
+        "king of the Kurus",
+        "blind king"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "The blind Kuru king, father of the hundred sons headed by Duryodhana."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 3,
+          "teaseLabel": "A father counts his losses",
+          "text": "In his lamentation, Dhritarashtra recounts one after another the disasters of the war.",
+          "quote": "the war hath left only ten alive: three of our side, and the Pandavas, seven",
+          "unitId": "u3"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "The king retires",
+          "text": "The old king gives up the kingdom and enters the woods with Gandhari and Vidura.",
+          "quote": "Dhritarashtra, abdicating the kingdom, and accompanied by Gandhari and Vidura went to the woods",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "gandhari",
+      "name": "Gandhari",
+      "aliases": [
+        "daughter of Subala",
+        "queen of Dhritarashtra"
+      ],
+      "firstAppearanceUnit": 3,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 3,
+          "text": "The queen of Dhritarashtra, who has lost a century of sons in the war."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 3,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 3,
+          "teaseLabel": "The mother bereft of all",
+          "text": "Gandhari is pitied for being destitute of children, grandchildren, parents, brothers and kindred.",
+          "quote": "Gandhari, destitute of children, grand-children, parents, brothers, and kindred, is to be pitied",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "kunti",
+      "name": "Kunti",
+      "aliases": [
+        "Pritha",
+        "daughter of Kuntibhoja",
+        "mother of the Pandavas"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "Mother of the five Pandavas by various deities; wife of Pandu."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "pandu",
+      "name": "Pandu",
+      "aliases": [
+        "king of the Kurus",
+        "son of Vichitravirya (by Vyasa)"
+      ],
+      "firstAppearanceUnit": 1,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 1,
+          "text": "The king of the Kurus, father of the five Pandavas."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 1,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "A sire in the house of Kuru",
+          "text": "The Parva list records the births of Dhritarashtra and Pandu.",
+          "quote": "the births of Dhritarashtra and Pandu",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "vidura",
+      "name": "Vidura",
+      "aliases": [
+        "Kshattri",
+        "son of Dharma (as a Sudra)"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "The wise counsellor of the Kurus, brother of Dhritarashtra and Pandu."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "The end of a sage",
+          "text": "After a life of virtue, Vidura enters the most meritorious state.",
+          "quote": "Vidura after having leaned on virtue all his life attaineth to the most meritorious state",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "dussasana",
+      "name": "Dussasana",
+      "aliases": [
+        "son of Dhritarashtra"
+      ],
+      "firstAppearanceUnit": 3,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 3,
+          "text": "One of the Kuru princes, brother of Duryodhana, who met his death in the war."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 3,
+          "status": "dead"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "abhimanyu",
+      "name": "Abhimanyu",
+      "aliases": [
+        "son of Arjuna and Subhadra",
+        "Subhadra's son"
+      ],
+      "firstAppearanceUnit": 5,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 5,
+          "text": "The son of Arjuna by Subhadra, a hero of great promise."
+        },
+        {
+          "unlockUnit": 7,
+          "text": "He is slain in battle, young and unsupported, by many Kuru warriors."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 5,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 7,
+          "status": "dead"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "ghatotkacha",
+      "name": "Ghatotkacha",
+      "aliases": [
+        "son of Bhima and Hidimva",
+        "Rakshasa prince"
+      ],
+      "firstAppearanceUnit": 5,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 5,
+          "text": "The Rakshasa son of Bhima and Hidimva, a powerful ally of the Pandavas."
+        },
+        {
+          "unlockUnit": 6,
+          "text": "He meets his death in battle."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 5,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 6,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "A giant child is born",
+          "text": "Ghatotkacha is born to Hidimva and Bhima in the forest.",
+          "quote": "The birth of Ghatotkacha",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "parikshit",
+      "name": "Parikshit",
+      "aliases": [
+        "son of Abhimanyu",
+        "king of the Kurus",
+        "father of Janamejaya"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "The posthumous son of Abhimanyu, revived by Krishna after having been burnt by Aswatthaman's weapon."
+        },
+        {
+          "unlockUnit": 8,
+          "text": "He becomes king and in time dies, his son Janamejaya succeeding him."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "alive"
+        },
+        {
+          "unlockUnit": 8,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "A child brought back from the weapon",
+          "text": "Parikshit is the son of Abhimanyu, born after his father's death.",
+          "quote": "the birth of Parikshit",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "subhadra",
+      "name": "Subhadra",
+      "aliases": [
+        "daughter of Vasudeva",
+        "sister of Krishna",
+        "wife of Arjuna"
+      ],
+      "firstAppearanceUnit": 5,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 5,
+          "text": "The sister of Krishna, carried away by Arjuna, and mother of Abhimanyu."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 5,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "The bride carried away",
+          "text": "Arjuna carries Subhadra away with Krishna's help.",
+          "quote": "the carrying away of Subhadra by Arjuna",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "virata",
+      "name": "Virata",
+      "aliases": [
+        "king of the Matsyas",
+        "ruler of Matsya"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "The king of the Matsyas with whom the Pandavas lived in disguise during their thirteenth year."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The cows of Matsya seized",
+          "text": "The Kurus again seize Virata's kine, and Arjuna alone defeats them.",
+          "quote": "the seizure of Virata's kine again by the Kurus",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "A royal wedding alliance",
+          "text": "Virata bestows his daughter Uttara on Abhimanyu, son of Arjuna.",
+          "quote": "the bestowal by Virata of his daughter Uttara for Arjuna's acceptance on behalf of his son by Subhadra--Abhimanyu",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "drupada",
+      "name": "Drupada",
+      "aliases": [
+        "Yajnasena",
+        "king of the Panchalas"
+      ],
+      "firstAppearanceUnit": 5,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 5,
+          "text": "The king of the Panchalas, father of Draupadi and Dhrishtadyumna by the sacrificial fire."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 5,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "dhrishtadyumna",
+      "name": "Dhrishtadyumna",
+      "aliases": [
+        "son of Prishata",
+        "prince of Panchala"
+      ],
+      "firstAppearanceUnit": 5,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 5,
+          "text": "The son of Drupada, born from the sacrificial fire along with Draupadi."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 5,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "Born of the fire",
+          "text": "The birth of Dhrishtadyumna and of Draupadi from the sacrificial fire is recorded.",
+          "quote": "the extra-ordinary births of Krishna and Dhrishtadyumna",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "sikhandin",
+      "name": "Sikhandin",
+      "aliases": [
+        "prince of Panchala",
+        "son of Drupada"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "The Panchala prince who is placed before Arjuna in the battle against Bhishma."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The shield before the hero",
+          "text": "Arjuna places Sikhandin before him in his attack on Bhishma.",
+          "quote": "placing Shikandin before him",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "kichaka",
+      "name": "Kichaka",
+      "aliases": [
+        "commander of Virata's forces",
+        "brother-in-law of Virata"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "The powerful commander of the Matsya forces, brother-in-law of king Virata, who insults Draupadi and is slain by Bhima."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The wicked commander",
+          "text": "Kichaka's offence against Draupadi leads to his death at Bhima's hands.",
+          "quote": "the slaying by Bhima of the wicked Kichaka",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "kripa",
+      "name": "Kripa",
+      "aliases": [
+        "son of Saradwat",
+        "Gautama"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "The great bowman who survives the war and attends on king Duryodhana at its close."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "aswatthaman",
+      "name": "Aswatthaman",
+      "aliases": [
+        "son of Drona",
+        "Drona's son"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "The son of Drona, a mighty car-warrior, who vows to slaughter the Panchalas after his father's fall."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "salya",
+      "name": "Salya",
+      "aliases": [
+        "king of the Madras",
+        "ruler of Madra"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "The king of the Madras, who is deceived by Duryodhana on the road and eventually fights on the Kuru side."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "The king of Madra is turned away",
+          "text": "Coming to aid the Pandavas, Salya is waylaid by Duryodhana and pledged to the Kuru side.",
+          "quote": "when the king of Madra was coming for the assistance of the Pandavas",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "jayadratha",
+      "name": "Jayadratha",
+      "aliases": [
+        "ruler of the Sindhus",
+        "Saindhava"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "The king of the Sindhus, one of the Kuru allies, who is involved in the death of Abhimanyu and is afterwards slain by Arjuna."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "alive"
+        }
+      ],
+      "milestones": []
+    }
+  ],
+  "factions": [
+    {
+      "id": "kauravas",
+      "name": "Kauravas",
+      "description": "The Kuru party headed by Duryodhana and his brothers, supported by Bhishma, Drona, Kripa, Aswatthaman, Karna, Sakuni and Salya.",
+      "members": [
+        "duryodhana",
+        "dussasana",
+        "sakuni",
+        "bhishma",
+        "drona",
+        "kripa",
+        "aswatthaman",
+        "salya",
+        "jayadratha"
+      ]
+    },
+    {
+      "id": "pandavas",
+      "name": "Pandavas",
+      "description": "The five sons of Pandu by Kunti and Madri, with Draupadi their common wife, and their allies.",
+      "members": [
+        "yudhishthira",
+        "bhima",
+        "arjuna",
+        "nakula",
+        "sahadeva",
+        "draupadi"
+      ]
+    },
+    {
+      "id": "yadavas",
+      "name": "Yadavas",
+      "description": "The great Yadava race of Dwaraka, headed by Krishna and Balarama.",
+      "members": [
+        "krishna",
+        "subhadra"
+      ]
+    },
+    {
+      "id": "vrishnis",
+      "name": "Vrishnis",
+      "description": "The foremost clan of the Yadavas, whose heroes include Krishna and, elsewhere, Satyaki and Kritavarman.",
+      "members": [
+        "krishna",
+        "subhadra"
+      ]
+    },
+    {
+      "id": "panchalas",
+      "name": "Panchalas",
+      "description": "The people of Panchala ruled by Drupada, whose children were Draupadi, Dhrishtadyumna and Sikhandin.",
+      "members": [
+        "drupada",
+        "dhrishtadyumna",
+        "sikhandin",
+        "draupadi"
+      ]
+    },
+    {
+      "id": "matsyas",
+      "name": "Matsyas",
+      "description": "The people of Matsya ruled by Virata, with their commander Kichaka.",
+      "members": [
+        "virata",
+        "kichaka"
+      ]
+    },
+    {
+      "id": "gandharas",
+      "name": "Gandharas",
+      "description": "The people of Gandhara, whose king Sakuni is the maternal uncle of Duryodhana and whose princess Gandhari is queen of Dhritarashtra.",
+      "members": [
+        "sakuni",
+        "gandhari"
+      ]
+    },
+    {
+      "id": "kurus",
+      "name": "Kurus",
+      "description": "The extended Kuru race, embracing both the Kauravas and the Pandavas, with their elders Dhritarashtra, Gandhari, Kunti, Pandu and Vidura.",
+      "members": [
+        "dhritarashtra",
+        "gandhari",
+        "duryodhana",
+        "yudhishthira",
+        "bhima",
+        "arjuna",
+        "nakula",
+        "sahadeva",
+        "kunti",
+        "pandu",
+        "vidura",
+        "bhishma",
+        "dussasana",
+        "subhadra"
+      ]
+    },
+    {
+      "id": "madras",
+      "name": "Madras",
+      "description": "The people of Madra ruled by Salya.",
+      "members": [
+        "salya"
+      ]
+    },
+    {
+      "id": "sindhus",
+      "name": "Sindhus",
+      "description": "The people of the Sindhu country ruled by Jayadratha.",
+      "members": [
+        "jayadratha"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "krishna",
+      "to": "arjuna",
+      "type": "ally",
+      "unlockUnit": 2,
+      "description": "Krishna's counsel and Arjuna's valour together establish Yudhishthira's sovereignty.",
+      "quote": "through the wise counsels of Vasudeva and by the valour of Bhimasena and Arjuna",
+      "unitId": "u2"
+    },
+    {
+      "from": "duryodhana",
+      "to": "yudhishthira",
+      "type": "rival",
+      "unlockUnit": 2,
+      "description": "Duryodhana's heart burns with envy at the sight of Yudhishthira's Rajasuya wealth.",
+      "quote": "he was filled with envy and became exceedingly displeased",
+      "unitId": "u2"
+    },
+    {
+      "from": "arjuna",
+      "to": "bhishma",
+      "type": "rival",
+      "unlockUnit": 3,
+      "description": "Arjuna, placing Sikhandin before him, wounds the grandsire Bhishma in battle.",
+      "quote": "Arjuna, having placed Sikhandin before himself in his chariot, had wounded Bhishma",
+      "unitId": "u3"
+    },
+    {
+      "from": "sikhandin",
+      "to": "bhishma",
+      "type": "rival",
+      "unlockUnit": 3,
+      "description": "Sikhandin is placed in front of Arjuna when Bhishma is wounded.",
+      "quote": "Arjuna, having placed Sikhandin before himself in his chariot, had wounded Bhishma",
+      "unitId": "u3"
+    },
+    {
+      "from": "krishna",
+      "to": "bhishma",
+      "type": "rival",
+      "unlockUnit": 6,
+      "description": "Krishna himself runs with whip in hand to slay Bhishma, unable to bear the Pandava losses.",
+      "quote": "to effect the death of Bhishma",
+      "unitId": "u6"
+    },
+    {
+      "from": "duryodhana",
+      "to": "krishna",
+      "type": "rival",
+      "unlockUnit": 6,
+      "description": "Duryodhana rejects the peace embassy of Krishna.",
+      "quote": "the rejection by prince Duryodhana of the embassy of Krishna",
+      "unitId": "u6"
+    },
+    {
+      "from": "virata",
+      "to": "arjuna",
+      "type": "ally",
+      "unlockUnit": 6,
+      "description": "Virata gives his daughter Uttara in marriage to Arjuna's son Abhimanyu.",
+      "quote": "the bestowal by Virata of his daughter Uttara for Arjuna's acceptance on behalf of his son by Subhadra--Abhimanyu",
+      "unitId": "u6"
+    },
+    {
+      "from": "arjuna",
+      "to": "abhimanyu",
+      "type": "family",
+      "unlockUnit": 6,
+      "description": "Arjuna's son by Subhadra is the young hero Abhimanyu, for whom Virata's daughter is accepted.",
+      "quote": "his son by Subhadra--Abhimanyu",
+      "unitId": "u6"
+    },
+    {
+      "from": "subhadra",
+      "to": "arjuna",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Subhadra is carried away by Arjuna and becomes his wife.",
+      "quote": "the carrying away of Subhadra by Arjuna",
+      "unitId": "u5"
+    },
+    {
+      "from": "bhima",
+      "to": "kichaka",
+      "type": "rival",
+      "unlockUnit": 6,
+      "description": "Bhima slays the wicked Kichaka for the wrong done to Draupadi.",
+      "quote": "the slaying by Bhima of the wicked Kichaka",
+      "unitId": "u6"
+    },
+    {
+      "from": "dhritarashtra",
+      "to": "gandhari",
+      "type": "family",
+      "unlockUnit": 7,
+      "description": "Gandhari accompanies her blind husband when he retires into the woods.",
+      "quote": "Dhritarashtra, abdicating the kingdom, and accompanied by Gandhari and Vidura went to the woods",
+      "unitId": "u7"
+    },
+    {
+      "from": "vyasa",
+      "to": "dhritarashtra",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Dhritarashtra is one of the sons begotten by Vyasa in the Kuru line.",
+      "quote": "the births of Dhritarashtra and Pandu",
+      "unitId": "u5"
+    },
+    {
+      "from": "vyasa",
+      "to": "pandu",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Pandu, like Dhritarashtra, is a son of Vyasa born in the Kuru line.",
+      "quote": "the births of Dhritarashtra and Pandu",
+      "unitId": "u5"
+    },
+    {
+      "from": "pandu",
+      "to": "yudhishthira",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Yudhishthira is one of the Pandavas, the sons of Pandu.",
+      "quote": "the birth of the Pandavas",
+      "unitId": "u5"
+    },
+    {
+      "from": "duryodhana",
+      "to": "yudhishthira",
+      "type": "rival",
+      "unlockUnit": 5,
+      "description": "Duryodhana plots to send the sons of Pandu to Varanavata, intending their destruction.",
+      "quote": "the plottings of Duryodhana to send the sons of Pandu to Varanavata",
+      "unitId": "u5"
+    },
+    {
+      "from": "arjuna",
+      "to": "draupadi",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Draupadi is won by Arjuna at her Swayamvara and afterwards wedded to the five brothers.",
+      "quote": "her marriage after the overthrow of rivals in war",
+      "unitId": "u5"
+    },
+    {
+      "from": "drupada",
+      "to": "dhrishtadyumna",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Dhrishtadyumna is the son of Drupada born of the sacrificial fire.",
+      "quote": "the extra-ordinary births of Krishna and Dhrishtadyumna",
+      "unitId": "u5"
+    },
+    {
+      "from": "drupada",
+      "to": "draupadi",
+      "type": "family",
+      "unlockUnit": 5,
+      "description": "Draupadi is the daughter of Drupada, born of the sacrificial fire.",
+      "quote": "the extra-ordinary births of Krishna and Dhrishtadyumna",
+      "unitId": "u5"
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "the-lake-questioner",
+      "title": "The unseen speaker at the lake",
+      "question": "Who is the invisible being that guards the lake and slays the Pandava brothers with his questions?",
+      "openedUnit": 252,
+      "resolvedUnit": 254,
+      "quotes": [
+        {
+          "unitId": "u252",
+          "quote": "This lake hath already been in my possession."
+        },
+        {
+          "unitId": "u254",
+          "quote": "I am even thy father, the Lord of justice"
+        }
+      ]
+    },
+    {
+      "id": "the-rejected-bride",
+      "title": "The rejected bride",
+      "question": "Will Dushmanta recognise Sakuntala and the son she has borne him?",
+      "openedUnit": 31,
+      "resolvedUnit": 32,
+      "quotes": [
+        {
+          "unitId": "u31",
+          "quote": "I do not remember anything. Who art thou, O wicked woman in ascetic guise?"
+        },
+        {
+          "unitId": "u32",
+          "quote": "The mother is but the sheath of flesh; the son sprung from the father is the father himself."
+        }
+      ]
+    },
+    {
+      "id": "the-hunter-on-the-mountain",
+      "title": "The hunter on the mountain",
+      "question": "Who is the skilful hunter who wrestles with Arjuna on the Gandhamadana and baffles all his weapons?",
+      "openedUnit": 141,
+      "resolvedUnit": 142,
+      "quotes": [
+        {
+          "unitId": "u141",
+          "quote": "assuming the form of a Kirata"
+        },
+        {
+          "unitId": "u142",
+          "quote": "Mahadeva then imparted unto that best of Pandu's son the knowledge of that weapon"
+        }
+      ]
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "house-of-lac-promise-and-escape",
+      "fromUnit": 5,
+      "toUnit": 60,
+      "note": "The Parva list announces the burning of the house of lac; the detailed narrative afterwards relates how the Pandavas escaped it.",
+      "quotes": [
+        {
+          "unitId": "u5",
+          "quote": "the burning of the house of lac"
+        },
+        {
+          "unitId": "u60",
+          "quote": "The Pandavas, however, accompanied by their mother coming out of the subterranean passage, fled in haste unnoticed."
+        }
+      ]
+    },
+    {
+      "id": "bhishma-death-announced-and-fall",
+      "fromUnit": 6,
+      "toUnit": 505,
+      "note": "The Parva list records the death of Bhishma; the narrative afterwards describes his actual fall from the car.",
+      "quotes": [
+        {
+          "unitId": "u6",
+          "quote": "the death of Bhishma"
+        },
+        {
+          "unitId": "u505",
+          "quote": "he fell down from his car with his head to the east"
+        }
+      ]
+    },
+    {
+      "id": "draupadi-swayamvara-announced-and-reached",
+      "fromUnit": 5,
+      "toUnit": 72,
+      "note": "The Parva list names the Swayamvara of Draupadi; the narrative brings the Pandavas to it when the Brahmanas announce it.",
+      "quotes": [
+        {
+          "unitId": "u5",
+          "quote": "the Swayamvara of Draupadi"
+        },
+        {
+          "unitId": "u72",
+          "quote": "A great Swayamvara takes place there"
+        }
+      ]
+    },
+    {
+      "id": "ghatotkacha-birth-announced-and-told",
+      "fromUnit": 5,
+      "toUnit": 63,
+      "note": "The Parva list mentions the birth of Ghatotkacha; the narrative tells of his birth and naming in the forest.",
+      "quotes": [
+        {
+          "unitId": "u5",
+          "quote": "The birth of Ghatotkacha"
+        },
+        {
+          "unitId": "u63",
+          "quote": "both his parents thereupon called him Ghatotkacha (the pot-headed)"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "title": "The Mahabharata",
+    "corpusId": "mahabharata",
+    "unitCount": 2792,
+    "corpusHash": "ce29579d0aa7afa81491ef270b34495e9c99c4537b13c0d82a266f179951f467",
+    "model": "subq-savant-1.4",
+    "promptVersion": "world-compiler-v1",
+    "compilerVersion": "0.1.0",
+    "createdAt": "2026-12-10T03:51:32.386Z"
+  }
+}
