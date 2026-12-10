@@ -1,0 +1,22 @@
+{
+  "name": "unspoiled",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "cli": "tsx packages/cli/src/index.ts",
+    "dev": "npm run dev --workspace @unspoiled/web",
+    "build:web": "npm run build --workspace @unspoiled/web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

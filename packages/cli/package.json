@@ -1,0 +1,11 @@
+{
+  "name": "@unspoiled/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "unspoiled": "./src/index.ts"
+  },
+  "dependencies": {
+    "@unspoiled/core": "*"
+  }
+}

@@ -10,3 +10,5 @@ build/
 
 .unspoiled/
 corpora/
+data/*/units.jsonl
+data/*/compile.log

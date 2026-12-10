@@ -1,0 +1,552 @@
+{
+  "characters": [
+    {
+      "id": "sherlock-holmes",
+      "name": "Sherlock Holmes",
+      "aliases": [
+        "Holmes",
+        "Mr. Sherlock Holmes"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "A chemistry enthusiast introduced to Watson by Stamford; he has just devised a haemoglobin test and instantly deduces that Watson came from Afghanistan."
+        },
+        {
+          "unlockUnit": 4,
+          "text": "Watson's eccentric new lodger at 221B Baker Street: profound in chemistry and anatomy, ignorant of astronomy and politics, given to long solitary walks, violin solos, and visits from odd clients."
+        },
+        {
+          "unlockUnit": 5,
+          "text": "Reveals that he earns his living as a consulting detective and that he wrote the 'Book of Life' article on deduction."
+        },
+        {
+          "unlockUnit": 7,
+          "text": "Demonstrates his method at the Lauriston Gardens crime scene, reading the killer's height, boots, cigar, and probable use of poison from the evidence."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "A chemical breakthrough in the laboratory",
+          "text": "Holmes devises a sensitive test for blood stains using a haemoglobin reagent.",
+          "quote": "I have found a re-agent which is precipitated by hæmoglobin, and by nothing else.",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "The strange lodger's real trade",
+          "text": "Holmes explains that he is a consulting detective whom official detectives consult when they are at fault.",
+          "quote": "I’m a consulting detective",
+          "unitId": "u5"
+        },
+        {
+          "unlockUnit": 5,
+          "teaseLabel": "A guess about a visitor, verified",
+          "text": "Holmes identifies a commissionaire as a retired sergeant of Marines before the man confirms it.",
+          "quote": "You mean the retired sergeant of Marines",
+          "unitId": "u5"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "A startling profile of the killer",
+          "text": "From the scene and the body, Holmes concludes the murderer was a tall, strong man with small feet, square-toed boots, a Trichinopoly cigar, and poison.",
+          "quote": "He was more than six feet high, was in the prime of life, had small feet for his height",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "john-watson",
+      "name": "John H. Watson",
+      "aliases": [
+        "Dr. Watson",
+        "Watson"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "An army assistant surgeon, wounded at Maiwand and invalided home from Afghanistan, now seeking cheap lodgings in London."
+        },
+        {
+          "unlockUnit": 3,
+          "text": "Agrees to share rooms with Holmes at 221B Baker Street."
+        },
+        {
+          "unlockUnit": 4,
+          "text": "Settled into 221B, he studies his strange companion and draws up a list of Holmes's strengths and ignorance."
+        },
+        {
+          "unlockUnit": 6,
+          "text": "Follows Holmes into the Lauriston Gardens murder case."
+        },
+        {
+          "unlockUnit": 7,
+          "text": "Watches Holmes examine the murder scene and listens to his profile of the killer."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "A wound from the Afghan campaign",
+          "text": "Watson carries a Jezail bullet wound from the battle of Maiwand.",
+          "quote": "I was struck on the shoulder by a Jezail bullet",
+          "unitId": "u2"
+        },
+        {
+          "unlockUnit": 3,
+          "teaseLabel": "New lodgings agreed",
+          "text": "Watson and Holmes settle on sharing the Baker Street rooms.",
+          "quote": "I think we may consider the thing as settled",
+          "unitId": "u3"
+        },
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "Off to the scene of the crime",
+          "text": "Watson rides with Holmes to the Brixton Road house.",
+          "quote": "A minute later we were both in a hansom, driving furiously for the Brixton Road.",
+          "unitId": "u6"
+        }
+      ]
+    },
+    {
+      "id": "stamford",
+      "name": "Stamford",
+      "aliases": [
+        "young Stamford"
+      ],
+      "firstAppearanceUnit": 2,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 2,
+          "text": "A former dresser under Watson at Barts, now a hospital acquaintance who introduces Watson to Holmes."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 2,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 2,
+          "teaseLabel": "An introduction between strangers",
+          "text": "Stamford brings Watson and Holmes together in the chemical laboratory.",
+          "quote": "said Stamford, introducing us",
+          "unitId": "u2"
+        }
+      ]
+    },
+    {
+      "id": "lestrade",
+      "name": "Lestrade",
+      "aliases": [
+        "Mr. Lestrade"
+      ],
+      "firstAppearanceUnit": 4,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 4,
+          "text": "A lean, ferret-like Scotland Yard detective who visits Holmes with cases."
+        },
+        {
+          "unlockUnit": 6,
+          "text": "Present at the Lauriston Gardens scene, eager to score points against his colleague Gregson."
+        },
+        {
+          "unlockUnit": 7,
+          "text": "Finds the wedding-ring and the blood-red word RACHE, and theorizes that it means 'Rachel'."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 4,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 4,
+          "teaseLabel": "A frequent visitor with cases",
+          "text": "Lestrade is introduced to Watson as one of Holmes's recurring clients.",
+          "quote": "There was one little sallow rat-faced, dark-eyed fellow who was introduced to me as Mr. Lestrade",
+          "unitId": "u4"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "A bloody message on the wall",
+          "text": "Lestrade discovers the word RACHE scrawled in blood on the plaster.",
+          "quote": "Across this bare space there was scrawled in blood-red letters a single word",
+          "unitId": "u7"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "A name half-written?",
+          "text": "Lestrade argues that the killer meant to write the female name Rachel.",
+          "quote": "it means that the writer was going to put the female name Rachel",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "gregson",
+      "name": "Tobias Gregson",
+      "aliases": [
+        "Gregson",
+        "Mr. Gregson"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "The flaxen-haired Scotland Yard detective who summons Holmes to the Lauriston Gardens murder; Holmes calls him the smartest of the Yarders."
+        },
+        {
+          "unlockUnit": 7,
+          "text": "Clashes with Holmes over the investigation and the telegram sent to Cleveland."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "alive"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "A baffling death in an empty house",
+          "text": "Gregson writes to Holmes asking for help with the Lauriston Gardens case.",
+          "quote": "There has been a bad business during the night at 3, Lauriston Gardens",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "An offended detective",
+          "text": "Gregson is stung by Holmes's questions about his telegram to Cleveland.",
+          "quote": "said Gregson, in an offended voice",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "enoch-drebber",
+      "name": "Enoch J. Drebber",
+      "aliases": [
+        "E. J. Drebber"
+      ],
+      "firstAppearanceUnit": 6,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 6,
+          "text": "A well-dressed American from Cleveland, Ohio, found dead in an empty house at Lauriston Gardens."
+        },
+        {
+          "unlockUnit": 7,
+          "text": "His pockets contain a gold watch, a masonic ring, a Boccaccio, and letters from the Guion Steamship Company; a woman's wedding-ring falls from his body."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 6,
+          "status": "dead"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 6,
+          "teaseLabel": "A well-dressed stranger, found dead",
+          "text": "The murdered man is discovered in the bare front room, with cards naming him Enoch J. Drebber.",
+          "quote": "the body of a gentleman, well dressed",
+          "unitId": "u6"
+        },
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "Valuables and a ring",
+          "text": "Drebber's possessions are catalogued, including a gold watch and a woman's wedding-ring.",
+          "quote": "A gold watch, No. 97163, by Barraud, of London.",
+          "unitId": "u7"
+        }
+      ]
+    },
+    {
+      "id": "joseph-stangerson",
+      "name": "Joseph Stangerson",
+      "aliases": [
+        "Stangerson"
+      ],
+      "firstAppearanceUnit": 7,
+      "bioAtUnit": [
+        {
+          "unlockUnit": 7,
+          "text": "A name on the fly-leaf of Drebber's Boccaccio and on a letter addressed care of the American Exchange; the police are seeking him."
+        }
+      ],
+      "statusAtUnit": [
+        {
+          "unlockUnit": 7,
+          "status": "missing"
+        }
+      ],
+      "milestones": [
+        {
+          "unlockUnit": 7,
+          "teaseLabel": "A second name in the dead man's belongings",
+          "text": "Stangerson's name appears in Drebber's book, linking him to the dead American.",
+          "quote": "Pocket edition of Boccaccio’s _Decameron_, with name of Joseph Stangerson upon the fly-leaf.",
+          "unitId": "u7"
+        }
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "scotland-yard",
+      "name": "Scotland Yard",
+      "description": "London's official detective force, whose officers consult Holmes and compete with one another.",
+      "members": [
+        "gregson",
+        "lestrade"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "john-watson",
+      "to": "sherlock-holmes",
+      "type": "ally",
+      "unlockUnit": 3,
+      "description": "The two men agree to share rooms at Baker Street.",
+      "quote": "I think we may consider the thing as settled",
+      "unitId": "u3"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "john-watson",
+      "type": "mentor",
+      "unlockUnit": 5,
+      "description": "Holmes explains his deductive method to Watson and offers him a window into his trade.",
+      "quote": "I have a turn both for observation and for deduction.",
+      "unitId": "u5"
+    },
+    {
+      "from": "john-watson",
+      "to": "stamford",
+      "type": "ally",
+      "unlockUnit": 2,
+      "description": "Old hospital acquaintances meet by chance in London and fall into conversation.",
+      "quote": "young Stamford, who had been a dresser under me at Barts",
+      "unitId": "u2"
+    },
+    {
+      "from": "gregson",
+      "to": "lestrade",
+      "type": "rival",
+      "unlockUnit": 6,
+      "description": "The two Scotland Yard detectives are jealous of each other and eager to outdo one another.",
+      "quote": "They have their knives into one another, too. They are as jealous as a pair of professional beauties.",
+      "unitId": "u6"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "gregson",
+      "type": "rival",
+      "unlockUnit": 6,
+      "description": "Holmes quietly mocks the official detective's investigation while ostensibly helping.",
+      "quote": "With two such men as yourself and Lestrade upon the ground, there will not be much for a third party to find out",
+      "unitId": "u6"
+    },
+    {
+      "from": "sherlock-holmes",
+      "to": "lestrade",
+      "type": "rival",
+      "unlockUnit": 7,
+      "description": "Lestrade resents Holmes's cleverness and insists that the official detective will have the last word.",
+      "quote": "You may be very smart and clever, but the old hound is the best, when all is said and done.",
+      "unitId": "u7"
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "afghanistan-deduction",
+      "title": "The Afghan deduction",
+      "question": "How did Holmes know Watson had come from Afghanistan?",
+      "openedUnit": 2,
+      "resolvedUnit": 5,
+      "quotes": [
+        {
+          "unitId": "u2",
+          "quote": "How on earth did you know that?"
+        },
+        {
+          "unitId": "u5",
+          "quote": "I _knew_ you came from Afghanistan."
+        }
+      ]
+    },
+    {
+      "id": "holmes-profession",
+      "title": "What is Holmes's calling?",
+      "question": "What work does Holmes's strange mixture of knowledge serve?",
+      "openedUnit": 4,
+      "resolvedUnit": 5,
+      "quotes": [
+        {
+          "unitId": "u4",
+          "quote": "If I can only find what the fellow is driving at by reconciling all these accomplishments, and discovering a calling which needs them all"
+        },
+        {
+          "unitId": "u5",
+          "quote": "I’m a consulting detective, if you can understand what that is."
+        }
+      ]
+    },
+    {
+      "id": "lauriston-gardens-murder",
+      "title": "The Lauriston Gardens murder",
+      "question": "Who killed Enoch J. Drebber, and how?",
+      "openedUnit": 6,
+      "resolvedUnit": null,
+      "quotes": [
+        {
+          "unitId": "u6",
+          "quote": "There had been no robbery, nor is there any evidence as to how the man met his death."
+        }
+      ]
+    },
+    {
+      "id": "rache-message",
+      "title": "The word RACHE",
+      "question": "What does the blood-red word RACHE mean?",
+      "openedUnit": 7,
+      "resolvedUnit": 7,
+      "quotes": [
+        {
+          "unitId": "u7",
+          "quote": "it means that the writer was going to put the female name Rachel"
+        },
+        {
+          "unitId": "u7",
+          "quote": "‘Rache,’ is the German for ‘revenge’"
+        }
+      ]
+    },
+    {
+      "id": "wedding-ring-owner",
+      "title": "The wedding-ring",
+      "question": "Whose wedding-ring fell from Drebber's body?",
+      "openedUnit": 7,
+      "resolvedUnit": null,
+      "quotes": [
+        {
+          "unitId": "u7",
+          "quote": "It’s a woman’s wedding-ring."
+        }
+      ]
+    },
+    {
+      "id": "stangerson-whereabouts",
+      "title": "The second man",
+      "question": "Who is Joseph Stangerson, and where is he?",
+      "openedUnit": 7,
+      "resolvedUnit": null,
+      "quotes": [
+        {
+          "unitId": "u7",
+          "quote": "Pocket edition of Boccaccio’s _Decameron_, with name of Joseph Stangerson upon the fly-leaf."
+        }
+      ]
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "afghanistan-explained",
+      "fromUnit": 2,
+      "toUnit": 5,
+      "note": "Holmes's seemingly magical guess is later unpacked as a chain of observation and reasoning.",
+      "quotes": [
+        {
+          "unitId": "u2",
+          "quote": "How on earth did you know that?"
+        },
+        {
+          "unitId": "u5",
+          "quote": "There were such steps, however."
+        }
+      ]
+    },
+    {
+      "id": "book-of-life-authorship",
+      "fromUnit": 4,
+      "toUnit": 5,
+      "note": "Watson scorns the magazine article on deduction, then learns that Holmes wrote it.",
+      "quotes": [
+        {
+          "unitId": "u4",
+          "quote": "Its somewhat ambitious title was “The Book of Life,”"
+        },
+        {
+          "unitId": "u5",
+          "quote": "As for the article, I wrote it myself."
+        }
+      ]
+    },
+    {
+      "id": "no-crime-then-a-murder",
+      "fromUnit": 5,
+      "toUnit": 6,
+      "note": "Holmes complains that there are no crimes worthy of his brains; within a day a murder case arrives.",
+      "quotes": [
+        {
+          "unitId": "u5",
+          "quote": "There are no crimes and no criminals in these days"
+        },
+        {
+          "unitId": "u6",
+          "quote": "There has been a bad business during the night at 3, Lauriston Gardens"
+        }
+      ]
+    },
+    {
+      "id": "marine-sergeant-verified",
+      "fromUnit": 5,
+      "toUnit": 6,
+      "note": "Holmes's offhand identification of the commissionaire is verified, and Watson then asks for the reasoning.",
+      "quotes": [
+        {
+          "unitId": "u5",
+          "quote": "You mean the retired sergeant of Marines"
+        },
+        {
+          "unitId": "u6",
+          "quote": "It was easier to know it than to explain why I knew it."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "title": "The Complete Sherlock Holmes",
+    "corpusId": "sherlock",
+    "unitCount": 8,
+    "corpusHash": "c637d0c54bcb4de8d498887f39dabc5d00467be228bd43626ea63c49233e6227",
+    "model": "subq-savant-1.4",
+    "promptVersion": "world-compiler-v1",
+    "compilerVersion": "0.1.0",
+    "createdAt": "2026-12-10T02:08:35.964Z"
+  }
+}

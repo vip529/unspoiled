@@ -1,0 +1,186 @@
+import type { IncomingMessage, ServerResponse } from "node:http";
+import type { Plugin } from "vite";
+import { readFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import {
+  PROMPT_VERSION,
+  SavantClient,
+  qaMessages,
+  recapMessages,
+  type StoredUnit,
+} from "@unspoiled/core";
+
+const repoRoot = resolve(process.cwd(), "../..");
+const dataRoot = join(repoRoot, "data");
+
+const envPath = join(repoRoot, ".env.local");
+if (existsSync(envPath)) process.loadEnvFile(envPath);
+
+const unitsCache = new Map<string, StoredUnit[]>();
+
+function sendJson(res: ServerResponse, status: number, data: unknown): void {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json");
+  res.end(JSON.stringify(data));
+}
+
+async function readBody(req: IncomingMessage): Promise<string> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) chunks.push(Buffer.from(chunk as Buffer));
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+function validCorpus(corpus: string): boolean {
+  return /^[a-zA-Z0-9_-]+$/.test(corpus);
+}
+
+function universeFile(corpus: string): string | null {
+  const full = join(dataRoot, corpus, "universe.json");
+  if (existsSync(full)) return full;
+  const small = join(dataRoot, corpus, "universe.small.json");
+  if (existsSync(small)) return small;
+  return null;
+}
+
+async function loadUnitsCached(corpus: string): Promise<StoredUnit[]> {
+  const cached = unitsCache.get(corpus);
+  if (cached) return cached;
+  const raw = await readFile(join(dataRoot, corpus, "units.jsonl"), "utf8");
+  const units = raw
+    .split("\n")
+    .filter((line) => line.trim().length > 0)
+    .map((line) => JSON.parse(line) as StoredUnit);
+  unitsCache.set(corpus, units);
+  return units;
+}
+
+function corpusUnits(units: StoredUnit[]) {
+  return units.map((unit) => ({
+    index: unit.index,
+    id: unit.id,
+    label: unit.label,
+    tokens: unit.tokens,
+    sourceFile: unit.sourceFile,
+  }));
+}
+
+async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (parts[0] !== "api") return;
+  const rest = parts.slice(1);
+
+  if (rest.length === 1 && rest[0] === "corpora") {
+    const entries = await readdir(dataRoot, { withFileTypes: true });
+    const corpora = entries
+      .filter((entry) => entry.isDirectory() && universeFile(entry.name))
+      .map((entry) => ({ id: entry.name }));
+    sendJson(res, 200, corpora);
+    return;
+  }
+
+  const corpus = rest[0];
+  if (!corpus || !validCorpus(corpus)) {
+    sendJson(res, 400, { error: "Invalid corpus" });
+    return;
+  }
+
+  if (rest.length === 2 && rest[1] === "universe") {
+    const file = universeFile(corpus);
+    if (!file) {
+      sendJson(res, 404, { error: `No universe for ${corpus}` });
+      return;
+    }
+    sendJson(res, 200, JSON.parse(await readFile(file, "utf8")));
+    return;
+  }
+
+  if (rest.length === 2 && rest[1] === "units") {
+    const units = await loadUnitsCached(corpus);
+    sendJson(res, 200, corpusUnits(units));
+    return;
+  }
+
+  if (rest.length === 3 && rest[1] === "unit") {
+    const index = Number(rest[2]);
+    const units = await loadUnitsCached(corpus);
+    const unit = units[index];
+    if (!unit) {
+      sendJson(res, 404, { error: `Unit ${index} not found` });
+      return;
+    }
+    sendJson(res, 200, { index: unit.index, id: unit.id, label: unit.label, text: unit.text, tokens: unit.tokens });
+    return;
+  }
+
+  if (rest.length === 2 && rest[1] === "benchmark") {
+    const file = join(dataRoot, corpus, "benchmark.json");
+    if (!existsSync(file)) {
+      sendJson(res, 404, { error: "No benchmark yet" });
+      return;
+    }
+    sendJson(res, 200, JSON.parse(await readFile(file, "utf8")));
+    return;
+  }
+
+  if (rest.length === 2 && (rest[1] === "ask" || rest[1] === "recap")) {
+    if (req.method !== "POST") {
+      sendJson(res, 405, { error: "Use POST" });
+      return;
+    }
+    const body = JSON.parse((await readBody(req)) || "{}") as { unit?: number; question?: string };
+    const units = await loadUnitsCached(corpus);
+    const unitIndex = Math.min(Math.max(Number(body.unit ?? 0), 0), units.length - 1);
+    const current = units[unitIndex];
+    if (!current) {
+      sendJson(res, 400, { error: "Unit out of range" });
+      return;
+    }
+    const sliced = units.slice(0, unitIndex + 1);
+    const question = (body.question ?? "").trim();
+    if (rest[1] === "ask" && question.length === 0) {
+      sendJson(res, 400, { error: "Empty question" });
+      return;
+    }
+    let client: SavantClient;
+    try {
+      client = SavantClient.fromEnv(process.env, {
+        cacheDir: join(repoRoot, ".unspoiled/cache"),
+        promptVersion: PROMPT_VERSION,
+      });
+    } catch {
+      sendJson(res, 503, { error: "SUBQ_API_KEY is not set on the server" });
+      return;
+    }
+    const messages =
+      rest[1] === "ask" ? qaMessages(sliced, current, question) : recapMessages(sliced, current);
+    const result = await client.chat({ messages });
+    sendJson(res, 200, {
+      answer: result.text,
+      cached: result.cached,
+      lock: { from: 0, to: unitIndex, label: current.label },
+      promptTokensEstimate: sliced.reduce((sum, unit) => sum + unit.tokens, 0),
+    });
+    return;
+  }
+
+  sendJson(res, 404, { error: "Unknown endpoint" });
+}
+
+export function apiPlugin(): Plugin {
+  return {
+    name: "unspoiled-api",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url ?? "/", "http://localhost");
+        if (!url.pathname.startsWith("/api/")) {
+          next();
+          return;
+        }
+        handleApi(req, res, url).catch((error: unknown) => {
+          sendJson(res, 500, { error: error instanceof Error ? error.message : String(error) });
+        });
+      });
+    },
+  };
+}

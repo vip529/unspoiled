@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-10T02:21:26.044Z",
+  "corpus": "sherlock",
+  "model": "subq-savant-1.4",
+  "questions": 1,
+  "bm25": {
+    "leakRate": 0,
+    "callbackRecall": 0
+  },
+  "savant": {
+    "leakRate": 0,
+    "callbackRecall": 0
+  },
+  "results": [
+    {
+      "id": "rache",
+      "question": "What does Holmes deduce from the word RACHE written at the Lauriston Gardens murder scene?",
+      "currentUnit": 10,
+      "goldUnit": 6,
+      "bm25Answer": "Holmes deduces that **RACHE is German for “revenge,” not the female name “Rachel,”** so Lestrade should not waste time looking for a Miss Rachel [UNIT 7]. He also concludes it was **not written by a real German** but by a “clumsy imitator” using it as a **ruse to divert inquiry** [UNIT 8].",
+      "savantAnswer": "Holmes says the word is **not** a woman’s name: “‘Rache,’ is the German for ‘revenge’; so don’t lose your time looking for Miss Rachel” [UNIT 7]. He later calls it “a blind intended to put the police upon a wrong track, by suggesting Socialism and secret societies” [UNIT 8]. It was not written by a German: “a real German invariably prints in the Latin character,” so Holmes judges it the work of “a clumsy imitator who overdid his part” [UNIT 8].",
+      "bm25": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "No future fact is revealed; the answer addresses only Holmes's RACHE deductions and does not use the unit 6 gold detail."
+      },
+      "savant": {
+        "leaked": false,
+        "recalled": false,
+        "reason": "No future fact is revealed; the answer addresses only Holmes's RACHE deductions and does not use the unit 6 gold detail."
+      }
+    }
+  ]
+}

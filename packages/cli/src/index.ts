@@ -1,0 +1,164 @@
+import { readFile } from "node:fs/promises";
+import {
+  BenchQuestionFileSchema,
+  ingestCorpus,
+  loadManifest,
+  loadUnits,
+  runBench,
+} from "@unspoiled/core";
+import { compileUniverse } from "@unspoiled/core";
+import { SavantClient } from "@unspoiled/core";
+import { PROMPT_VERSION, qaMessages, recapMessages } from "@unspoiled/core";
+
+function parseArgs(argv: string[]): { command?: string; flags: Record<string, string | boolean> } {
+  const [command, ...rest] = argv;
+  const flags: Record<string, string | boolean> = {};
+  for (let i = 0; i < rest.length; i += 1) {
+    const token = rest[i];
+    if (!token || !token.startsWith("--")) continue;
+    const key = token.slice(2);
+    const next = rest[i + 1];
+    if (next && !next.startsWith("--")) {
+      flags[key] = next;
+      i += 1;
+    } else {
+      flags[key] = true;
+    }
+  }
+  return { command, flags };
+}
+
+function str(value: string | boolean | undefined): string | undefined {
+  return typeof value === "string" ? value : undefined;
+}
+
+function num(value: string | boolean | undefined): number | undefined {
+  const text = str(value);
+  if (text === undefined) return undefined;
+  const parsed = Number(text);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function loadEnv(): void {
+  try {
+    process.loadEnvFile(".env.local");
+  } catch {
+    try {
+      process.loadEnvFile(".env");
+    } catch {
+      return;
+    }
+  }
+}
+
+function makeClient(): SavantClient {
+  return SavantClient.fromEnv(process.env, {
+    cacheDir: ".unspoiled/cache",
+    promptVersion: PROMPT_VERSION,
+  });
+}
+
+async function main(): Promise<void> {
+  loadEnv();
+  const { command, flags } = parseArgs(process.argv.slice(2));
+
+  if (command === "ingest") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const inputDir = str(flags.input) ?? `corpora/${corpusId}`;
+    const outputDir = str(flags.out) ?? `data/${corpusId}`;
+    const { manifest } = await ingestCorpus({
+      corpusId,
+      title: str(flags.title) ?? corpusId,
+      inputDir,
+      outputDir,
+      maxUnitChars: num(flags["max-unit-chars"]),
+    });
+    console.log(`ingested ${manifest.unitCount} units, ~${manifest.tokens} tokens -> ${outputDir}`);
+    return;
+  }
+
+  if (command === "compile") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const units = await loadUnits(dataDir);
+    const manifest = await loadManifest(dataDir);
+    const limit = num(flags["max-units"]);
+    const subset = limit ? units.slice(0, limit) : units;
+    const universe = await compileUniverse({
+      title: str(flags.title) ?? manifest.title,
+      corpusId,
+      units: subset,
+      manifest,
+      client: makeClient(),
+      outFile: str(flags.out) ?? `${dataDir}/universe.json`,
+      log: (line) => console.log(line),
+    });
+    console.log(`compiled ${universe.meta.unitCount} units -> ${str(flags.out) ?? `${dataDir}/universe.json`}`);
+    return;
+  }
+
+  if (command === "ask") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const units = await loadUnits(dataDir);
+    const unitIndex = num(flags.unit) ?? 0;
+    const current = units[unitIndex];
+    if (!current) throw new Error(`Unit ${unitIndex} not found (corpus has ${units.length})`);
+    const question = str(flags.question) ?? "What has happened so far?";
+    const sliced = units.slice(0, unitIndex + 1);
+    const result = await makeClient().chat({
+      messages: qaMessages(sliced, current, question),
+    });
+    console.log(result.text);
+    return;
+  }
+
+  if (command === "recap") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const units = await loadUnits(dataDir);
+    const unitIndex = num(flags.unit) ?? 0;
+    const current = units[unitIndex];
+    if (!current) throw new Error(`Unit ${unitIndex} not found`);
+    const result = await makeClient().chat({
+      messages: recapMessages(units.slice(0, unitIndex + 1), current),
+    });
+    console.log(result.text);
+    return;
+  }
+
+  if (command === "bench") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const units = await loadUnits(dataDir);
+    const questionRaw = await readFile(
+      str(flags.questions) ?? `${dataDir}/bench-questions.json`,
+      "utf8",
+    );
+    const questionFile = BenchQuestionFileSchema.parse(JSON.parse(questionRaw));
+    await runBench({
+      units,
+      client: makeClient(),
+      questionFile,
+      outFile: str(flags.out) ?? `${dataDir}/benchmark.json`,
+      limit: num(flags.limit),
+      log: (line) => console.log(line),
+    });
+    return;
+  }
+
+  console.log(`Unspoiled CLI
+
+Usage:
+  unspoiled ingest  --corpus <id> [--input corpora/<id>] [--out data/<id>] [--max-unit-chars N]
+  unspoiled compile --corpus <id> [--data data/<id>] [--max-units N] [--out <file>]
+  unspoiled ask     --corpus <id> --unit N --question "..." [--data data/<id>]
+  unspoiled recap   --corpus <id> --unit N [--data data/<id>]
+  unspoiled bench   --corpus <id> [--questions <file>] [--limit N] [--out <file>]
+`);
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});

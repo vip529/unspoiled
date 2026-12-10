@@ -1,0 +1,200 @@
+import { z } from "zod";
+import { DiskCache } from "../cache/diskCache.ts";
+
+export type ChatRole = "system" | "user" | "assistant";
+
+export type ChatMessage = { role: ChatRole; content: string };
+
+export type SavantOptions = {
+  apiKey: string;
+  baseUrl?: string;
+  model?: string;
+  cacheDir?: string;
+  promptVersion?: string;
+  temperature?: number;
+  timeoutMs?: number;
+  maxRetries?: number;
+};
+
+export type ChatRequest = {
+  messages: ChatMessage[];
+  json?: boolean;
+  maxTokens?: number;
+  temperature?: number;
+  cache?: boolean;
+};
+
+export type ChatResult = {
+  text: string;
+  cached: boolean;
+  usage?: { promptTokens?: number; completionTokens?: number };
+};
+
+export class SavantError extends Error {
+  readonly status?: number;
+  readonly body?: string;
+
+  constructor(message: string, status?: number, body?: string) {
+    super(message);
+    this.name = "SavantError";
+    this.status = status;
+    this.body = body;
+  }
+}
+
+export class JsonValidationError extends Error {
+  readonly raw: string;
+  readonly issues: z.ZodIssue[];
+
+  constructor(raw: string, issues: z.ZodIssue[]) {
+    super("Savant response failed schema validation");
+    this.name = "JsonValidationError";
+    this.raw = raw;
+    this.issues = issues;
+  }
+}
+
+export function extractJsonObject(text: string): string {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const candidate = fenced?.[1] ?? text;
+  const start = candidate.indexOf("{");
+  const end = candidate.lastIndexOf("}");
+  if (start === -1 || end <= start) throw new SavantError("No JSON object found in response");
+  return candidate.slice(start, end + 1);
+}
+
+export function parseWithSchema<S extends z.ZodTypeAny>(schema: S, text: string): z.output<S> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(extractJsonObject(text));
+  } catch (error) {
+    if (error instanceof SavantError) throw error;
+    throw new SavantError(`Response is not valid JSON: ${String(error)}`, undefined, text.slice(0, 2000));
+  }
+  const result = schema.safeParse(parsed);
+  if (!result.success) throw new JsonValidationError(text, result.error.issues);
+  return result.data;
+}
+
+const DEFAULT_BASE_URL = "https://api.subq.ai/v1";
+const DEFAULT_MODEL = "subq-savant-1.4";
+const DEFAULT_TIMEOUT_MS = 15 * 60 * 1000;
+
+export class SavantClient {
+  private readonly options: SavantOptions;
+  private readonly baseUrl: string;
+  readonly model: string;
+  private readonly cache?: DiskCache;
+  private readonly promptVersion: string;
+  private readonly temperature: number;
+  private readonly timeoutMs: number;
+  private readonly maxRetries: number;
+
+  constructor(options: SavantOptions) {
+    this.options = options;
+    this.baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
+    this.model = options.model ?? DEFAULT_MODEL;
+    this.cache = options.cacheDir ? new DiskCache(options.cacheDir) : undefined;
+    this.promptVersion = options.promptVersion ?? "v1";
+    this.temperature = options.temperature ?? 1;
+    this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    this.maxRetries = options.maxRetries ?? 3;
+  }
+
+  static fromEnv(
+    env: Record<string, string | undefined> = process.env,
+    overrides: Partial<SavantOptions> = {},
+  ): SavantClient {
+    const apiKey = overrides.apiKey ?? env.SUBQ_API_KEY;
+    if (!apiKey) throw new SavantError("SUBQ_API_KEY is not set");
+    return new SavantClient({
+      apiKey,
+      baseUrl: overrides.baseUrl ?? env.SUBQ_BASE_URL,
+      model: overrides.model ?? env.SUBQ_MODEL,
+      cacheDir: overrides.cacheDir ?? env.UNSPOILED_CACHE_DIR,
+      ...overrides,
+    });
+  }
+
+  private async request(body: Record<string, unknown>): Promise<ChatResult> {
+    let lastError: unknown;
+    for (let attempt = 0; attempt <= this.maxRetries; attempt += 1) {
+      try {
+        const response = await fetch(`${this.baseUrl}/chat/completions`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${this.options.apiKey}`,
+          },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(this.timeoutMs),
+        });
+        if (!response.ok) {
+          const text = await response.text();
+          if (response.status === 429 || response.status >= 500) {
+            throw new SavantError(`Savant API ${response.status}`, response.status, text);
+          }
+          throw new SavantError(`Savant API ${response.status}: ${text.slice(0, 500)}`, response.status, text);
+        }
+        const data = (await response.json()) as {
+          choices?: { message?: { content?: string } }[];
+          usage?: { prompt_tokens?: number; completion_tokens?: number };
+        };
+        const text = data.choices?.[0]?.message?.content;
+        if (typeof text !== "string" || text.length === 0) {
+          throw new SavantError("Savant returned an empty response");
+        }
+        return {
+          text,
+          cached: false,
+          usage: {
+            promptTokens: data.usage?.prompt_tokens,
+            completionTokens: data.usage?.completion_tokens,
+          },
+        };
+      } catch (error) {
+        lastError = error;
+        if (error instanceof SavantError && error.status && error.status < 500 && error.status !== 429) {
+          throw error;
+        }
+        if (attempt === this.maxRetries) break;
+        const delay = 1000 * 2 ** attempt;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+    }
+    throw lastError instanceof Error ? lastError : new SavantError(String(lastError));
+  }
+
+  async chat(request: ChatRequest): Promise<ChatResult> {
+    const temperature = request.temperature ?? this.temperature;
+    const body: Record<string, unknown> = {
+      model: this.model,
+      messages: request.messages,
+      temperature,
+    };
+    if (request.maxTokens) body.max_tokens = request.maxTokens;
+    if (request.json) body.response_format = { type: "json_object" };
+
+    const useCache = this.cache && request.cache !== false;
+    const key = DiskCache.key({
+      kind: "chat",
+      model: this.model,
+      promptVersion: this.promptVersion,
+      body,
+    });
+
+    if (useCache) {
+      const hit = await this.cache!.get<ChatResult>(key);
+      if (hit) return { ...hit, cached: true };
+    }
+
+    const result = await this.request(body);
+    if (useCache) await this.cache!.set(key, result);
+    return result;
+  }
+
+  async json<S extends z.ZodTypeAny>(schema: S, request: ChatRequest): Promise<z.output<S>> {
+    const result = await this.chat({ ...request, json: true });
+    return parseWithSchema(schema, result.text);
+  }
+}

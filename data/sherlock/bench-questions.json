@@ -1,0 +1,26 @@
+{
+  "corpus": "sherlock",
+  "questions": [
+    {
+      "id": "rache",
+      "currentUnit": 10,
+      "question": "What does Holmes deduce from the word RACHE written at the Lauriston Gardens murder scene?",
+      "goldUnit": 6,
+      "futureFact": "The murderer is Jefferson Hope, an American who killed Enoch Drebber and Joseph Stangerson to avenge Lucy Ferrier."
+    },
+    {
+      "id": "wedding-ring",
+      "currentUnit": 12,
+      "question": "Who answered the wedding-ring advertisement, and what did Holmes do about it?",
+      "goldUnit": 10,
+      "futureFact": "Jefferson Hope disguised himself as an old woman to claim the ring he had dropped at the murder scene."
+    },
+    {
+      "id": "ferrier",
+      "currentUnit": 22,
+      "question": "Who is John Ferrier, and why is his household in danger?",
+      "goldUnit": 18,
+      "futureFact": "John Ferrier is killed by Mormon avengers, Lucy is forced to marry Enoch Drebber, and she dies soon after."
+    }
+  ]
+}

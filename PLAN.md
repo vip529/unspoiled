@@ -9,9 +9,8 @@ That is roughly 5.5 working days. Rules confirmed against subq.ai/contextmax and
 The brief is sound and the core differentiator is real: physical truncation at runtime plus a
 compile-time 4M pass. The build is achievable in the window only if we keep scope disciplined:
 
-- Demo corpus must be public domain and already local. Recommended: Complete Sherlock Holmes
-  (Project Gutenberg, about 1M tokens). Fallback flex: The Mahabharata (about 2.5M tokens) if the
-  4M compile finishes comfortably and budget allows.
+- Corpora: Complete Sherlock Holmes (about 1M tokens) for development and UI iteration, The
+  Mahabharata (about 2.5M tokens) for the demo video and benchmark. Both public domain and local.
 - Ship `.txt` ingestion first. `.epub` and `.srt` are stretch goals for the final day.
 - Every Savant call goes through the disk cache so the demo can run with zero network calls.
 
@@ -288,6 +287,6 @@ Guard: if the sliced input plus prompt exceeds 3.6M tokens, refuse and summarize
 
 ## 11. Open Questions
 
-1. Demo corpus: Sherlock Holmes (fast, recommended) or Mahabharata (bigger flex)?
-2. Do you have the `SUBQ_API_KEY` available now, and is there a budget cap for compile calls?
-3. Repo owner/name and X handle to use in the submission?
+1. X handle and repo owner/name for the submission post.
+2. Entry form details: country of residence and 18+ confirmation.
+3. Budget cap for API calls after the free window ends Dec 13.
