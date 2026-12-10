@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Agent, fetch as undiciFetch } from "undici";
 import { DiskCache } from "../cache/diskCache.ts";
 
 export type ChatRole = "system" | "user" | "assistant";
@@ -14,6 +15,7 @@ export type SavantOptions = {
   temperature?: number;
   timeoutMs?: number;
   maxRetries?: number;
+  logger?: (line: string) => void;
 };
 
 export type ChatRequest = {
@@ -89,6 +91,7 @@ export class SavantClient {
   private readonly temperature: number;
   private readonly timeoutMs: number;
   private readonly maxRetries: number;
+  private readonly dispatcher: Agent;
 
   constructor(options: SavantOptions) {
     this.options = options;
@@ -99,6 +102,7 @@ export class SavantClient {
     this.temperature = options.temperature ?? 1;
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.maxRetries = options.maxRetries ?? 3;
+    this.dispatcher = new Agent({ headersTimeout: 0, bodyTimeout: 0, connectTimeout: 60_000 });
   }
 
   static fromEnv(
@@ -122,7 +126,7 @@ export class SavantClient {
     let lastError: unknown;
     for (let attempt = 0; attempt <= this.maxRetries; attempt += 1) {
       try {
-        const response = await fetch(`${this.baseUrl}/chat/completions`, {
+        const response = await undiciFetch(`${this.baseUrl}/chat/completions`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -130,6 +134,7 @@ export class SavantClient {
           },
           body: JSON.stringify(body),
           signal: AbortSignal.timeout(this.timeoutMs),
+          dispatcher: this.dispatcher,
         });
         if (!response.ok) {
           const text = await response.text();
@@ -156,6 +161,15 @@ export class SavantClient {
         };
       } catch (error) {
         lastError = error;
+        const cause =
+          error instanceof Error && "cause" in error
+            ? (error as Error & { cause?: unknown }).cause
+            : undefined;
+        const causeText =
+          cause instanceof Error ? `${cause.name}: ${cause.message}` : cause ? String(cause) : "";
+        this.options.logger?.(
+          `savant attempt ${attempt + 1} failed: ${error instanceof Error ? error.message : String(error)}${causeText ? ` (${causeText})` : ""}`,
+        );
         if (error instanceof SavantError && error.status && error.status < 500 && error.status !== 429) {
           throw error;
         }

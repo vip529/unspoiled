@@ -55,6 +55,7 @@ function makeClient(): SavantClient {
   return SavantClient.fromEnv(process.env, {
     cacheDir: ".unspoiled/cache",
     promptVersion: PROMPT_VERSION,
+    logger: (line) => console.log(line),
   });
 }
 
