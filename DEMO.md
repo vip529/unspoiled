@@ -49,6 +49,13 @@ Narration: "One 4M request compiled 2,792 units. Zero tokens past your progress 
 `http://localhost:5173`, the Mahabharata universe loaded, and the Ask scene question pre-warmed in
 cache (`Who are the Pandavas enemies so far?` at unit 116).
 
+The recorded proof is kept at `artifacts/demo-video/`:
+
+- `unspoiled-demo.webm` (original Playwright capture)
+- `unspoiled-demo.mp4` (H.264, ready for X)
+
+Convert with: `ffmpeg -i unspoiled-demo.webm -c:v libx264 -crf 20 -pix_fmt yuv420p unspoiled-demo.mp4`
+
 ## Notes
 
 - Record at 1440x900, dark mode, font size default.
