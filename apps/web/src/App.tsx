@@ -93,6 +93,31 @@ export function App() {
 
   const jumpTo = (index: number): void => setCurrentUnit(Math.max(0, Math.min(index, maxUnit)));
 
+  const ticks = useMemo(() => {
+    const result: { index: number; label: string }[] = [];
+    const hasBooks = units.some((unit) => /^BOOK\s+\d+/i.test(unit.label));
+    if (hasBooks) {
+      let lastBook = "";
+      for (const unit of units) {
+        const match = unit.label.match(/^BOOK\s+(\d+)/i);
+        if (!match?.[1] || match[1] === lastBook) continue;
+        lastBook = match[1];
+        result.push({ index: unit.index, label: `Book ${match[1]}` });
+      }
+    } else {
+      let lastFile = "";
+      for (const unit of units) {
+        if (unit.sourceFile === lastFile) continue;
+        lastFile = unit.sourceFile;
+        result.push({
+          index: unit.index,
+          label: unit.sourceFile.replace(/^\d+-/, "").replace(/\.txt$/, ""),
+        });
+      }
+    }
+    return result.slice(0, 24);
+  }, [units]);
+
   useEffect(() => {
     if (!universe) return;
     const next = new URLSearchParams(window.location.search);
@@ -190,6 +215,7 @@ export function App() {
         label={unitLabel(currentUnit)}
         nextUnlock={nextUnlock}
         nextUnlockLabel={nextUnlock !== null ? unitLabel(nextUnlock) : null}
+        ticks={ticks}
       />
 
       {proofOpen && <ProofDrawer corpus={CORPUS} onClose={() => setProofOpen(false)} />}

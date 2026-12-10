@@ -1,0 +1,75 @@
+{
+  "corpus": "mahabharata",
+  "questions": [
+    {
+      "id": "pandu-doom",
+      "currentUnit": 49,
+      "question": "Will the curse of the deer-Rishi overtake Pandu, and what happens to his family?",
+      "goldUnit": 48,
+      "futureFact": "Pandu dies in Madri's embrace, and Madri dies on his pyre, leaving Kunti to raise the five boys."
+    },
+    {
+      "id": "draupadi-five-husbands",
+      "currentUnit": 69,
+      "question": "Why would Draupadi be fated to marry all five Pandavas?",
+      "goldUnit": 67,
+      "futureFact": "Draupadi weds all five Pandavas after Arjuna wins her swayamvara, and Vyasa explains she was the five Indras reborn."
+    },
+    {
+      "id": "draupadi-assembly",
+      "currentUnit": 116,
+      "question": "What will happen to Draupadi as Duhshasana drags her into the assembly?",
+      "goldUnit": 116,
+      "futureFact": "Duhshasana tries to strip Draupadi, Krishna answers her prayer with ever-new robes, and Bhima vows revenge."
+    },
+    {
+      "id": "jayadratha",
+      "currentUnit": 234,
+      "question": "Will Jayadratha succeed in carrying off Draupadi, and what does Bhima do?",
+      "goldUnit": 233,
+      "futureFact": "Bhima catches Jayadratha, humiliates him and shaves his head, sparing his life on Yudhishthira's word."
+    },
+    {
+      "id": "karnas-mother",
+      "currentUnit": 413,
+      "question": "Will Karna abandon Duryodhana after Kunti speaks to him?",
+      "goldUnit": 413,
+      "futureFact": "Kunti reveals she bore Karna, and he refuses to join the Pandavas while promising to spare four of the five brothers."
+    },
+    {
+      "id": "arjunas-despondency",
+      "currentUnit": 458,
+      "question": "Will Arjuna overcome his despair and fight after hearing Krishna?",
+      "goldUnit": 452,
+      "futureFact": "After Krishna's teaching, Arjuna resolves to fight, and the Bhagavad Gita closes with his acceptance."
+    },
+    {
+      "id": "kichaka",
+      "currentUnit": 308,
+      "question": "Will Draupadi be avenged on Kichaka, and how?",
+      "goldUnit": 308,
+      "futureFact": "Bhima kills Kichaka at night, and the palace believes a Gandharva did it."
+    },
+    {
+      "id": "arjuna-versus-karna",
+      "currentUnit": 900,
+      "question": "Who will prevail in the long rivalry between Arjuna and Karna?",
+      "goldUnit": 56,
+      "futureFact": "Arjuna kills Karna in the Karna Parva, after Karna's chariot wheel sinks and his curses catch up with him."
+    },
+    {
+      "id": "subhadras-son",
+      "currentUnit": 83,
+      "question": "Will Subhadra bear a heroic son to Arjuna?",
+      "goldUnit": 83,
+      "futureFact": "Subhadra gives birth to Abhimanyu, who later dies young in the chakravyuha."
+    },
+    {
+      "id": "lake-questioner",
+      "currentUnit": 253,
+      "question": "Who is the unseen being at the lake who slays the Pandava brothers with questions?",
+      "goldUnit": 252,
+      "futureFact": "The questioner is Yama disguised as a Yaksha; Yudhishthira answers him and is offered boons to revive his brothers."
+    }
+  ]
+}

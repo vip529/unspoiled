@@ -35,12 +35,14 @@ export type ChatResult = {
 export class SavantError extends Error {
   readonly status?: number;
   readonly body?: string;
+  readonly retryAfterMs?: number;
 
-  constructor(message: string, status?: number, body?: string) {
+  constructor(message: string, status?: number, body?: string, retryAfterMs?: number) {
     super(message);
     this.name = "SavantError";
     this.status = status;
     this.body = body;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
@@ -138,8 +140,10 @@ export class SavantClient {
         });
         if (!response.ok) {
           const text = await response.text();
+          const retryAfter = Number(response.headers.get("retry-after"));
+          const retryAfterMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : undefined;
           if (response.status === 429 || response.status >= 500) {
-            throw new SavantError(`Savant API ${response.status}`, response.status, text);
+            throw new SavantError(`Savant API ${response.status}`, response.status, text, retryAfterMs);
           }
           throw new SavantError(`Savant API ${response.status}: ${text.slice(0, 500)}`, response.status, text);
         }
@@ -174,7 +178,11 @@ export class SavantClient {
           throw error;
         }
         if (attempt === this.maxRetries) break;
-        const delay = 1000 * 2 ** attempt;
+        const retryAfter =
+          error instanceof SavantError && error.retryAfterMs ? error.retryAfterMs : undefined;
+        const delay =
+          retryAfter ?? Math.min(60_000, 5_000 * 2 ** attempt) + Math.floor(Math.random() * 1_000);
+        this.options.logger?.(`savant retry in ${Math.round(delay / 1000)}s`);
         await new Promise((resolve) => setTimeout(resolve, delay));
       }
     }

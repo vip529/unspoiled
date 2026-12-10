@@ -354,7 +354,7 @@
         {
           "unlockUnit": 7,
           "teaseLabel": "The final ascent",
-          "text": "After the great war and his rule, Yudhishthira leaves the human body in the celestial Ganges and attains his merited region.",
+          "text": "The final ascent",
           "quote": "Yudhishthira, after leaving the human body by a plunge in the celestial Ganges, attained to that region which his acts merited",
           "unitId": "u7"
         }
@@ -555,7 +555,7 @@
         {
           "unlockUnit": 7,
           "teaseLabel": "The end of the Vrishnis",
-          "text": "Krishna and Balarama, after the extermination of their race, do not overcome all-destroying Time.",
+          "text": "The end of the Vrishnis",
           "quote": "both Balarama and Kesava (Krishna) after causing the extermination of their race, their hour having come, themselves did not rise superior to the sway of all-destroying Time",
           "unitId": "u7"
         }
@@ -666,7 +666,7 @@
         {
           "unlockUnit": 7,
           "teaseLabel": "The king retires",
-          "text": "The old king gives up the kingdom and enters the woods with Gandhari and Vidura.",
+          "text": "The king retires",
           "quote": "Dhritarashtra, abdicating the kingdom, and accompanied by Gandhari and Vidura went to the woods",
           "unitId": "u7"
         }
@@ -779,7 +779,7 @@
         {
           "unlockUnit": 7,
           "teaseLabel": "The end of a sage",
-          "text": "After a life of virtue, Vidura enters the most meritorious state.",
+          "text": "The end of a sage",
           "quote": "Vidura after having leaned on virtue all his life attaineth to the most meritorious state",
           "unitId": "u7"
         }
@@ -887,10 +887,6 @@
         {
           "unlockUnit": 7,
           "text": "The posthumous son of Abhimanyu, revived by Krishna after having been burnt by Aswatthaman's weapon."
-        },
-        {
-          "unlockUnit": 8,
-          "text": "He becomes king and in time dies, his son Janamejaya succeeding him."
         }
       ],
       "statusAtUnit": [
@@ -1325,33 +1321,6 @@
       "unitId": "u2"
     },
     {
-      "from": "arjuna",
-      "to": "bhishma",
-      "type": "rival",
-      "unlockUnit": 3,
-      "description": "Arjuna, placing Sikhandin before him, wounds the grandsire Bhishma in battle.",
-      "quote": "Arjuna, having placed Sikhandin before himself in his chariot, had wounded Bhishma",
-      "unitId": "u3"
-    },
-    {
-      "from": "sikhandin",
-      "to": "bhishma",
-      "type": "rival",
-      "unlockUnit": 3,
-      "description": "Sikhandin is placed in front of Arjuna when Bhishma is wounded.",
-      "quote": "Arjuna, having placed Sikhandin before himself in his chariot, had wounded Bhishma",
-      "unitId": "u3"
-    },
-    {
-      "from": "krishna",
-      "to": "bhishma",
-      "type": "rival",
-      "unlockUnit": 6,
-      "description": "Krishna himself runs with whip in hand to slay Bhishma, unable to bear the Pandava losses.",
-      "quote": "to effect the death of Bhishma",
-      "unitId": "u6"
-    },
-    {
       "from": "duryodhana",
       "to": "krishna",
       "type": "rival",
@@ -1415,15 +1384,6 @@
       "unitId": "u5"
     },
     {
-      "from": "vyasa",
-      "to": "pandu",
-      "type": "family",
-      "unlockUnit": 5,
-      "description": "Pandu, like Dhritarashtra, is a son of Vyasa born in the Kuru line.",
-      "quote": "the births of Dhritarashtra and Pandu",
-      "unitId": "u5"
-    },
-    {
       "from": "pandu",
       "to": "yudhishthira",
       "type": "family",
@@ -1467,6 +1427,168 @@
       "description": "Draupadi is the daughter of Drupada, born of the sacrificial fire.",
       "quote": "the extra-ordinary births of Krishna and Dhrishtadyumna",
       "unitId": "u5"
+    },
+    {
+      "from": "yudhishthira",
+      "to": "arjuna",
+      "type": "family",
+      "unlockUnit": 1,
+      "description": "The Kuru line is figured as a tree, with Yudhishthira at its root and Arjuna as its trunk.",
+      "quote": "Arjuna is its trunk",
+      "unitId": "u1"
+    },
+    {
+      "from": "yudhishthira",
+      "to": "bhima",
+      "type": "family",
+      "unlockUnit": 1,
+      "description": "Bhima is another branch of the same Kuru tree.",
+      "quote": "Bhimasena, its branches",
+      "unitId": "u1"
+    },
+    {
+      "from": "kunti",
+      "to": "yudhishthira",
+      "type": "family",
+      "unlockUnit": 50,
+      "description": "Kunti is the mother of the eldest Pandava.",
+      "quote": "The eldest of Kunti's children was called Yudhishthira",
+      "unitId": "u50"
+    },
+    {
+      "from": "sakuni",
+      "to": "yudhishthira",
+      "type": "betrayal",
+      "unlockUnit": 2,
+      "description": "Sakuni uses dice to strip Yudhishthira of his kingdom.",
+      "quote": "he concerted an unfair game at dice",
+      "unitId": "u2"
+    },
+    {
+      "from": "vidura",
+      "to": "yudhishthira",
+      "type": "ally",
+      "unlockUnit": 58,
+      "description": "Vidura is secretly devoted to the Pandavas and warns them of danger.",
+      "quote": "devoted to the good of the Pandavas",
+      "unitId": "u58"
+    },
+    {
+      "from": "duryodhana",
+      "to": "bhima",
+      "type": "betrayal",
+      "unlockUnit": 52,
+      "description": "Duryodhana tries to kill Bhima by binding him and throwing him into the river.",
+      "quote": "Duryodhana bound him with chords of shrubs, and threw him into the water.",
+      "unitId": "u52"
+    },
+    {
+      "from": "duryodhana",
+      "to": "bhima",
+      "type": "rival",
+      "unlockUnit": 54,
+      "description": "The two mace-warriors are always jealous of each other.",
+      "quote": "always jealous of each other",
+      "unitId": "u54"
+    },
+    {
+      "from": "drona",
+      "to": "arjuna",
+      "type": "mentor",
+      "unlockUnit": 54,
+      "description": "Arjuna stays close to Drona and excels under him.",
+      "quote": "Arjuna, however, from devotion to the science of arms, always stayed by the side of his preceptor",
+      "unitId": "u54"
+    },
+    {
+      "from": "bhima",
+      "to": "ghatotkacha",
+      "type": "family",
+      "unlockUnit": 63,
+      "description": "Ghatotkacha is the son of Bhima and Hidimva.",
+      "quote": "she conceived and brought forth a mighty son begotten upon her by the Pandava",
+      "unitId": "u63"
+    },
+    {
+      "from": "krishna",
+      "to": "arjuna",
+      "type": "mentor",
+      "unlockUnit": 452,
+      "description": "Arjuna seeks Krishna as his spiritual instructor on the field.",
+      "quote": "I am thy disciple. O, instruct me, I seek thy aid.",
+      "unitId": "u452"
+    },
+    {
+      "from": "bhima",
+      "to": "jayadratha",
+      "type": "rival",
+      "unlockUnit": 235,
+      "description": "Bhima humiliates Jayadratha by shaving his head.",
+      "quote": "shaved the hair of the prince's head",
+      "unitId": "u235"
+    },
+    {
+      "from": "dussasana",
+      "to": "draupadi",
+      "type": "betrayal",
+      "unlockUnit": 116,
+      "description": "Dussasana seizes Draupadi by her locks in the assembly.",
+      "quote": "seized the queen by her locks",
+      "unitId": "u116"
+    },
+    {
+      "from": "kunti",
+      "to": "karna",
+      "type": "family",
+      "unlockUnit": 413,
+      "description": "Kunti reveals herself to Karna as his mother.",
+      "quote": "Thou art Kunti's son, and not Radha's.",
+      "unitId": "u413"
+    },
+    {
+      "from": "arjuna",
+      "to": "karna",
+      "type": "rival",
+      "unlockUnit": 56,
+      "description": "Arjuna threatens Karna at the tournament.",
+      "quote": "thou shall be slain by me",
+      "unitId": "u56"
+    },
+    {
+      "from": "arjuna",
+      "to": "subhadra",
+      "type": "family",
+      "unlockUnit": 83,
+      "description": "Arjuna weds Subhadra after carrying her off.",
+      "quote": "was united in marriage with Subhadra",
+      "unitId": "u83"
+    },
+    {
+      "from": "subhadra",
+      "to": "abhimanyu",
+      "type": "family",
+      "unlockUnit": 84,
+      "description": "Subhadra gives birth to Abhimanyu.",
+      "quote": "gave birth to an illustrious son",
+      "unitId": "u84"
+    },
+    {
+      "from": "drona",
+      "to": "drupada",
+      "type": "rival",
+      "unlockUnit": 56,
+      "description": "Drona demands that his pupils seize Drupada.",
+      "quote": "Seize Drupada, the king of Panchala in battle and bring him unto me.",
+      "unitId": "u56"
+    },
+    {
+      "from": "kichaka",
+      "to": "draupadi",
+      "type": "betrayal",
+      "unlockUnit": 308,
+      "description": "Kichaka insults Draupadi in the king's presence.",
+      "quote": "Kichaka struck me in the court",
+      "unitId": "u308"
     }
   ],
   "mysteries": [
@@ -1518,6 +1640,172 @@
         {
           "unitId": "u142",
           "quote": "Mahadeva then imparted unto that best of Pandu's son the knowledge of that weapon"
+        }
+      ]
+    },
+    {
+      "id": "pandu-deer-curse",
+      "title": "Pandu's doom",
+      "question": "Will the curse of the deer-Rishi overtake Pandu when he unites with a wife?",
+      "openedUnit": 48,
+      "resolvedUnit": 50,
+      "quotes": [
+        {
+          "unitId": "u48",
+          "quote": "death shall certainly overtake thee as soon as thou feelest the influence of sexual desire"
+        }
+      ]
+    },
+    {
+      "id": "kunti-mantra-sons",
+      "title": "Sons for Pandu",
+      "question": "How will childless Pandu obtain sons?",
+      "openedUnit": 49,
+      "resolvedUnit": 50,
+      "quotes": [
+        {
+          "unitId": "u49",
+          "quote": "Anyone among the celestials whom thou callest by this shall, O girl, approach thee and be obedient to thy will, whether he liketh it or not."
+        },
+        {
+          "unitId": "u50",
+          "quote": "Kunti summoned the eternal god of justice to obtain offspring from him."
+        }
+      ]
+    },
+    {
+      "id": "varanavata-escape",
+      "title": "Escape from the lac house",
+      "question": "Will the Pandavas escape the house of lac prepared by Duryodhana?",
+      "openedUnit": 58,
+      "resolvedUnit": 60,
+      "quotes": [
+        {
+          "unitId": "u58",
+          "quote": "they resolved to burn to death Kunti and her (five) sons"
+        },
+        {
+          "unitId": "u60",
+          "quote": "The Pandavas, however, accompanied by their mother coming out of the subterranean passage, fled in haste unnoticed."
+        }
+      ]
+    },
+    {
+      "id": "draupadi-five-husbands",
+      "title": "Draupadi's five husbands",
+      "question": "Why is Draupadi fated to wed all five Pandavas?",
+      "openedUnit": 67,
+      "resolvedUnit": 70,
+      "quotes": []
+    },
+    {
+      "id": "draupadi-disrobing",
+      "title": "Draupadi in the assembly",
+      "question": "Will Draupadi be stripped before the assembled Kurus?",
+      "openedUnit": 116,
+      "resolvedUnit": 117,
+      "quotes": [
+        {
+          "unitId": "u116",
+          "quote": "bring hither Draupadi the dear and loved wife of the Pandavas"
+        },
+        {
+          "unitId": "u117",
+          "quote": "hundreds upon hundreds of robes of many hues came off Draupadi's person"
+        }
+      ]
+    },
+    {
+      "id": "jayadratha-abduction",
+      "title": "Jayadratha's abduction of Draupadi",
+      "question": "Will Jayadratha succeed in carrying off Draupadi?",
+      "openedUnit": 233,
+      "resolvedUnit": 235,
+      "quotes": [
+        {
+          "unitId": "u235",
+          "quote": "shaved the hair of the prince's head"
+        }
+      ]
+    },
+    {
+      "id": "arjuna-karna-rivalry",
+      "title": "Arjuna versus Karna",
+      "question": "Will Arjuna slay Karna in battle?",
+      "openedUnit": 56,
+      "resolvedUnit": 950,
+      "quotes": [
+        {
+          "unitId": "u56",
+          "quote": "thou shall be slain by me"
+        },
+        {
+          "unitId": "u950",
+          "quote": "cut off the head of Vaikartana"
+        }
+      ]
+    },
+    {
+      "id": "karna-kunti-revelation",
+      "title": "Karna's mother",
+      "question": "Will Karna abandon Duryodhana for the Pandavas after Kunti's revelation?",
+      "openedUnit": 413,
+      "resolvedUnit": 414,
+      "quotes": [
+        {
+          "unitId": "u413",
+          "quote": "Thou art Kunti's son, and not Radha's."
+        },
+        {
+          "unitId": "u414",
+          "quote": "Thy words, therefore, however beneficial cannot be obeyed by me now."
+        }
+      ]
+    },
+    {
+      "id": "arjuna-gita-resolution",
+      "title": "Arjuna's despair and resolve",
+      "question": "Will Arjuna overcome his despondency and fight after hearing Krishna?",
+      "openedUnit": 452,
+      "resolvedUnit": 459,
+      "quotes": [
+        {
+          "unitId": "u452",
+          "quote": "I will not fight"
+        },
+        {
+          "unitId": "u459",
+          "quote": "I will do thy bidding."
+        }
+      ]
+    },
+    {
+      "id": "subhadra-son",
+      "title": "Subhadra's son",
+      "question": "Will Subhadra bear a heroic son to Arjuna?",
+      "openedUnit": 83,
+      "resolvedUnit": 84,
+      "quotes": [
+        {
+          "unitId": "u83",
+          "quote": "was united in marriage with Subhadra"
+        },
+        {
+          "unitId": "u84",
+          "quote": "gave birth to an illustrious son"
+        }
+      ]
+    },
+    {
+      "id": "kichaka-harassment",
+      "title": "Kichaka's persecution",
+      "question": "Will Draupadi be avenged upon Kichaka?",
+      "openedUnit": 308,
+      "resolvedUnit": 309,
+      "quotes": [
+        {
+          "unitId": "u308",
+          "quote": "Kichaka struck me in the court"
         }
       ]
     }
@@ -1586,6 +1874,161 @@
           "quote": "both his parents thereupon called him Ghatotkacha (the pot-headed)"
         }
       ]
+    },
+    {
+      "id": "pandu-curse-fulfilled",
+      "fromUnit": 48,
+      "toUnit": 50,
+      "note": "The Rishi's curse on Pandu for slaying him in the guise of a deer is fulfilled when Pandu dies in union with Madri.",
+      "quotes": [
+        {
+          "unitId": "u48",
+          "quote": "death shall certainly overtake thee as soon as thou feelest the influence of sexual desire"
+        }
+      ]
+    },
+    {
+      "id": "kunti-mantras-bear-fruit",
+      "fromUnit": 49,
+      "toUnit": 50,
+      "note": "Kunti's boon of summoning celestials produces the five Pandavas.",
+      "quotes": [
+        {
+          "unitId": "u49",
+          "quote": "Anyone among the celestials whom thou callest by this shall, O girl, approach thee and be obedient to thy will, whether he liketh it or not."
+        },
+        {
+          "unitId": "u50",
+          "quote": "Kunti summoned the eternal god of justice to obtain offspring from him."
+        }
+      ]
+    },
+    {
+      "id": "lac-house-warning-and-flight",
+      "fromUnit": 58,
+      "toUnit": 60,
+      "note": "Duryodhana's plot to burn the Pandavas is defeated by Vidura's warning and a hidden passage.",
+      "quotes": [
+        {
+          "unitId": "u58",
+          "quote": "they resolved to burn to death Kunti and her (five) sons"
+        },
+        {
+          "unitId": "u60",
+          "quote": "The Pandavas, however, accompanied by their mother coming out of the subterranean passage, fled in haste unnoticed."
+        }
+      ]
+    },
+    {
+      "id": "draupadi-polyandry-explained",
+      "fromUnit": 67,
+      "toUnit": 70,
+      "note": "Vyasa later explains Draupadi's five husbands as the five Indras reborn.",
+      "quotes": []
+    },
+    {
+      "id": "draupadi-saved-by-dharma",
+      "fromUnit": 116,
+      "toUnit": 117,
+      "note": "Draupadi's prayer is answered; her attempted stripping is baffled as ever-new robes appear.",
+      "quotes": [
+        {
+          "unitId": "u116",
+          "quote": "bring hither Draupadi the dear and loved wife of the Pandavas"
+        },
+        {
+          "unitId": "u117",
+          "quote": "hundreds upon hundreds of robes of many hues came off Draupadi's person"
+        }
+      ]
+    },
+    {
+      "id": "jayadratha-punished",
+      "fromUnit": 233,
+      "toUnit": 235,
+      "note": "Jayadratha's seizure of Draupadi ends with Bhima's humiliating shaving of his head.",
+      "quotes": [
+        {
+          "unitId": "u235",
+          "quote": "shaved the hair of the prince's head"
+        }
+      ]
+    },
+    {
+      "id": "arjuna-karna-rivalry-payoff",
+      "fromUnit": 56,
+      "toUnit": 950,
+      "note": "The rivalry announced at the tournament ends with Karna's death at Arjuna's hands.",
+      "quotes": [
+        {
+          "unitId": "u56",
+          "quote": "thou shall be slain by me"
+        },
+        {
+          "unitId": "u950",
+          "quote": "cut off the head of Vaikartana"
+        }
+      ]
+    },
+    {
+      "id": "kunti-reveals-karna",
+      "fromUnit": 413,
+      "toUnit": 414,
+      "note": "Kunti's disclosure of Karna's birth is followed by his refusal to turn against Duryodhana.",
+      "quotes": [
+        {
+          "unitId": "u413",
+          "quote": "Thou art Kunti's son, and not Radha's."
+        },
+        {
+          "unitId": "u414",
+          "quote": "Thy words, therefore, however beneficial cannot be obeyed by me now."
+        }
+      ]
+    },
+    {
+      "id": "arjuna-despair-to-resolve",
+      "fromUnit": 452,
+      "toUnit": 459,
+      "note": "Arjuna passes from refusal to fight to acceptance of Krishna's teaching and the battle.",
+      "quotes": [
+        {
+          "unitId": "u452",
+          "quote": "I will not fight"
+        },
+        {
+          "unitId": "u459",
+          "quote": "I will do thy bidding."
+        }
+      ]
+    },
+    {
+      "id": "subhadra-marriage-to-abhimanyu",
+      "fromUnit": 83,
+      "toUnit": 84,
+      "note": "The wedding of Arjuna and Subhadra is followed by the birth of Abhimanyu.",
+      "quotes": [
+        {
+          "unitId": "u83",
+          "quote": "was united in marriage with Subhadra"
+        },
+        {
+          "unitId": "u84",
+          "quote": "gave birth to an illustrious son"
+        }
+      ]
+    },
+    {
+      "id": "kichaka-attack-avenged",
+      "fromUnit": 308,
+      "toUnit": 309,
+      "note": "Kichaka's assault on Draupadi is avenged by Bhima's night-slaughter of him.",
+      "quotes": [
+        {
+          "unitId": "u308",
+          "quote": "Kichaka struck me in the court"
+        }
+      ]
     }
   ],
   "meta": {
@@ -1596,6 +2039,6 @@
     "model": "subq-savant-1.4",
     "promptVersion": "world-compiler-v1",
     "compilerVersion": "0.1.0",
-    "createdAt": "2026-12-10T03:51:32.386Z"
+    "createdAt": "2026-12-10T04:06:42.747Z"
   }
 }

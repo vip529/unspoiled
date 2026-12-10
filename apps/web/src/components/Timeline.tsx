@@ -1,3 +1,5 @@
+export type Tick = { index: number; label: string };
+
 export function Timeline({
   current,
   max,
@@ -5,6 +7,7 @@ export function Timeline({
   label,
   nextUnlock,
   nextUnlockLabel,
+  ticks,
 }: {
   current: number;
   max: number;
@@ -12,6 +15,7 @@ export function Timeline({
   label: string;
   nextUnlock: number | null;
   nextUnlockLabel: string | null;
+  ticks: Tick[];
 }) {
   return (
     <footer className="timeline">
@@ -27,6 +31,18 @@ export function Timeline({
           onChange={(event) => onChange(Number(event.target.value))}
           aria-label="Story timeline"
         />
+        <div className="ticks" aria-hidden="true">
+          {ticks.map((tick) => (
+            <span
+              key={`${tick.index}-${tick.label}`}
+              className="tick"
+              style={{ left: `${max > 0 ? (tick.index / max) * 100 : 0}%` }}
+              title={tick.label}
+            >
+              <span className="tick-label">{tick.label}</span>
+            </span>
+          ))}
+        </div>
         <div className="track-meta">
           <span className="track-label">{label}</span>
           {nextUnlock !== null && nextUnlockLabel && (
