@@ -19,6 +19,7 @@ const INITIAL_TAB: Tab =
   RAW_TAB === "dossier" || RAW_TAB === "mysteries" || RAW_TAB === "ask" ? RAW_TAB : "web";
 const RAW_UNIT = Number(PARAMS.get("unit"));
 const HAS_UNIT = PARAMS.get("unit") !== null && Number.isFinite(RAW_UNIT);
+const INITIAL_CHAR = PARAMS.get("char");
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "web", label: "Web" },
@@ -32,7 +33,7 @@ export function App() {
   const [units, setUnits] = useState<UnitMeta[]>([]);
   const [currentUnit, setCurrentUnit] = useState(0);
   const [unitText, setUnitText] = useState<UnitText | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(INITIAL_CHAR);
   const [tab, setTab] = useState<Tab>(INITIAL_TAB);
   const [proofOpen, setProofOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -123,8 +124,9 @@ export function App() {
     const next = new URLSearchParams(window.location.search);
     next.set("unit", String(currentUnit));
     next.set("tab", tab);
+    if (selectedId) next.set("char", selectedId);
     window.history.replaceState(null, "", `${window.location.pathname}?${next.toString()}`);
-  }, [universe, currentUnit, tab]);
+  }, [universe, currentUnit, tab, selectedId]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {

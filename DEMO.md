@@ -21,8 +21,8 @@ The mystery card "Draupadi in the assembly" flips OPEN to SOLVED at the exact re
 Narration: "Every fact is stamped with the unit where a reader first learns it. Scrubbing is a
 filter, not a model call."
 
-**3. Dossier redaction, 20-32s.** `?corpus=mahabharata&tab=dossier&unit=400`
-Select Draupadi. Show blurred `[REDACTED]` bars for future milestones.
+**3. Dossier redaction, 20-32s.** `?corpus=mahabharata&tab=dossier&unit=400&char=arjuna`
+Select Arjuna. Show two blurred `[REDACTED]` bars for future milestones.
 Narration: "Future milestones are not hidden with a prompt. They are not rendered at all."
 Scrub past an unlock: the bar animates open.
 
