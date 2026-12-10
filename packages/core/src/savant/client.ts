@@ -108,11 +108,13 @@ export class SavantClient {
     const apiKey = overrides.apiKey ?? env.SUBQ_API_KEY;
     if (!apiKey) throw new SavantError("SUBQ_API_KEY is not set");
     return new SavantClient({
+      ...overrides,
       apiKey,
       baseUrl: overrides.baseUrl ?? env.SUBQ_BASE_URL,
       model: overrides.model ?? env.SUBQ_MODEL,
       cacheDir: overrides.cacheDir ?? env.UNSPOILED_CACHE_DIR,
-      ...overrides,
+      timeoutMs:
+        overrides.timeoutMs ?? (env.SUBQ_TIMEOUT_MS ? Number(env.SUBQ_TIMEOUT_MS) : undefined),
     });
   }
 

@@ -12,7 +12,13 @@ import { ProofDrawer } from "./components/ProofDrawer.tsx";
 
 type Tab = "web" | "dossier" | "mysteries" | "ask";
 
-const CORPUS = new URLSearchParams(window.location.search).get("corpus") ?? "sherlock";
+const PARAMS = new URLSearchParams(window.location.search);
+const CORPUS = PARAMS.get("corpus") ?? "sherlock";
+const RAW_TAB = PARAMS.get("tab");
+const INITIAL_TAB: Tab =
+  RAW_TAB === "dossier" || RAW_TAB === "mysteries" || RAW_TAB === "ask" ? RAW_TAB : "web";
+const RAW_UNIT = Number(PARAMS.get("unit"));
+const HAS_UNIT = PARAMS.get("unit") !== null && Number.isFinite(RAW_UNIT);
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "web", label: "Web" },
@@ -27,7 +33,7 @@ export function App() {
   const [currentUnit, setCurrentUnit] = useState(0);
   const [unitText, setUnitText] = useState<UnitText | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>("web");
+  const [tab, setTab] = useState<Tab>(INITIAL_TAB);
   const [proofOpen, setProofOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,7 +45,8 @@ export function App() {
         setUniverse(nextUniverse);
         setUnits(nextUnits);
         const max = Math.min(nextUniverse.meta.unitCount, nextUnits.length) - 1;
-        setCurrentUnit(Math.max(0, Math.min(Math.floor(max * 0.2), max)));
+        const start = HAS_UNIT ? RAW_UNIT : Math.floor(max * 0.2);
+        setCurrentUnit(Math.max(0, Math.min(start, max)));
       })
       .catch((caught: unknown) => {
         if (!cancelled) setError(caught instanceof Error ? caught.message : String(caught));
@@ -85,6 +92,24 @@ export function App() {
   };
 
   const jumpTo = (index: number): void => setCurrentUnit(Math.max(0, Math.min(index, maxUnit)));
+
+  useEffect(() => {
+    if (!universe) return;
+    const next = new URLSearchParams(window.location.search);
+    next.set("unit", String(currentUnit));
+    next.set("tab", tab);
+    window.history.replaceState(null, "", `${window.location.pathname}?${next.toString()}`);
+  }, [universe, currentUnit, tab]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement) return;
+      if (event.key === "ArrowRight") setCurrentUnit((value) => Math.min(value + 1, maxUnit));
+      if (event.key === "ArrowLeft") setCurrentUnit((value) => Math.max(value - 1, 0));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [maxUnit]);
 
   if (error && !universe) return <div className="boot-error">{error}</div>;
   if (!universe || !sliced) return <div className="boot">Opening the story...</div>;

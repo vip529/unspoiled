@@ -137,6 +137,13 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       return;
     }
     const sliced = units.slice(0, unitIndex + 1);
+    const slicedTokens = sliced.reduce((sum, unit) => sum + unit.tokens, 0);
+    if (slicedTokens > 3_600_000) {
+      sendJson(res, 413, {
+        error: `Spoiler-safe slice is ~${slicedTokens} tokens, over the 4M safety margin`,
+      });
+      return;
+    }
     const question = (body.question ?? "").trim();
     if (rest[1] === "ask" && question.length === 0) {
       sendJson(res, 400, { error: "Empty question" });

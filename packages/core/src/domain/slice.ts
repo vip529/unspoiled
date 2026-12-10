@@ -61,7 +61,7 @@ export function sliceAtUnit(universe: Universe, unitIndex: number): SlicedUniver
         .filter((entry) => entry.unlockUnit <= n)
         .sort((a, b) => a.unlockUnit - b.unlockUnit)
         .map((entry) => entry.text),
-      milestones: character.milestones
+      milestones: [...character.milestones]
         .sort((a, b) => a.unlockUnit - b.unlockUnit)
         .map((milestone): MilestoneView =>
           milestone.unlockUnit <= n
