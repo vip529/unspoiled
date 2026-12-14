@@ -81,6 +81,7 @@ export type Benchmark = {
   generatedAt?: string;
   corpus?: string;
   questions?: number;
+  ambiguousQuestions?: number;
   metricKinds?: { exact?: string; semantic?: string; retrieval?: string };
   bm25?: SystemScores;
   savant?: SystemScores;

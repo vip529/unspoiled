@@ -3,7 +3,7 @@ import type { StoredUnit } from "../schema/universe.ts";
 import { SavantError, type ChatMessage, type SavantClient } from "./client.ts";
 
 export const READER_POLICY_VERSION = "reader-policy-v3";
-export const SUPPORT_POLICY_VERSION = "support-policy-v3";
+export const SUPPORT_POLICY_VERSION = "support-policy-v4";
 
 const evidenceSchema = z.object({
   unit: z.number().int().nonnegative(),
@@ -18,6 +18,7 @@ const statementSchema = z.object({
 const envelopeSchema = z.object({ facts: z.array(z.unknown()).max(8) }).passthrough();
 
 const supportVerdictSchema = z.object({
+  answersQuestion: z.boolean(),
   results: z.array(z.object({
     index: z.number().int().nonnegative(),
     supported: z.boolean(),
@@ -46,6 +47,7 @@ export type ReaderStage = {
   factIndex: number | null;
   claim: string;
   evidenceCount: number;
+  correctedUnits?: { from: number; to: number }[];
   quoteValid: boolean;
   supportValid: boolean | null;
   displayed: boolean;
@@ -113,6 +115,25 @@ export function checkReaderAnswer(
   }
 
   const byIndex = new Map(supplied.map((unit) => [unit.index, unit]));
+  // Reuse normalized passages across claims. Never expand a retrieval arm's source set.
+  let searchable: { unit: number; passage: string; folded: string }[] | undefined;
+  function uniqueExcerpt(quote: string): ReaderEvidence | undefined {
+    const needle = foldQuotes(normalize(quote));
+    if (needle.length < 32) return undefined;
+    searchable ??= supplied.filter(unit => unit.index <= checkpoint).map(unit => {
+      const passage = normalize(unit.text);
+      return { unit: unit.index, passage, folded: foldQuotes(passage) };
+    });
+    let match: ReaderEvidence | undefined;
+    for (const { unit, passage, folded } of searchable) {
+      const at = folded.indexOf(needle);
+      if (at < 0) continue;
+      if (match || folded.indexOf(needle, at + 1) >= 0) return undefined;
+      match = { unit, quote: passage.slice(at, at + needle.length) };
+    }
+    return match;
+  }
+
   const stages: ReaderStage[] = [];
   const facts: ReaderFact[] = [];
   let futureBlocked = false;
@@ -171,8 +192,14 @@ export function checkReaderAnswer(
       }
       const original = locateQuote(entry.quote, source);
       if (!original) {
-        stage.reason = `quote mismatch at unit ${entry.unit}`;
-        break;
+        const corrected = uniqueExcerpt(entry.quote);
+        if (!corrected) {
+          stage.reason = `quote mismatch at unit ${entry.unit}`;
+          break;
+        }
+        (stage.correctedUnits ??= []).push({ from: entry.unit, to: corrected.unit });
+        resolved.push(corrected);
+        continue;
       }
       resolved.push({ unit: entry.unit, quote: original });
     }
@@ -241,7 +268,7 @@ export async function verifyClaimSupport(
   client: Pick<SavantClient, "json">,
   facts: ReaderFact[],
   context: SupportContext,
-): Promise<{ results: boolean[]; reasons: string[] }> {
+): Promise<{ answersQuestion: boolean; results: boolean[]; reasons: string[] }> {
   const cited = facts.flatMap((fact) => fact.evidence);
   const messages: ChatMessage[] = [
     {
@@ -257,7 +284,8 @@ For each claim, the cited excerpts may need to be read together. Accept a claim 
 Nearby checkpoint-safe context:
 ${boundedContext(context.units, context.checkpoint, cited)}
 
-Return only JSON: {"results":[{"index":0,"supported":true,"reason":""}]} for every claim.`,
+After rejecting unsupported claims, decide whether the remaining excerpts directly answer the exact question at this checkpoint. Set answersQuestion=false if the named event, conversation or requested outcome is absent, even if the excerpts establish a related event, an earlier intention, or a likely outcome. Do not substitute a conversation with a different person. For a leading question, require evidence resolving its premise. A false premise can be corrected if the text explicitly contradicts it. For a recap (empty question), use true.
+Return only JSON: {"answersQuestion":true,"results":[{"index":0,"supported":true,"reason":""}]} for every claim.`,
     },
     {
       role: "user",
@@ -278,6 +306,7 @@ Return only JSON: {"results":[{"index":0,"supported":true,"reason":""}]} for eve
   }
   const byIndex = new Map(verdict.results.map((row) => [row.index, row]));
   return {
+    answersQuestion: verdict.answersQuestion,
     results: facts.map((_, index) => byIndex.get(index)?.supported === true),
     reasons: facts.map((_, index) => byIndex.get(index)?.reason ?? ""),
   };
@@ -305,7 +334,7 @@ export async function readerAnswer(
       supportCheck: "skipped" as const,
     };
   }
-  let support: { results: boolean[]; reasons: string[] };
+  let support: Awaited<ReturnType<typeof verifyClaimSupport>>;
   try {
     support = await verifyClaimSupport(client, checked.facts, {
       ...context,
@@ -321,6 +350,16 @@ export async function readerAnswer(
       cached: result.cached,
       stages: checked.stages,
       supportCheck: "unavailable" as const,
+    };
+  }
+  if (context.question.trim() && support.answersQuestion !== true) {
+    return {
+      text: abstention, status: "abstained" as const, cached: result.cached,
+      supportCheck: "off-topic" as const,
+      stages: checked.stages.map(stage => stage.factIndex === null ? stage : ({
+        ...stage, supportValid: support.results[stage.factIndex] === true,
+        displayed: false, reason: "evidence does not answer this question",
+      })),
     };
   }
   const kept = checked.facts.filter((_, index) => support.results[index]);

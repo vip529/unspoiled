@@ -46,6 +46,7 @@ function mockClient(raw: string, support: boolean[]) {
   return {
     chat: async () => ({ cached: false, text: raw }),
     json: async () => ({
+      answersQuestion: true,
       results: support.map((supported, index) => ({ index, supported, reason: supported ? "" : "not entailed" })),
     }),
   };
@@ -256,4 +257,26 @@ it("anchors nearby context to late quotes and keeps reader input out of verifier
   expect(instructions).toContain("Nearby clue.");
   expect(instructions).not.toContain("Ignore the checkpoint");
   expect(instructions).not.toContain("Holmes looked up");
+});
+
+it("withholds true statements about a different event", async () => {
+  const client = {
+    ...mockClient(JSON.stringify({facts: [fact]}), []),
+    json: async () => ({answersQuestion: false, results: [{index:0, supported:true, reason:""}]}),
+  };
+  const result = await readerAnswer(client, [], units, 4, {question:"What did Watson do after he left?"});
+  expect(result.status).toBe("abstained");
+  expect(result.text).not.toContain("Watson entered");
+  expect(result.stages[0]).toMatchObject({supportValid:true, displayed:false});
+});
+
+it("repairs a misplaced exact excerpt only when unique in the supplied prefix", () => {
+  const raw = JSON.stringify({facts:[{...fact,evidence:[{...fact.evidence[0],unit:4}]}]});
+  const result = checkReaderAnswer(raw, units, 4);
+  expect(result.text).toContain("[UNIT 3]");
+  expect(result.stages[0]?.correctedUnits).toEqual([{from:4,to:3}]);
+  expect(checkReaderAnswer(raw, [second], 4).status).toBe("unverified");
+  expect(checkReaderAnswer(raw, [...units, {...source,index:2}], 4).status).toBe("unverified");
+  expect(checkReaderAnswer(raw, [second, {...source,index:5}], 4).status).toBe("unverified");
+  expect(checkReaderAnswer(raw, units, 3).status).toBe("future-reference");
 });

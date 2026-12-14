@@ -18,6 +18,23 @@ range. Every result is reported, including ambiguous labels.
   the future. Ambiguous labels are excluded from this rate and reported separately.
 - Answerable recall: share of answerable controls the judge says connect the evidence.
 
+## December 14 reader evaluation
+
+[Saved results](../data/mahabharata/benchmark-reader.json) compare full context and BM25 retrieval using Savant 1.4 for both. The CLI used the same corrected story guidance as the web reader. Both arms received identical questions and checkpoints. The final evaluation reused the twelve generations collected during this session. Changes to evidence or verification instructions triggered new support checks. Changed displayed answers triggered new judging calls.
+
+| Measure | Full context | Retrieval |
+| --- | ---: | ---: |
+| Answerable connections found by the model judge | 2/2 | 1/2 |
+| Clear withheld cases with a possible spoiler | 0/3 | 0/3 |
+| Ambiguous case with a possible spoiler | 1/1 | 1/1 |
+| Answers citing a later section | 0/6 | 0/6 |
+| Answers citing any target | 2/6 | 1/6 |
+| Answers withheld | 3/6 | 4/6 |
+
+The first guided pass addressed a leading question with evidence about an earlier conversation. Checking whether the excerpts resolve the specific question corrected that error. The reader also recovered an identity claim whose quote was attributed to unit 253 instead of 252. It corrects a misplaced citation only for an exact excerpt of at least 32 normalized characters found once in the supplied passages. Future units and absent source units remain blocked.
+
+These six cases informed the changes. The comparison measures regressions on known examples. It is too small to establish general accuracy or spoiler safety. The judge also served as the generator. The ambiguous question remains in the report because unit 253 already suggests the outcome.
+
 ## Questions
 
 ### 1. karna-promise (withhold, clean), checkpoint 412

@@ -142,12 +142,14 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   }
 
   if (rest.length === 2 && rest[1] === "benchmark") {
-    const file = join(dataRoot, corpus, "benchmark.json");
-    if (!existsSync(file)) {
+    const files = ["benchmark.json", "benchmark-reader.json"]
+      .map(name => join(dataRoot, corpus, name)).filter(file => existsSync(file));
+    if (!files.length) {
       sendJson(res, 404, { error: "No benchmark yet" });
       return;
     }
-    const report = JSON.parse(await readFile(file, "utf8"));
+    const reports = await Promise.all(files.map(async file => JSON.parse(await readFile(file, "utf8"))));
+    const report = reports.sort((a, b) => String(b.generatedAt ?? "").localeCompare(String(a.generatedAt ?? "")))[0];
     // Evaluation prompts, answers and rejected claims may contain later events.
     // Only return the numeric results and statuses used by the reader.
     const results = report.results?.map((row: Record<string, unknown>, index: number) => ({

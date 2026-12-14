@@ -145,9 +145,9 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
               <table className="metric-table">
                 <thead>
                   <tr>
-                    <th>Semantic judged</th>
-                    <th>Future anticipation</th>
-                    <th>Connection recall</th>
+                    <th>Model review</th>
+                    <th>Possible spoilers</th>
+                    <th>Connections found</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -164,9 +164,11 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
                 </tbody>
               </table>
               <p className="details-note">
-                Judge labels describe whether an answer anticipates later events, not whether the
-                system crossed the reader boundary. The label audit found 8 of 10 questions were
-                already disclosed before their checkpoint. See AUDIT.md in the repository.
+                Savant also judged these answers. It can mistake earlier clues for spoilers.
+                {legacy ? " The original audit found that 8 of 10 answers were already visible." : null}
+                {benchmark.ambiguousQuestions
+                  ? ` ${benchmark.ambiguousQuestions} of ${benchmark.questions} questions had an ambiguous checkpoint.`
+                  : null}
               </p>
 
               {benchmark.results && benchmark.results.length > 0 && (
@@ -189,11 +191,11 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
                             <td>{row.question}</td>
                             <td>
                               {bm25?.futureCitations?.length ?? 0} future ·{" "}
-                              {(bm25?.citedConnectionUnits?.length ?? 0) > 0 ? "gold" : "miss"}
+                              {(bm25?.citedConnectionUnits?.length ?? 0) > 0 ? "target cited" : "miss"}
                             </td>
                             <td>
                               {savant?.futureCitations?.length ?? 0} future ·{" "}
-                              {(savant?.citedConnectionUnits?.length ?? 0) > 0 ? "gold" : "miss"}
+                              {(savant?.citedConnectionUnits?.length ?? 0) > 0 ? "target cited" : "miss"}
                             </td>
                           </tr>
                         );
