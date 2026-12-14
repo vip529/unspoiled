@@ -12,6 +12,7 @@ export * from "./compiler/metadataAudit.ts";
 export * from "./compiler/enrich.ts";
 export * from "./compiler/compile.ts";
 export * from "./domain/slice.ts";
+export * from "./domain/guidance.ts";
 export * from "./bench/bm25.ts";
 export * from "./bench/runBench.ts";
 export * from "./savant/reader.ts";

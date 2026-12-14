@@ -7,7 +7,9 @@ import {
   PROMPT_VERSION,
   SavantClient,
   UniverseSchema,
+  buildReaderGuidance,
   correctUnlockMetadata,
+  formatGuidance,
   describeSavantFailure,
   readerAnswer,
   qaMessages,
@@ -186,11 +188,23 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       sendJson(res, 503, { error: "SUBQ_API_KEY is not set on the server" });
       return;
     }
+    const universe = await loadUniverseCached(corpus);
+    const guidance = universe
+      ? formatGuidance(buildReaderGuidance(universe, unitIndex))
+      : undefined;
     const messages =
-      rest[1] === "ask" ? qaMessages(sliced, current, question) : recapMessages(sliced, current);
+      rest[1] === "ask"
+        ? qaMessages(sliced, current, question, guidance)
+        : recapMessages(sliced, current, guidance);
     let result: Awaited<ReturnType<typeof readerAnswer>>;
     try {
-      result = await readerAnswer(client, messages, sliced, unitIndex);
+      result = await readerAnswer(
+        client,
+        messages,
+        sliced,
+        unitIndex,
+        { question: rest[1] === "ask" ? question : "", guidance },
+      );
     } catch (error) {
       const failure = describeSavantFailure(error);
       const status =

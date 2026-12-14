@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   BenchQuestionFileSchema,
@@ -6,8 +7,10 @@ import {
   auditDeterministic,
   auditWithSavant,
   correctUnlockMetadata,
+  buildReaderGuidance,
   describeSavantFailure,
   enrichUniverse,
+  formatGuidance,
   formatSavantFailure,
   ingestCorpus,
   loadManifest,
@@ -67,6 +70,13 @@ function makeClient(): SavantClient {
   });
 }
 
+async function guidanceAt(dataDir: string, checkpoint: number): Promise<string | undefined> {
+  const path = `${dataDir}/universe.json`;
+  if (!existsSync(path)) return undefined;
+  const universe = UniverseSchema.parse(JSON.parse(await readFile(path, "utf8")));
+  return formatGuidance(buildReaderGuidance(universe, checkpoint));
+}
+
 async function main(): Promise<void> {
   loadEnv();
   const { command, flags } = parseArgs(process.argv.slice(2));
@@ -116,7 +126,14 @@ async function main(): Promise<void> {
     if (!current) throw new Error(`Unit ${unitIndex} not found (corpus has ${units.length})`);
     const question = str(flags.question) ?? "What has happened so far?";
     const sliced = reader.units;
-    const result = await readerAnswer(makeClient(), qaMessages(sliced, current, question), sliced, unitIndex);
+    const guidance = await guidanceAt(dataDir, unitIndex);
+    const result = await readerAnswer(
+      makeClient(),
+      qaMessages(sliced, current, question, guidance),
+      sliced,
+      unitIndex,
+      { question, guidance },
+    );
     console.log(result.text);
     return;
   }
@@ -129,7 +146,14 @@ async function main(): Promise<void> {
     const unitIndex = reader.currentUnit;
     const current = reader.units[reader.units.length - 1];
     if (!current) throw new Error(`Unit ${unitIndex} not found`);
-    const result = await readerAnswer(makeClient(), recapMessages(reader.units, current), reader.units, unitIndex);
+    const guidance = await guidanceAt(dataDir, unitIndex);
+    const result = await readerAnswer(
+      makeClient(),
+      recapMessages(reader.units, current, guidance),
+      reader.units,
+      unitIndex,
+      { question: "", guidance },
+    );
     console.log(result.text);
     return;
   }

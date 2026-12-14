@@ -2,13 +2,22 @@ import { z } from "zod";
 import type { StoredUnit } from "../schema/universe.ts";
 import type { ChatMessage, SavantClient } from "./client.ts";
 
-const statement = z.object({
-  claim: z.string().trim().min(1).max(400),
+export const READER_POLICY_VERSION = "reader-policy-v3";
+export const SUPPORT_POLICY_VERSION = "support-policy-v2";
+
+const evidenceSchema = z.object({
   unit: z.number().int().nonnegative(),
-  quote: z.string().trim().min(8).max(300),
+  quote: z.string().trim().min(8).max(400),
 }).strict();
-const response = z.object({ facts: z.array(statement).max(6) }).strict();
-const supportVerdict = z.object({
+
+const statementSchema = z.object({
+  claim: z.string().trim().min(1).max(400),
+  evidence: z.array(evidenceSchema).min(1).max(4),
+}).strict();
+
+const envelopeSchema = z.object({ facts: z.array(z.unknown()).max(8) }).passthrough();
+
+const supportVerdictSchema = z.object({
   results: z.array(z.object({
     index: z.number().int().nonnegative(),
     supported: z.boolean(),
@@ -24,33 +33,66 @@ export type ReaderStatus =
   | "future-reference"
   | "abstained";
 
-export type ReaderFact = { claim: string; unit: number; quote: string; rendered: string };
+export type ReaderEvidence = { unit: number; quote: string };
 
-export type ReaderCheck = { text: string; status: ReaderStatus; facts?: ReaderFact[] };
+export type ReaderFact = {
+  claim: string;
+  evidence: ReaderEvidence[];
+  rendered: string;
+};
+
+export type ReaderStage = {
+  index: number;
+  factIndex: number | null;
+  claim: string;
+  evidenceCount: number;
+  quoteValid: boolean;
+  supportValid: boolean | null;
+  displayed: boolean;
+  reason: string;
+};
+
+export type ReaderCheck = {
+  text: string;
+  status: ReaderStatus;
+  facts: ReaderFact[];
+  stages: ReaderStage[];
+};
+
+export type SupportContext = {
+  question: string;
+  checkpoint: number;
+  units: StoredUnit[];
+  identities?: string[];
+  guidance?: string;
+};
 
 const normalize = (value: string) => value.normalize("NFC").replace(/\s+/g, " ").trim();
 const foldQuotes = (text: string) => text.replace(/[‘’“”"']/g, "'");
 const abstention = "The text so far does not establish this.";
 const unverifiedText = "I couldn’t verify that in the text you’ve read.";
+const partialNote = "Some details could not be verified and were left out.";
 
-const STOPWORDS = new Set(
-  "a an the and or but if then than that this these those of in on at to for from by with without as is are was were be been being it its he she they them his her their you your i we our not no never none".split(
-    " ",
-  ),
-);
-
-function contentTerms(text: string): string[] {
-  return (text.toLowerCase().match(/[a-z][a-z'-]+|\d+/g) ?? []).filter((term) => !STOPWORDS.has(term));
+function rejected(status: ReaderStatus, stages: ReaderStage[], text = unverifiedText): ReaderCheck {
+  return { text, status, facts: [], stages };
 }
 
 export function assessClaimSupport(claim: string, quote: string): { ok: boolean; reason: string } {
-  const claimTerms = contentTerms(claim);
-  if (claimTerms.length === 0) return { ok: false, reason: "empty claim" };
   const quoteNumbers = new Set(quote.match(/\d+/g) ?? []);
   for (const number of claim.match(/\d+/g) ?? []) {
     if (!quoteNumbers.has(number)) return { ok: false, reason: `number ${number} not in quote` };
   }
+  if (claim.trim().length === 0) return { ok: false, reason: "empty claim" };
   return { ok: true, reason: "ok" };
+}
+
+function locateQuote(quote: string, source: StoredUnit): string | null {
+  const passage = normalize(source.text);
+  const excerpt = normalize(quote);
+  if (excerpt.length < 8) return null;
+  const offset = foldQuotes(passage).indexOf(foldQuotes(excerpt));
+  if (offset < 0) return null;
+  return passage.slice(offset, offset + excerpt.length);
 }
 
 export function checkReaderAnswer(
@@ -58,68 +100,176 @@ export function checkReaderAnswer(
   supplied: StoredUnit[],
   checkpoint: number,
 ): ReaderCheck {
-  const rejected = (status: ReaderStatus): ReaderCheck => ({ text: unverifiedText, status });
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
   } catch {
-    return rejected("unverified");
+    return rejected("unverified", []);
   }
-  const data = response.safeParse(parsed);
-  if (!data.success) return rejected("unverified");
-  if (data.data.facts.some((fact) => fact.unit > checkpoint)) {
-    return { text: unverifiedText, status: "future-reference" };
+  const envelope = envelopeSchema.safeParse(parsed);
+  if (!envelope.success) return rejected("unverified", []);
+  if (envelope.data.facts.length === 0) {
+    return { text: abstention, status: "abstained", facts: [], stages: [] };
   }
-  if (data.data.facts.length === 0) return { text: abstention, status: "abstained" };
 
+  const byIndex = new Map(supplied.map((unit) => [unit.index, unit]));
+  const stages: ReaderStage[] = [];
   const facts: ReaderFact[] = [];
-  for (const { claim, unit, quote } of data.data.facts) {
-    const source = supplied.find((item) => item.index === unit);
-    const excerpt = normalize(quote);
-    if (!source || excerpt.length < 8 || /\[\s*unit\b/i.test(claim + " " + quote)) {
-      return rejected("unverified");
+  let futureBlocked = false;
+
+  const normalizeItem = (item: unknown): unknown => {
+    if (
+      item &&
+      typeof item === "object" &&
+      !Array.isArray(item) &&
+      !("evidence" in item) &&
+      "unit" in item &&
+      "quote" in item
+    ) {
+      const legacy = item as { claim: unknown; unit: unknown; quote: unknown };
+      return { claim: legacy.claim, evidence: [{ unit: legacy.unit, quote: legacy.quote }] };
     }
-    const passage = normalize(source.text);
-    const offset = foldQuotes(passage).indexOf(foldQuotes(excerpt));
-    if (offset < 0) return rejected("unverified");
-    const original = passage.slice(offset, offset + excerpt.length);
-    const support = assessClaimSupport(claim, original);
-    if (!support.ok) return { text: unverifiedText, status: "unsupported-claim" };
-    const quoted = original.startsWith("“") && original.endsWith("”") ? original : `“${original}”`;
+    return item;
+  };
+
+  envelope.data.facts.forEach((item, index) => {
+    const stage: ReaderStage = {
+      index,
+      factIndex: null,
+      claim: "",
+      evidenceCount: 0,
+      quoteValid: false,
+      supportValid: null,
+      displayed: false,
+      reason: "",
+    };
+    const statement = statementSchema.safeParse(normalizeItem(item));
+    if (!statement.success) {
+      stage.reason = "malformed statement";
+      stages.push(stage);
+      return;
+    }
+    stage.claim = normalize(statement.data.claim);
+    stage.evidenceCount = statement.data.evidence.length;
+    if (/\[\s*unit\b/i.test(statement.data.claim)) {
+      stage.reason = "citation marker in claim";
+      stages.push(stage);
+      return;
+    }
+    if (statement.data.evidence.some((entry) => entry.unit > checkpoint)) {
+      stage.reason = "evidence beyond checkpoint";
+      futureBlocked = true;
+      stages.push(stage);
+      return;
+    }
+    const resolved: ReaderEvidence[] = [];
+    for (const entry of statement.data.evidence) {
+      const source = byIndex.get(entry.unit);
+      if (!source) {
+        stage.reason = `unit ${entry.unit} not supplied`;
+        break;
+      }
+      const original = locateQuote(entry.quote, source);
+      if (!original) {
+        stage.reason = `quote mismatch at unit ${entry.unit}`;
+        break;
+      }
+      const support = assessClaimSupport(statement.data.claim, original);
+      if (!support.ok) {
+        stage.reason = support.reason;
+        break;
+      }
+      resolved.push({ unit: entry.unit, quote: original });
+    }
+    if (resolved.length !== statement.data.evidence.length) {
+      stages.push(stage);
+      return;
+    }
+    stage.quoteValid = true;
+    stage.reason = "quote valid";
+    stage.factIndex = facts.length;
+    const cited = resolved
+      .map((entry) => `[UNIT ${entry.unit}]`)
+      .join(" ");
     facts.push({
-      claim: normalize(claim),
-      unit,
-      quote: original,
-      rendered: `${normalize(claim)} ${quoted} [UNIT ${unit}]`,
+      claim: stage.claim,
+      evidence: resolved,
+      rendered: `${stage.claim} ${resolved.map((entry) => `“${entry.quote}”`).join(" ")} ${cited}`,
     });
+    stages.push(stage);
+  });
+
+  if (facts.length === 0) {
+    const status: ReaderStatus = futureBlocked
+      ? "future-reference"
+      : stages.some((stage) => stage.quoteValid)
+        ? "unsupported-claim"
+        : "unverified";
+    return rejected(status, stages);
   }
-  return { text: facts.map((fact) => fact.rendered).join("\n\n"), status: "verified-quote", facts };
+
+  const text = `${facts.map((fact) => fact.rendered).join("\n\n")}${
+    facts.length < stages.length ? `\n\n${partialNote}` : ""
+  }`;
+  return { text, status: "verified-quote", facts, stages };
 }
 
-async function verifyClaimSupport(
+function boundedContext(units: StoredUnit[], checkpoint: number, cited: number[]): string {
+  const byIndex = new Map(units.map((unit) => [unit.index, unit]));
+  const blocks: string[] = [];
+  for (const unitIndex of [...new Set(cited)]) {
+    for (const offset of [-1, 0, 1]) {
+      const index = unitIndex + offset;
+      if (index < 0 || index > checkpoint) continue;
+      const unit = byIndex.get(index);
+      if (!unit) continue;
+      const text = normalize(unit.text);
+      blocks.push(`[UNIT ${index}: ${unit.label}] ${text.length > 900 ? `${text.slice(0, 900)}…` : text}`);
+    }
+  }
+  return blocks.join("\n");
+}
+
+export async function verifyClaimSupport(
   client: Pick<SavantClient, "json">,
   facts: ReaderFact[],
+  context: SupportContext,
 ): Promise<{ results: boolean[]; reasons: string[] }> {
+  const cited = facts.flatMap((fact) => fact.evidence.map((entry) => entry.unit));
   const messages: ChatMessage[] = [
     {
       role: "system",
-      content: `You check whether a claim is supported by its quoted evidence. Accept faithful paraphrase and synonyms, and accept a claim that names the person the quote is clearly about. Reject only if the claim adds a specific fact (identity, number, cause, outcome) that the quote does not contain, contradicts the quote, or merely shares a topic. Return JSON {"results":[{"index":0,"supported":true,"reason":""}]} for every item.`,
+      content: `You verify whether claims are supported by their cited excerpts.
+
+Reader checkpoint: unit ${context.checkpoint}. Question: ${context.question}
+${context.identities?.length ? `Resolved identities at this checkpoint: ${context.identities.join("; ")}` : ""}
+${context.guidance ? `Compiled guidance (may be incomplete, never proof): ${context.guidance}` : ""}
+
+For each claim, the cited excerpts may need to be read together. Accept a claim only if the excerpts jointly entail it, allowing aliases, pronouns, prior causes and temporal order that the excerpts and nearby context establish. Do not use outside knowledge about later events. If the excerpts merely share names or topic, reject.
+
+Nearby checkpoint-safe context:
+${boundedContext(context.units, context.checkpoint, cited)}
+
+Return only JSON: {"results":[{"index":0,"supported":true,"reason":""}]} for every claim.`,
     },
     {
       role: "user",
       content: facts
-        .map((fact, index) => `${index}. Claim: ${fact.claim}\nQuote: ${fact.quote}`)
+        .map((fact, index) =>
+          [
+            `Claim ${index}: ${fact.claim}`,
+            ...fact.evidence.map((entry) => `  Excerpt [UNIT ${entry.unit}]: "${entry.quote}"`),
+          ].join("\n"),
+        )
         .join("\n\n"),
     },
   ];
-  const verdict = await client.json(supportVerdict, { messages });
+  const verdict = await client.json(supportVerdictSchema, { messages, cacheTag: SUPPORT_POLICY_VERSION });
   const byIndex = new Map(verdict.results.map((row) => [row.index, row]));
-  const results = facts.map((_, index) => byIndex.get(index)?.supported === true);
-  const reasons = facts.flatMap((_, index) => {
-    const row = byIndex.get(index);
-    return row && !row.supported ? [row.reason || "unsupported"] : [];
-  });
-  return { results, reasons };
+  return {
+    results: facts.map((_, index) => byIndex.get(index)?.supported === true),
+    reasons: facts.map((_, index) => byIndex.get(index)?.reason ?? ""),
+  };
 }
 
 export async function readerAnswer(
@@ -127,42 +277,67 @@ export async function readerAnswer(
   messages: ChatMessage[],
   supplied: StoredUnit[],
   checkpoint: number,
+  context: Omit<SupportContext, "checkpoint" | "units"> = { question: "" },
   options: { verifySupport?: boolean } = {},
 ) {
-  const result = await client.chat({ messages, json: true });
+  const result = await client.chat({ messages, json: true, cacheTag: READER_POLICY_VERSION });
   const checked = checkReaderAnswer(result.text, supplied, checkpoint);
-  if (checked.status !== "verified-quote" || !checked.facts) {
-    return { text: checked.text, status: checked.status, cached: result.cached };
+  if (checked.status !== "verified-quote" || checked.facts.length === 0) {
+    return { text: checked.text, status: checked.status, cached: result.cached, stages: checked.stages };
   }
   if (options.verifySupport === false) {
-    return { text: checked.text, status: checked.status, cached: result.cached, supportCheck: "skipped" as const };
-  }
-  try {
-    const support = await verifyClaimSupport(client, checked.facts);
-    const kept = checked.facts.filter((_, index) => support.results[index]);
-    if (kept.length === 0) {
-      return {
-        text: unverifiedText,
-        status: "unsupported-claim" as const,
-        cached: result.cached,
-        supportCheck: "failed" as const,
-        supportReason: support.reasons.join("; "),
-      };
-    }
-    const partial = kept.length < checked.facts.length;
     return {
-      text: `${kept.map((fact) => fact.rendered).join("\n\n")}${partial ? "\n\nOne detail could not be verified." : ""}`,
+      text: checked.text,
       status: checked.status,
       cached: result.cached,
-      supportCheck: partial ? ("partial" as const) : ("passed" as const),
-      withheldFacts: checked.facts.length - kept.length,
+      stages: checked.stages,
+      supportCheck: "skipped" as const,
     };
+  }
+  let support: { results: boolean[]; reasons: string[] };
+  try {
+    support = await verifyClaimSupport(client, checked.facts, {
+      ...context,
+      checkpoint,
+      units: supplied,
+    });
   } catch {
     return {
-      text: "I couldn’t verify that in the text you’ve read.",
+      text: unverifiedText,
       status: "support-unavailable" as const,
       cached: result.cached,
+      stages: checked.stages,
       supportCheck: "unavailable" as const,
     };
   }
+  const kept = checked.facts.filter((_, index) => support.results[index]);
+  const stages = checked.stages.map((stage) => {
+    if (stage.factIndex === null) return stage;
+    const index = stage.factIndex;
+    const supported = support.results[index] === true;
+    return {
+      ...stage,
+      supportValid: supported,
+      displayed: supported,
+      reason: supported ? stage.reason : support.reasons[index] || "unsupported",
+    };
+  });
+  if (kept.length === 0) {
+    return {
+      text: unverifiedText,
+      status: "unsupported-claim" as const,
+      cached: result.cached,
+      stages,
+      supportCheck: "failed" as const,
+    };
+  }
+  const partial = kept.length < checked.facts.length;
+  return {
+    text: `${kept.map((fact) => fact.rendered).join("\n\n")}${partial ? `\n\n${partialNote}` : ""}`,
+    status: "verified-quote" as const,
+    cached: result.cached,
+    stages,
+    supportCheck: partial ? ("partial" as const) : ("passed" as const),
+    withheldFacts: checked.facts.length - kept.length,
+  };
 }

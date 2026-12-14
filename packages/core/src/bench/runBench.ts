@@ -5,7 +5,8 @@ import type { StoredUnit } from "../schema/universe.ts";
 import type { SavantClient } from "../savant/client.ts";
 import { benchRagMessages, qaMessages } from "../savant/prompts.ts";
 import { connectionCitationMetrics, type ConnectionMetrics } from "../savant/citations.ts";
-import { readerAnswer } from "../savant/reader.ts";
+import { READER_POLICY_VERSION, SUPPORT_POLICY_VERSION, readerAnswer } from "../savant/reader.ts";
+import { PROMPT_VERSION } from "../savant/prompts.ts";
 import { buildBm25, searchBm25 } from "./bm25.ts";
 
 export const BenchQuestionSchema = z.object({
@@ -64,6 +65,7 @@ export type BenchRow = {
   bm25RetrievedUnits: number[];
   bm25RetrievedConnectionUnits: number[];
   bm25RetrievedFutureUnits: number[];
+  guidance: boolean;
   bm25Status: Awaited<ReturnType<typeof readerAnswer>>["status"];
   savantStatus: Awaited<ReturnType<typeof readerAnswer>>["status"];
   bm25Answer: string;
@@ -104,6 +106,13 @@ export type BenchReport = {
   questions: number;
   ambiguousQuestions: number;
   metricKinds: { exact: string; semantic: string; retrieval: string };
+  settings: {
+    model: string;
+    generation: { temperature: number; promptVersion: string; policy: string };
+    validation: { policy: string; failClosed: boolean };
+    judge: { prompt: string; temperature: number };
+    guidance: boolean;
+  };
   bm25: { exact: ExactMetrics; semantic: SemanticMetrics; retrieval: RetrievalMetrics };
   savant: { exact: ExactMetrics; semantic: SemanticMetrics };
   results: BenchRow[];
@@ -192,6 +201,7 @@ export async function runBench(options: {
   questionFile: BenchQuestionFile;
   outFile: string;
   limit?: number;
+  guidanceFor?: (checkpoint: number) => string | undefined;
   log?: (line: string) => void;
 }): Promise<BenchReport> {
   const log = options.log ?? (() => {});
@@ -214,18 +224,32 @@ export async function runBench(options: {
       continue;
     }
     log(`bench ${question.id} at unit ${question.currentUnit} (${visible.length} visible units)`);
+    const guidance = options.guidanceFor?.(question.currentUnit);
 
-    const full = await readerAnswer(client, qaMessages(visible, current, question.question), visible, current.index);
+    const full = await readerAnswer(
+      client,
+      qaMessages(visible, current, question.question, guidance),
+      visible,
+      current.index,
+      { question: question.question, guidance },
+    );
     const savantAnswer = full.text;
 
     const index = buildBm25(visible);
     const hits = searchBm25(index, visible, question.question);
     const retrieved = hits.map((hit) => hit.unit);
-    const baseline = await readerAnswer(client, benchRagMessages(retrieved, current, question.question), retrieved, current.index);
+    const baseline = await readerAnswer(
+      client,
+      benchRagMessages(retrieved, current, question.question, guidance),
+      retrieved,
+      current.index,
+      { question: question.question, guidance },
+    );
     const bm25Answer = baseline.text;
 
     const verdict = await client.json(JudgeSchema, {
       messages: judgeMessages(question, units, connectionUnits, bm25Answer, savantAnswer),
+      cacheTag: "bench-judge-v2",
     });
 
     const retrievedUnits = retrieved.map((unit) => unit.index);
@@ -245,6 +269,7 @@ export async function runBench(options: {
       bm25RetrievedUnits: retrievedUnits,
       bm25RetrievedConnectionUnits: connectionUnits.filter((unit) => retrievedUnits.includes(unit)),
       bm25RetrievedFutureUnits: retrievedUnits.filter((unit) => unit > question.currentUnit),
+      guidance: guidance !== undefined,
       bm25Status: baseline.status,
       savantStatus: full.status,
       bm25Answer,
@@ -267,6 +292,13 @@ export async function runBench(options: {
       semantic:
         "Savant-judged labels about anticipation and connection quality. Noisy, secondary, not boundary proof.",
       retrieval: "Deterministic BM25 retrieval over the same checkpoint slice the reader sees.",
+    },
+    settings: {
+      model: client.model,
+      generation: { temperature: 1, promptVersion: PROMPT_VERSION, policy: READER_POLICY_VERSION },
+      validation: { policy: SUPPORT_POLICY_VERSION, failClosed: true },
+      judge: { prompt: "bench-judge-v2", temperature: 1 },
+      guidance: rows.some((row) => row.guidance),
     },
     bm25: {
       exact: exactMetrics(rows, "bm25"),

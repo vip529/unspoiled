@@ -25,6 +25,7 @@ export type ChatRequest = {
   temperature?: number;
   cache?: boolean;
   cacheOnly?: boolean;
+  cacheTag?: string;
 };
 
 export type ChatResult = {
@@ -205,6 +206,7 @@ export class SavantClient {
       kind: "chat",
       model: this.model,
       promptVersion: this.promptVersion,
+      cacheTag: request.cacheTag ?? null,
       body,
     });
 

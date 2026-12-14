@@ -1,29 +1,127 @@
 import { describe, expect, it } from "vitest";
-import { assessClaimSupport, checkReaderAnswer, readerAnswer, connectionCitationMetrics, qaMessages, type StoredUnit } from "../src/index.ts";
+import {
+  assessClaimSupport,
+  checkReaderAnswer,
+  connectionCitationMetrics,
+  qaMessages,
+  readerAnswer,
+  type StoredUnit,
+} from "../src/index.ts";
 
 const source: StoredUnit = {
-  index: 3, id: "u3", label: "Chapter 1", sourceFile: "test.txt", charStart: 0, charEnd: 33,
-  tokens: 10, text: "Watson stepped into the laboratory.",
+  index: 3,
+  id: "u3",
+  label: "Chapter 1",
+  sourceFile: "test.txt",
+  charStart: 0,
+  charEnd: 80,
+  tokens: 12,
+  text: "Watson stepped into the laboratory. He carried a cane.",
 };
-const fact = { unit: 3, claim: "Watson entered.", quote: "Watson stepped into" };
-const parse = (...facts: unknown[]) => checkReaderAnswer(JSON.stringify({ facts }), [source], 3);
+const second: StoredUnit = {
+  index: 4,
+  id: "u4",
+  label: "Chapter 2",
+  sourceFile: "test.txt",
+  charStart: 0,
+  charEnd: 80,
+  tokens: 12,
+  text: "Holmes looked up from his chemicals and smiled.",
+};
+const units = [source, second];
+
+const fact = {
+  claim: "Watson entered the laboratory.",
+  evidence: [{ unit: 3, quote: "Watson stepped into the laboratory" }],
+};
+const holmesFact = {
+  claim: "Holmes was working with chemicals.",
+  evidence: [{ unit: 4, quote: "Holmes looked up from his chemicals" }],
+};
+
+const parse = (...facts: unknown[]) => checkReaderAnswer(JSON.stringify({ facts }), units, 4);
+
+function mockClient(raw: string, support: boolean[]) {
+  return {
+    chat: async () => ({ cached: false, text: raw }),
+    json: async () => ({
+      results: support.map((supported, index) => ({ index, supported, reason: supported ? "" : "not entailed" })),
+    }),
+  };
+}
 
 describe("reader evidence", () => {
   it("builds citations from matching text in supplied units", () => {
-    expect(parse({ ...fact, quote: "Watson  stepped\ninto" }).text).toContain("“Watson stepped into” [UNIT 3]");
+    const result = parse({
+      ...fact,
+      evidence: [{ unit: 3, quote: "Watson  stepped\ninto the laboratory" }],
+    });
+    expect(result.text).toContain("“Watson stepped into the laboratory”");
+    expect(result.text).toContain("[UNIT 3]");
   });
-  it("withholds the entire response even when one part is valid", () => {
-    for (const change of [{unit:4}, {unit:2}, {quote:"a fabricated passage"}, {claim:"A hint [UNIT 7]"}]) {
-      const result = parse(fact, { ...fact, ...change });
-      expect(result.status).toBe(change.unit === 4 ? "future-reference" : "unverified");
-      expect(result.text).not.toMatch(/Watson|UNIT|hint/);
-    }
-    expect(checkReaderAnswer(JSON.stringify({ facts: [fact] }), [source], 2).status).toBe("future-reference");
+
+  it("keeps valid facts when another fact has a bad quote", () => {
+    const result = parse(fact, { ...holmesFact, evidence: [{ unit: 4, quote: "a fabricated passage" }] });
+    expect(result.text).toContain("Watson stepped into the laboratory");
+    expect(result.text).not.toContain("fabricated");
+    expect(result.text).toContain("Some details could not be verified");
+    expect(result.stages.find((stage) => stage.index === 1)?.quoteValid).toBe(false);
   });
-  it("distinguishes abstention from malformed output", () => {
+
+  it("does not display a claim when one of its excerpts is invalid", () => {
+    const result = parse({
+      claim: "Watson and Holmes were together.",
+      evidence: [
+        { unit: 3, quote: "Watson stepped into the laboratory" },
+        { unit: 4, quote: "a fabricated passage" },
+      ],
+    });
+    expect(result.text).not.toContain("Watson and Holmes");
+    expect(result.status).toBe("unverified");
+  });
+
+  it("blocks future references without discarding a valid fact", () => {
+    const result = parse(fact, { ...holmesFact, evidence: [{ unit: 9, quote: "anything at all" }] });
+    expect(result.text).toContain("Watson stepped into the laboratory");
+    expect(result.stages.find((stage) => stage.index === 1)?.reason).toContain("beyond checkpoint");
+  });
+
+  it("withholds everything when no fact survives", () => {
+    const result = parse({ ...fact, evidence: [{ unit: 3, quote: "a fabricated passage" }] }, { ...holmesFact, evidence: [{ unit: 9, quote: "anything at all" }] });
+    expect(result.status).toBe("future-reference");
+    expect(result.text).not.toMatch(/Watson|Holmes|UNIT/);
+  });
+
+  it("rejects malformed individual facts without losing the envelope", () => {
+    const result = parse(fact, { claim: "missing evidence" }, { claim: "", evidence: [] });
+    expect(result.text).toContain("Watson stepped into the laboratory");
+    expect(result.stages.filter((stage) => !stage.quoteValid)).toHaveLength(2);
+  });
+
+  it("treats a broken envelope as safe abstention", () => {
+    expect(checkReaderAnswer("not json", units, 4).text).not.toMatch(/UNIT/);
+    expect(checkReaderAnswer(JSON.stringify({ facts: "no" }), units, 4).status).toBe("unverified");
+  });
+
+  it("distinguishes abstention from rejection", () => {
     expect(parse().status).toBe("abstained");
-    expect(checkReaderAnswer("A future detail [UNIT 9]", [source], 3).status).toBe("unverified");
+    expect(checkReaderAnswer("A future detail [UNIT 9]", units, 4).status).toBe("unverified");
   });
+
+  it("rejects a claim that carries citation markers", () => {
+    const result = parse({ ...fact, claim: "Watson entered [UNIT 7]" });
+    expect(result.status).toBe("unverified");
+    expect(result.text).not.toContain("UNIT 7");
+  });
+
+  it("restores source quotation marks but rejects a changed word", () => {
+    const passage = { ...source, text: "He said ‘come here’ twice." };
+    const check = (quote: string) =>
+      checkReaderAnswer(JSON.stringify({ facts: [{ claim: "He said come here.", evidence: [{ unit: 3, quote }] }] }), [passage], 3);
+    expect(check('said “come here”').text).toContain("said ‘come here’");
+    expect(check('said “stay here”').status).toBe("unverified");
+  });
+
   it("checks cached answers as well as live ones", async () => {
     const client = {
       chat: async () => ({ cached: true, text: JSON.stringify({ facts: [fact] }) }),
@@ -31,72 +129,68 @@ describe("reader evidence", () => {
     };
     expect((await readerAnswer(client, [], [], 3)).status).toBe("unverified");
   });
+
   it("does not count a single target as a connection", () => {
     expect(connectionCitationMetrics("[UNIT 3]", 3, [3]).multiUnitConnection).toBe(false);
   });
-});
-
-it("restores source quotation marks but rejects a changed word", () => {
-  const passage = { ...source, text: "He said ‘come here’ twice." };
-  const check = (quote: string) => checkReaderAnswer(JSON.stringify({ facts: [{ ...fact, claim: "He said come here.", quote }] }), [passage], 3);
-  expect(check('said “come here”').text).toContain("said ‘come here’");
-  expect(check('said “stay here”').status).toBe("unverified");
 });
 
 describe("claim support", () => {
   it("rejects claims whose numbers are absent from the quote", () => {
     expect(assessClaimSupport("5 brothers were exiled.", "The brothers were exiled.").ok).toBe(false);
     expect(assessClaimSupport("Karna defeated Arjuna.", "Arjuna defeated Karna.").ok).toBe(true);
-    expect(assessClaimSupport("Karna spoke to Bhima.", "Karna spoke to Arjuna.").ok).toBe(true);
   });
 
-  it("leaves negation contradictions to the entailment verifier", () => {
-    expect(assessClaimSupport("Karna did not die.", "Karna died.").ok).toBe(true);
-    expect(assessClaimSupport("Karna died.", "Karna did not die.").ok).toBe(true);
-  });
-
-  it("accepts a short paraphrase with named support", () => {
-    expect(assessClaimSupport("Watson entered the lab.", "Watson stepped into the laboratory.").ok).toBe(true);
-  });
-
-  it("withholds a claim the quote does not entail", async () => {
-    const client = {
-      chat: async () => ({ cached: false, text: JSON.stringify({ facts: [fact] }) }),
-      json: async () => ({ results: [{ index: 0, supported: false, reason: "not entailed" }] }),
-    };
-    const result = await readerAnswer(client, [], [source], 3);
+  it("withholds a claim the verifier does not support", async () => {
+    const result = await readerAnswer(
+      mockClient(JSON.stringify({ facts: [fact] }), [false]),
+      [],
+      units,
+      4,
+      { question: "Who entered?" },
+    );
     expect(result.status).toBe("unsupported-claim");
     expect(result.text).not.toContain("Watson");
   });
 
   it("keeps a claim the verifier accepts", async () => {
-    const client = {
-      chat: async () => ({ cached: false, text: JSON.stringify({ facts: [fact] }) }),
-      json: async () => ({ results: [{ index: 0, supported: true, reason: "" }] }),
-    };
-    const result = await readerAnswer(client, [], [source], 3);
+    const result = await readerAnswer(
+      mockClient(JSON.stringify({ facts: [fact] }), [true]),
+      [],
+      units,
+      4,
+      { question: "Who entered?" },
+    );
     expect(result.status).toBe("verified-quote");
     expect(result.supportCheck).toBe("passed");
   });
-});
 
-it("keeps verified facts and annotates the withheld one", async () => {
-  const second = { unit: 3, claim: "The laboratory was entered.", quote: "into the laboratory" };
-  const client = {
-    chat: async () => ({ cached: false, text: JSON.stringify({ facts: [fact, second] }) }),
-    json: async () => ({
-      results: [
-        { index: 0, supported: false, reason: "not entailed" },
-        { index: 1, supported: true, reason: "" },
-      ],
-    }),
-  };
-  const result = await readerAnswer(client, [], [source], 3);
-  expect(result.status).toBe("verified-quote");
-  expect(result.supportCheck).toBe("partial");
-  expect(result.text).toContain("into the laboratory");
-  expect(result.text).toContain("One detail could not be verified.");
-  expect(result.text).not.toContain("Watson entered.");
+  it("keeps verified facts and annotates the withheld one", async () => {
+    const result = await readerAnswer(
+      mockClient(JSON.stringify({ facts: [fact, holmesFact] }), [false, true]),
+      [],
+      units,
+      4,
+      { question: "Who was where?" },
+    );
+    expect(result.status).toBe("verified-quote");
+    expect(result.supportCheck).toBe("partial");
+    expect(result.text).toContain("Holmes looked up from his chemicals");
+    expect(result.text).toContain("Some details could not be verified");
+    expect(result.text).not.toContain("Watson entered");
+  });
+
+  it("fails closed when the support verifier is unavailable", async () => {
+    const client = {
+      chat: async () => ({ cached: false, text: JSON.stringify({ facts: [fact] }) }),
+      json: async () => {
+        throw new Error("verifier down");
+      },
+    };
+    const result = await readerAnswer(client, [], units, 4, { question: "Who entered?" });
+    expect(result.status).toBe("support-unavailable");
+    expect(result.text).not.toContain("Watson");
+  });
 });
 
 it("keeps anti-injection and abstention rules in the reader prompt", () => {
@@ -108,14 +202,9 @@ it("keeps anti-injection and abstention rules in the reader prompt", () => {
   expect(system).toMatch(/prior knowledge/i);
 });
 
-it("fails closed when the support verifier is unavailable", async () => {
-  const client = {
-    chat: async () => ({ cached: false, text: JSON.stringify({ facts: [fact] }) }),
-    json: async () => {
-      throw new Error("verifier down");
-    },
-  };
-  const result = await readerAnswer(client, [], [source], 3);
-  expect(result.status).toBe("support-unavailable");
-  expect(result.text).not.toContain("Watson");
+it("migrates the legacy single-citation shape through the same validation", () => {
+  const legacy = { claim: "Watson entered.", unit: 3, quote: "Watson stepped into the laboratory" };
+  const result = checkReaderAnswer(JSON.stringify({ facts: [legacy] }), units, 4);
+  expect(result.status).toBe("verified-quote");
+  expect(result.facts[0]?.evidence).toEqual([{ unit: 3, quote: "Watson stepped into the laboratory" }]);
 });

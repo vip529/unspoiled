@@ -45,7 +45,7 @@ The original 10 questions were rerun unchanged on this branch:
 | Historical (Dec 14, saved) | 70% | 50% | 0% |
 | Current code | 10% | 50% | 0% |
 
-The stricter quote and support checks cut Savant target citations on that set from 7/10 to 1/10 (60% withheld, split between abstention and unsupported claims). That is a real trade-off, not a win: fewer unsupported claims, fewer useful answers. Retrieval was unchanged at 5/10. The sets are small and the opening summary still limits what counts as a clean spoiler test.
+Evidence is now per claim and many-to-many: a claim may cite several excerpts, each is quote-checked, and the support verifier sees the question, checkpoint, nearby checkpoint-safe context and resolved identities. One bad quote drops that claim, not unrelated ones. Answers are rebuilt only from verified claims. Checkpoint-filtered compiled guidance is passed as an index, never as proof. The stricter quote and support checks cut Savant target citations on that set from 7/10 to 1/10 (60% withheld, split between abstention and unsupported claims). That is a real trade-off, not a win: fewer unsupported claims, fewer useful answers. Retrieval was unchanged at 5/10. The sets are small and the opening summary still limits what counts as a clean spoiler test.
 
 [Read your own book and enable live questions](docs/usage.md)
 
