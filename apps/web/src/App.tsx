@@ -9,6 +9,8 @@ import { People } from "./components/People.tsx";
 import { Mysteries } from "./components/Mysteries.tsx";
 import { Ask } from "./components/Ask.tsx";
 import { Details } from "./components/Details.tsx";
+import { AddBook } from "./components/AddBook.tsx";
+import type { Library } from "./api.ts";
 
 type Tab = "people" | "connections" | "mysteries" | "ask";
 type Theme = "day" | "night";
@@ -107,6 +109,12 @@ export function App() {
   const [detailsOpen, setDetailsOpen] = useState(INITIAL_DETAILS);
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [error, setError] = useState<string | null>(null);
+  const [library, setLibrary] = useState<Library | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+
+  useEffect(() => {
+    api.library().then(setLibrary).catch(() => undefined);
+  }, []);
   const readerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -269,7 +277,30 @@ export function App() {
           </svg>
           Unspoiled
         </div>
-        <div className="book-title">{universe.meta.title.replace(" (opening excerpt)", "")}</div>
+        {library && (library.corpora.length > 1 || library.canAdd) ? (
+          <label className="book-picker">
+            <span className="sr-only">Book</span>
+            <select
+              value={CORPUS}
+              onChange={(event) => {
+                if (event.target.value === "__add") {
+                  setAddOpen(true);
+                  return;
+                }
+                window.location.search = `?corpus=${event.target.value}`;
+              }}
+            >
+              {library.corpora.map((entry) => (
+                <option key={entry.id} value={entry.id}>
+                  {entry.title}
+                </option>
+              ))}
+              {library.canAdd && <option value="__add">Add a book…</option>}
+            </select>
+          </label>
+        ) : (
+          <div className="book-title">{universe.meta.title.replace(" (opening excerpt)", "")}</div>
+        )}
         <div className="topbar-actions">
           <button
             className="icon-button"
@@ -391,6 +422,7 @@ export function App() {
       />
 
       {detailsOpen && <Details corpus={CORPUS} onClose={() => setDetailsOpen(false)} />}
+      {addOpen && <AddBook onClose={() => setAddOpen(false)} />}
     </div>
   );
 }

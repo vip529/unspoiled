@@ -13,7 +13,9 @@ npm ci
 npm run demo:offline
 ```
 
-Open the local URL printed in the terminal. Move to section 4 and open **Companions → Mysteries**. Advance to section 8 to see how the Afghan deduction was solved.
+Open the local URL printed in the terminal. Move to section 4 and open **Companions → Ask**. Ask how Holmes knew Watson had come from Afghanistan: Unspoiled says the text so far does not establish it. Advance to section 8 and ask again to get the full deduction, quoted from the book. **Mysteries** shows the same clue moving from open to solved. The offline copy uses saved answers, so it needs no key.
+
+To read your own book, set `SUBQ_API_KEY` in `.env.local` and run `npm run dev`. Pick **Add a book…** from the title menu, choose a plain text file, and Savant reads it once. Questions then work live at any point in the book.
 
 ![Sherlock Holmes and his connections at section eight](docs/preview.png)
 

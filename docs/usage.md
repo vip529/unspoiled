@@ -8,7 +8,11 @@ npm run cli -- compile --corpus mybook
 npm run dev
 ```
 
-Open the printed URL with `?corpus=mybook` appended. Use this server for **Ask** and recaps. The offline demo always opens the bundled Sherlock example.
+Open the printed URL and pick your book from the title menu. Use this server for **Ask** and recaps. The offline demo always opens the bundled Sherlock example.
+
+You can also skip the commands above: with `npm run dev` running and a key set, choose **Add a book…** from the title menu and upload a `.txt` file. The app runs `ingest` and `compile` for you and opens the book when it is ready.
+
+The offline example answers a few saved questions. To regenerate them with your key, run `npx tsx scripts/save-offline-answers.ts`.
 
 ## Other commands
 

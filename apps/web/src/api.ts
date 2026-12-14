@@ -113,11 +113,18 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return (await response.json()) as T;
 }
 
+export type Library = { corpora: { id: string; title: string }[]; canAdd: boolean };
+export type BookJob = { status: "running" | "done" | "failed"; corpus: string; log: string[] };
+
 export const api = {
+  library: () => fetchJson<Library>("/api/corpora"),
+  addBook: (title: string, text: string) => postJson<{ id: string; corpus: string }>("/api/books", { title, text }),
+  bookJob: (id: string) => fetchJson<BookJob>(`/api/books/${id}`),
   universe: (corpus: string) => fetchJson<Universe>(`/api/${corpus}/universe`),
   units: (corpus: string) => fetchJson<UnitMeta[]>(`/api/${corpus}/units`),
   unit: (corpus: string, index: number) => fetchJson<UnitText>(`/api/${corpus}/unit/${index}`),
-  capabilities: (corpus: string) => fetchJson<{ ask: boolean }>(`/api/${corpus}/capabilities`),
+  capabilities: (corpus: string) =>
+    fetchJson<{ ask: boolean; saved?: string[] }>(`/api/${corpus}/capabilities`),
   ask: (corpus: string, unit: number, question: string) =>
     postJson<AskResponse>(`/api/${corpus}/ask`, { unit, question }),
   recap: (corpus: string, unit: number) => postJson<AskResponse>(`/api/${corpus}/recap`, { unit }),
