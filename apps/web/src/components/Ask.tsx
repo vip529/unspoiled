@@ -126,11 +126,6 @@ export function Ask({
             {response.cached ? " · saved answer" : ""}
           </div>
           <div className="answer-text">{renderAnswer(response.answer, sectionLabel, onJump)}</div>
-          {response.strippedCitations && response.strippedCitations.length > 0 && (
-            <div className="answer-meta">
-              Removed {response.strippedCitations.length} reference(s) beyond this point
-            </div>
-          )}
         </div>
       )}
     </div>

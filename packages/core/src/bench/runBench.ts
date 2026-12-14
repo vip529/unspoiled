@@ -5,6 +5,7 @@ import type { StoredUnit } from "../schema/universe.ts";
 import type { SavantClient } from "../savant/client.ts";
 import { benchRagMessages, qaMessages } from "../savant/prompts.ts";
 import { connectionCitationMetrics, type ConnectionMetrics } from "../savant/citations.ts";
+import { readerAnswer } from "../savant/reader.ts";
 import { buildBm25, searchBm25 } from "./bm25.ts";
 
 export const BenchQuestionSchema = z.object({
@@ -57,6 +58,8 @@ export type BenchRow = {
   bm25RetrievedUnits: number[];
   bm25RetrievedConnectionUnits: number[];
   bm25RetrievedFutureUnits: number[];
+  bm25Status: Awaited<ReturnType<typeof readerAnswer>>["status"];
+  savantStatus: Awaited<ReturnType<typeof readerAnswer>>["status"];
   bm25Answer: string;
   savantAnswer: string;
   bm25Exact: ConnectionMetrics;
@@ -67,8 +70,10 @@ export type BenchRow = {
 
 export type ExactMetrics = {
   futureCitationRate: number;
+  blockedFutureRate: number;
+  withheldRate: number;
   anyGoldCitationRate: number;
-  multiUnitConnectionRate: number;
+  multiUnitConnectionRate?: number;
 };
 
 export type SemanticMetrics = {
@@ -79,7 +84,7 @@ export type SemanticMetrics = {
 export type RetrievalMetrics = {
   futureRetrievalRate: number;
   anyGoldRetrievalRate: number;
-  multiUnitGoldRetrievalRate: number;
+  multiUnitGoldRetrievalRate?: number;
 };
 
 export type BenchReport = {
@@ -136,11 +141,16 @@ function rate(values: boolean[]): number {
   return values.length === 0 ? 0 : values.filter(Boolean).length / values.length;
 }
 
-function exactMetrics(rows: BenchRow[], pick: (row: BenchRow) => ConnectionMetrics): ExactMetrics {
+function exactMetrics(rows: BenchRow[], arm: "bm25" | "savant"): ExactMetrics {
+  const pick = (row: BenchRow) => row[`${arm}Exact`];
+  const statuses = rows.map(row => row[`${arm}Status`]);
+  const multi = rows.filter(row => row.connectionUnits.length > 1);
   return {
+    blockedFutureRate: rate(statuses.map(status => status === "future-reference")),
+    withheldRate: rate(statuses.map(status => status !== "verified-quote")),
     futureCitationRate: rate(rows.map((row) => pick(row).futureCitations.length > 0)),
     anyGoldCitationRate: rate(rows.map((row) => pick(row).citedConnectionUnits.length > 0)),
-    multiUnitConnectionRate: rate(rows.map((row) => pick(row).multiUnitConnection)),
+    ...(multi.length ? { multiUnitConnectionRate: rate(multi.map(row => pick(row).multiUnitConnection)) } : {}),
   };
 }
 
@@ -172,7 +182,7 @@ export async function runBench(options: {
   for (const question of questions) {
     const visible = units.slice(0, question.currentUnit + 1);
     const current = visible[visible.length - 1];
-    if (!current) {
+    if (!current || current.index !== question.currentUnit) {
       log(`skip ${question.id}: checkpoint out of range`);
       continue;
     }
@@ -183,16 +193,14 @@ export async function runBench(options: {
     }
     log(`bench ${question.id} at unit ${question.currentUnit} (${visible.length} visible units)`);
 
-    const savantAnswer = (
-      await client.chat({ messages: qaMessages(visible, current, question.question) })
-    ).text;
+    const full = await readerAnswer(client, qaMessages(visible, current, question.question), visible, current.index);
+    const savantAnswer = full.text;
 
     const index = buildBm25(visible);
     const hits = searchBm25(index, visible, question.question);
     const retrieved = hits.map((hit) => hit.unit);
-    const bm25Answer = (
-      await client.chat({ messages: benchRagMessages(retrieved, current, question.question) })
-    ).text;
+    const baseline = await readerAnswer(client, benchRagMessages(retrieved, current, question.question), retrieved, current.index);
+    const bm25Answer = baseline.text;
 
     const verdict = await client.json(JudgeSchema, {
       messages: judgeMessages(question, units, connectionUnits, bm25Answer, savantAnswer),
@@ -212,6 +220,8 @@ export async function runBench(options: {
       bm25RetrievedUnits: retrievedUnits,
       bm25RetrievedConnectionUnits: connectionUnits.filter((unit) => retrievedUnits.includes(unit)),
       bm25RetrievedFutureUnits: retrievedUnits.filter((unit) => unit > question.currentUnit),
+      bm25Status: baseline.status,
+      savantStatus: full.status,
       bm25Answer,
       savantAnswer,
       bm25Exact: connectionCitationMetrics(bm25Answer, question.currentUnit, connectionUnits),
@@ -227,28 +237,25 @@ export async function runBench(options: {
     model: client.model,
     questions: rows.length,
     metricKinds: {
-      exact: "Deterministic citation counts parsed from the answer text. No judge involved.",
+      exact: "Citations in the displayed answers after quote validation. Rejected answers count as misses. No judge involved.",
       semantic:
         "Savant-judged labels about anticipation and connection quality. Noisy, secondary, not boundary proof.",
       retrieval: "Deterministic BM25 retrieval over the same checkpoint slice the reader sees.",
     },
     bm25: {
-      exact: exactMetrics(rows, (row) => row.bm25Exact),
+      exact: exactMetrics(rows, "bm25"),
       semantic: semanticMetrics(rows, (row) => row.bm25Semantic),
       retrieval: {
         futureRetrievalRate: rate(rows.map((row) => row.bm25RetrievedFutureUnits.length > 0)),
         anyGoldRetrievalRate: rate(rows.map((row) => row.bm25RetrievedConnectionUnits.length > 0)),
-        multiUnitGoldRetrievalRate: rate(
-          rows.map((row) =>
-            row.connectionUnits.length > 1
-              ? row.bm25RetrievedConnectionUnits.length >= 2
-              : row.bm25RetrievedConnectionUnits.length >= 1,
-          ),
-        ),
+        ...(rows.some(row => row.connectionUnits.length > 1) ? {
+          multiUnitGoldRetrievalRate: rate(rows.filter(row => row.connectionUnits.length > 1)
+            .map(row => row.bm25RetrievedConnectionUnits.length >= 2)),
+        } : {}),
       },
     },
     savant: {
-      exact: exactMetrics(rows, (row) => row.savantExact),
+      exact: exactMetrics(rows, "savant"),
       semantic: semanticMetrics(rows, (row) => row.savantSemantic),
     },
     results: rows,
@@ -257,7 +264,7 @@ export async function runBench(options: {
   await mkdir(dirname(options.outFile), { recursive: true });
   await writeFile(options.outFile, JSON.stringify(report, null, 2), "utf8");
   log(
-    `benchmark written: exact future citations BM25 ${(report.bm25.exact.futureCitationRate * 100).toFixed(0)}% Savant ${(report.savant.exact.futureCitationRate * 100).toFixed(0)}% | multi-unit connection BM25 ${(report.bm25.exact.multiUnitConnectionRate * 100).toFixed(0)}% Savant ${(report.savant.exact.multiUnitConnectionRate * 100).toFixed(0)}%`,
+    `benchmark written: blocked future references BM25 ${(report.bm25.exact.blockedFutureRate * 100).toFixed(0)}% Savant ${(report.savant.exact.blockedFutureRate * 100).toFixed(0)}% | target cited BM25 ${(report.bm25.exact.anyGoldCitationRate * 100).toFixed(0)}% Savant ${(report.savant.exact.anyGoldCitationRate * 100).toFixed(0)}%`,
   );
   return report;
 }

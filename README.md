@@ -21,7 +21,7 @@ Open the local URL printed in the terminal. Move to section 4 and open **Compani
 
 Savant reads the whole story in order and marks when each character detail, relationship or clue first becomes known. Unspoiled checks quotes against the source and reveals entries as you read.
 
-Live questions and recaps send only the text through your current section. The model can still infer a twist or mark a detail too early. See the [audit](AUDIT.md) for limitations.
+Live questions and recaps use only the text through your current section. Unspoiled withholds answers when a quote fails to match its cited passage. The model can still infer a twist or mark a detail too early. See the [audit](AUDIT.md) for limitations.
 
 [Read your own book and enable live questions](docs/usage.md)
 

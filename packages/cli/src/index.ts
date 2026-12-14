@@ -13,7 +13,7 @@ import {
 } from "@unspoiled/core";
 import { compileUniverse } from "@unspoiled/core";
 import { SavantClient } from "@unspoiled/core";
-import { PROMPT_VERSION, clampCitations, qaMessages, recapMessages, sliceUnitsForReader } from "@unspoiled/core";
+import { PROMPT_VERSION, readerAnswer, qaMessages, recapMessages, sliceUnitsForReader } from "@unspoiled/core";
 
 function parseArgs(argv: string[]): { command?: string; flags: Record<string, string | boolean> } {
   const [command, ...rest] = argv;
@@ -113,14 +113,8 @@ async function main(): Promise<void> {
     if (!current) throw new Error(`Unit ${unitIndex} not found (corpus has ${units.length})`);
     const question = str(flags.question) ?? "What has happened so far?";
     const sliced = reader.units;
-    const result = await makeClient().chat({
-      messages: qaMessages(sliced, current, question),
-    });
-    const clamped = clampCitations(result.text, unitIndex);
-    if (clamped.stripped.length > 0) {
-      console.log(`[stripped future citations: ${clamped.stripped.join(", ")}]`);
-    }
-    console.log(clamped.text);
+    const result = await readerAnswer(makeClient(), qaMessages(sliced, current, question), sliced, unitIndex);
+    console.log(result.text);
     return;
   }
 
@@ -132,14 +126,8 @@ async function main(): Promise<void> {
     const unitIndex = reader.currentUnit;
     const current = reader.units[reader.units.length - 1];
     if (!current) throw new Error(`Unit ${unitIndex} not found`);
-    const result = await makeClient().chat({
-      messages: recapMessages(reader.units, current),
-    });
-    const clamped = clampCitations(result.text, unitIndex);
-    if (clamped.stripped.length > 0) {
-      console.log(`[stripped future citations: ${clamped.stripped.join(", ")}]`);
-    }
-    console.log(clamped.text);
+    const result = await readerAnswer(makeClient(), recapMessages(reader.units, current), reader.units, unitIndex);
+    console.log(result.text);
     return;
   }
 
