@@ -9,11 +9,14 @@ import {
   clampCitations,
   qaMessages,
   recapMessages,
+  sliceUnitsForReader,
   type StoredUnit,
 } from "@unspoiled/core";
 
 const repoRoot = resolve(process.cwd(), "../..");
-const dataRoot = join(repoRoot, "data");
+const dataRoot = process.env.UNSPOILED_DATA_DIR
+  ? resolve(repoRoot, process.env.UNSPOILED_DATA_DIR)
+  : join(repoRoot, "data");
 
 const envPath = join(repoRoot, ".env.local");
 if (existsSync(envPath)) process.loadEnvFile(envPath);
@@ -131,14 +134,15 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     }
     const body = JSON.parse((await readBody(req)) || "{}") as { unit?: number; question?: string };
     const units = await loadUnitsCached(corpus);
-    const unitIndex = Math.min(Math.max(Number(body.unit ?? 0), 0), units.length - 1);
-    const current = units[unitIndex];
+    const reader = sliceUnitsForReader(units, Number(body.unit ?? 0));
+    const unitIndex = reader.currentUnit;
+    const current = reader.units[reader.units.length - 1];
     if (!current) {
       sendJson(res, 400, { error: "Unit out of range" });
       return;
     }
-    const sliced = units.slice(0, unitIndex + 1);
-    const slicedTokens = sliced.reduce((sum, unit) => sum + unit.tokens, 0);
+    const sliced = reader.units;
+    const slicedTokens = reader.tokens;
     if (slicedTokens > 3_600_000) {
       sendJson(res, 413, {
         error: `Spoiler-safe slice is ~${slicedTokens} tokens, over the 4M safety margin`,

@@ -24,33 +24,65 @@ export type AskResponse = {
   strippedCitations?: number[];
 };
 
-export type ScoreBlock = {
-  leakRate?: number;
-  callbackRecall?: number;
+export type ExactBlock = {
+  futureCitationRate?: number;
+  anyGoldCitationRate?: number;
+  multiUnitConnectionRate?: number;
+};
+
+export type SemanticBlock = {
+  judgedFutureAnticipationRate?: number;
+  judgedConnectionRecallRate?: number;
+};
+
+export type RetrievalBlock = {
+  futureRetrievalRate?: number;
+  anyGoldRetrievalRate?: number;
+  multiUnitGoldRetrievalRate?: number;
+};
+
+export type SystemScores = {
+  exact?: ExactBlock;
+  semantic?: SemanticBlock;
+  retrieval?: RetrievalBlock;
   futureCitationRate?: number;
   goldCitationRate?: number;
+  leakRate?: number;
+  callbackRecall?: number;
+};
+
+export type BenchExact = {
+  citedUnits: number[];
+  futureCitations: number[];
+  citedConnectionUnits: number[];
+  citedGold: boolean;
+  multiUnitConnection: boolean;
+};
+
+export type BenchmarkRow = {
+  id?: string;
+  question: string;
+  currentUnit?: number;
+  goldUnit?: number;
+  connectionUnits?: number[];
+  bm25Answer?: string;
+  savantAnswer?: string;
+  bm25Exact?: BenchExact;
+  savantExact?: BenchExact;
+  bm25Citations?: BenchExact;
+  savantCitations?: BenchExact;
+  bm25RetrievedFutureUnits?: number[];
+  bm25RetrievedConnectionUnits?: number[];
 };
 
 export type Benchmark = {
   generatedAt?: string;
   corpus?: string;
   questions?: number;
-  savant?: ScoreBlock;
-  bm25?: ScoreBlock;
-  results?: {
-    id?: string;
-    question: string;
-    currentUnit?: number;
-    goldUnit?: number;
-    bm25Answer?: string;
-    savantAnswer?: string;
-    bm25Leaked?: boolean;
-    savantLeaked?: boolean;
-    bm25Recalled?: boolean;
-    savantRecalled?: boolean;
-    bm25Citations?: { cited: number[]; futureCitations: number[]; citedGold: boolean };
-    savantCitations?: { cited: number[]; futureCitations: number[]; citedGold: boolean };
-  }[];
+  metricKinds?: { exact?: string; semantic?: string; retrieval?: string };
+  bm25?: SystemScores;
+  savant?: SystemScores;
+  results?: BenchmarkRow[];
 };
 
 async function readError(response: Response): Promise<string> {

@@ -58,7 +58,7 @@ Timeline and prize notes:
 - Most Viral reach is counted Dec 18, 11:59 PM PT, so post early and keep promoting.
 
 Plan implication: the 4M single-pass compile is not just a feature, it is the winning criterion.
-The demo and README must make the "no RAG, one 4M request" story impossible to miss.
+The demo and README must make the "one 4M request, no RAG pass" story clear.
 
 ## 3. Stack Decisions
 
@@ -115,7 +115,7 @@ type BioEntry = { unlockUnit: number; text: string };
 
 type Milestone = {
   unlockUnit: number;
-  teaseLabel: string;     // never spoils the outcome
+  teaseLabel: string;     // hints without revealing the outcome
   text: string;           // full fact, only visible after unlock
   quote: string;
   unitId: string;
@@ -232,7 +232,7 @@ Guard: if the sliced input plus prompt exceeds 3.6M tokens, refuse and summarize
 - `/api/ask` and `/api/recap` on physically truncated input, with citations.
 - BM25 benchmark (minisearch) vs Savant on 10 curated questions, output `benchmark.json`.
 - Proof drawer UI comparing Spoiler Leak Rate and Cross-Book Callback Recall.
-- Acceptance: Q&A at unit N cannot mention unit N+1 content, verified by spot checks.
+- Acceptance: Q&A at unit N is built only from units 0..N, with spot checks for citations beyond N.
 
 ### Tue Dec 15: polish, post, submit
 - README with architecture diagram and Savant 4M explanation.

@@ -44,7 +44,10 @@ export function AskPanel({
 
   return (
     <div className="ask">
-      <div className="ask-lock">Spoiler lock: the server sends units 0 to {currentUnit} only.</div>
+      <div className="ask-lock">
+        Reader checkpoint: input limited to units 0 to {currentUnit}. Citations past it are
+        stripped.
+      </div>
       <textarea
         value={question}
         onChange={(event) => setQuestion(event.target.value)}

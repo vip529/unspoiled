@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { citationMetrics, clampCitations } from "../src/index.ts";
+import { citationMetrics, clampCitations, connectionCitationMetrics } from "../src/index.ts";
 
 describe("clampCitations", () => {
   it("replaces citations beyond the lock while keeping valid ones", () => {
@@ -21,5 +21,24 @@ describe("citationMetrics", () => {
     const metrics = citationMetrics("see [UNIT 2] then [UNIT 7]", 5, 2);
     expect(metrics.futureCitations).toEqual([7]);
     expect(metrics.citedGold).toBe(true);
+  });
+});
+
+describe("connectionCitationMetrics", () => {
+  it("marks a multi-unit connection only when two connection units are cited", () => {
+    const metrics = connectionCitationMetrics("see [UNIT 2] and [UNIT 40]", 100, [2, 40, 60]);
+    expect(metrics.citedConnectionUnits).toEqual([2, 40]);
+    expect(metrics.multiUnitConnection).toBe(true);
+    expect(metrics.citedGold).toBe(true);
+  });
+
+  it("does not mark a multi-unit connection from a single citation", () => {
+    const metrics = connectionCitationMetrics("see [UNIT 2]", 100, [2, 40, 60]);
+    expect(metrics.multiUnitConnection).toBe(false);
+  });
+
+  it("counts citations beyond the checkpoint", () => {
+    const metrics = connectionCitationMetrics("[UNIT 2] [UNIT 101]", 100, [2]);
+    expect(metrics.futureCitations).toEqual([101]);
   });
 });

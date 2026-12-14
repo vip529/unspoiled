@@ -1,5 +1,18 @@
 import type { StoredUnit, Universe } from "../schema/universe.ts";
 
+export type ReaderSlice = { units: StoredUnit[]; currentUnit: number; tokens: number };
+
+export function sliceUnitsForReader(units: StoredUnit[], currentUnit: number): ReaderSlice {
+  if (units.length === 0) return { units: [], currentUnit: 0, tokens: 0 };
+  const boundary = Math.max(0, Math.min(Math.floor(currentUnit), units.length - 1));
+  const sliced = units.slice(0, boundary + 1);
+  return {
+    units: sliced,
+    currentUnit: boundary,
+    tokens: sliced.reduce((sum, unit) => sum + unit.tokens, 0),
+  };
+}
+
 export type MilestoneView =
   | { kind: "unlocked"; unlockUnit: number; text: string; quote: string; unitId: string }
   | { kind: "redacted"; unlockUnit: number };
@@ -45,8 +58,7 @@ function latestStatus(
   return status;
 }
 
-export function sliceAtUnit(universe: Universe, unitIndex: number): SlicedUniverse {
-  const n = Math.max(0, unitIndex);
+export function sliceAtUnit(universe: Universe, unitIndex: number): SlicedUniverse {  const n = Math.max(0, unitIndex);
 
   const characters: CharacterView[] = universe.characters
     .filter((character) => character.firstAppearanceUnit <= n)
@@ -102,8 +114,7 @@ export function sliceAtUnit(universe: Universe, unitIndex: number): SlicedUniver
   return { unitIndex: n, characters, edges, mysteries, callbacks, factions: universe.factions };
 }
 
-export function nextUnlockUnit(universe: Universe, unitIndex: number): number | null {
-  const candidates: number[] = [];
+export function nextUnlockUnit(universe: Universe, unitIndex: number): number | null {  const candidates: number[] = [];
   for (const character of universe.characters) {
     if (character.firstAppearanceUnit > unitIndex) candidates.push(character.firstAppearanceUnit);
     for (const milestone of character.milestones) {

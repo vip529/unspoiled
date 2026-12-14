@@ -1,7 +1,7 @@
 import type { StoredUnit } from "../schema/universe.ts";
 import type { ChatMessage } from "./client.ts";
 
-export const PROMPT_VERSION = "world-compiler-v1";
+export const PROMPT_VERSION = "world-compiler-v2";
 
 export function formatUnits(units: StoredUnit[]): string {
   return units.map((unit) => `[UNIT ${unit.index}: ${unit.label}]\n${unit.text}`).join("\n\n");
@@ -65,6 +65,15 @@ export function groundingRepairMessages(
   ];
 }
 
+const READER_RULES = `You are the Spoiler-Locked Reader for Unspoiled. You receive source units only up to the reader's current position, never later ones.
+
+Rules:
+1. Answer only from the provided units. Do not use outside knowledge of this work, its later parts, adaptations, summaries or wikis.
+2. For every factual claim, cite [UNIT X] and include a short verbatim quote from that unit.
+3. If the provided units do not establish the answer, abstain: say "The text so far does not establish this." Do not guess or fill gaps from memory.
+4. Do not speculate about events after the last provided unit.
+Be concise and vivid.`;
+
 export function qaMessages(
   units: StoredUnit[],
   currentUnit: StoredUnit,
@@ -73,7 +82,8 @@ export function qaMessages(
   return [
     {
       role: "system",
-      content: `You are the Spoiler-Locked Reader for Unspoiled. You only see the story up to unit ${currentUnit.index} ("${currentUnit.label}"). Answer strictly from the provided text. Use no external knowledge about the book, show or later events. Cite claims as [UNIT X] with a short verbatim quote. If the text does not answer the question, say what is still unknown so far. Be concise and vivid.`,
+      content: `${READER_RULES}
+The reader is at unit ${currentUnit.index} ("${currentUnit.label}").`,
     },
     {
       role: "user",
@@ -82,11 +92,29 @@ export function qaMessages(
   ];
 }
 
+export function benchRagMessages(
+  retrievedUnits: StoredUnit[],
+  currentUnit: StoredUnit,
+  question: string,
+): ChatMessage[] {
+  return [
+    {
+      role: "system",
+      content: `${READER_RULES}
+The reader is at unit ${currentUnit.index} ("${currentUnit.label}"). The passages below are the top retrieved units from that same checkpoint, not the full text.`,
+    },
+    {
+      role: "user",
+      content: `${formatUnits(retrievedUnits)}\n\nQuestion: ${question}`,
+    },
+  ];
+}
+
 export function recapMessages(units: StoredUnit[], currentUnit: StoredUnit): ChatMessage[] {
   return [
     {
       role: "system",
-      content: `You write a "Previously on" recap for Unspoiled, strictly from the text up to unit ${currentUnit.index}. Use no external knowledge. Return short markdown with sections: Where we are, Who matters, What changed, Open threads. Cite [UNIT X] sparingly.`,
+      content: `You write a "Previously on" recap for Unspoiled, strictly from the text up to unit ${currentUnit.index}. Use no external knowledge and do not speculate past the last unit. Return short markdown with sections: Where we are, Who matters, What changed, Open threads. Cite [UNIT X] sparingly.`,
     },
     { role: "user", content: formatUnits(units) },
   ];

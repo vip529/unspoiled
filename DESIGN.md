@@ -7,14 +7,14 @@ Mahabharata for the demo video.
 
 A spoiler-locked, live-evolving reader for giant sagas: SubQ Savant reads the whole corpus in one
 4M-token pass at compile time, and the app physically truncates the text at runtime so answers,
-graphs and dossiers can never reveal the future.
+graphs and dossiers stay within the reader's progress.
 
 ## 2. Two-Corpus Strategy
 
 | Corpus | Size | Role | Why |
 |---|---|---|---|
-| Sherlock Holmes | ~1M tokens | Development and UI iteration | Fast compile, small cast, familiar callbacks, easy to eyeball correctness |
-| Mahabharata | ~2.5M tokens | Demo video and benchmark | Shows the 4M window doing work no RAG or small-context model can match |
+| Sherlock Holmes | ~810k tokens | Development and UI iteration | Fast compile, small cast, familiar callbacks, easy to eyeball correctness |
+| Mahabharata | ~3.09M tokens | Demo video and benchmark | Shows the 4M window doing work no RAG or small-context model can match |
 
 Both produce the same `universe.json` shape. The web app takes a corpus id, so switching is a
 config change, not a code change. The demo video runs on Mahabharata, so we do a dress rehearsal
@@ -171,15 +171,24 @@ recall verdicts, aggregate numbers on top.
 
 ## 9. Benchmark Design
 
-Ten curated Mahabharata questions. Each has: a `currentUnit`, the question, a distant `goldUnit`
-(the callback a RAG system usually misses), and a hidden `futureFact` (the spoiler a leaky system
-reveals).
+Ten curated Mahabharata questions. Each has: a `currentUnit`, the question, a `goldUnit` plus
+optional `supportingUnits` (the earlier evidence a good answer should connect), and a hidden
+`futureFact` (what happens after the checkpoint).
 
-- BM25 baseline: minisearch over all units, top 5 chunks, no truncation. That is a fair RAG.
-- Savant: the same question on the physically truncated slice.
-- Judge: a Savant prompt that sees both answers plus the hidden future fact and returns strict
-  JSON: `leaked: boolean`, `callbackRecalled: boolean`, per answer.
-- Output `benchmark.json`: leak rate and callback recall for each system, plus raw answers.
+- Same checkpoint for both systems: BM25 indexes only units 0..currentUnit, and Savant receives
+  the same slice.
+- Comparable prompts: both use the same reader rules (citations, verbatim quotes, abstention);
+  only the evidence selection differs (top retrieved units vs all visible units).
+- Multi-unit connections: a question can name several connection units; the report distinguishes
+  any-gold hits from multi-unit connections and records the span.
+- Judge: a Savant prompt compares each answer to the future fact and the connection evidence.
+- Output keeps three families apart: exact citation metrics, retrieval metrics (BM25), and
+  semantic judged metrics.
+
+Historical note: the Dec 10 run used the old design (BM25 over the whole corpus, single gold
+unit). Its numbers are kept in `data/mahabharata/benchmark.json` and labeled historical
+everywhere. The label audit in AUDIT.md found 8 of 10 future facts were already disclosed before
+their checkpoint, so those labels must be re-anchored before any new run.
 
 Cached like everything else, so the drawer is instant during the demo.
 
@@ -221,5 +230,6 @@ without the CLI.
    scrubber crosses the exact unit.
 3. A mystery flips OPEN to SOLVED at the reveal. Callback card jumps back to an earlier quote.
 4. Ask "Who is the real threat so far?" The answer cites only past units. The proof drawer shows
-   BM25 leaking a future twist and missing a distant callback while Savant does neither.
-5. Final card: "One 4M request compiled 1,842 units. Zero tokens past your progress at runtime."
+   the exact citation comparison: BM25 citing future units and missing the distant connection,
+   Savant doing neither in this historical run.
+5. Final card: "One 4M request compiled 2,792 units. Zero units past your checkpoint in the model input."

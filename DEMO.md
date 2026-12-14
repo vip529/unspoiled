@@ -44,17 +44,22 @@ Narration: "One 4M request compiled 2,792 units. Zero tokens past your progress 
 
 ## Recording
 
-`node scripts/record-demo.mjs` drives the running app with Playwright and writes
-`artifacts/demo-video/unspoiled-demo.webm` (1440x900, 25fps). It needs the dev server on
-`http://localhost:5173`, the Mahabharata universe loaded, and the Ask scene question pre-warmed in
-cache (`Who are the Pandavas enemies so far?` at unit 116).
+Two recorders:
 
-The recorded proof is kept at `artifacts/demo-video/`:
+- `node scripts/record-demo-replay.mjs` (no model calls). Replays the compiled universes and the
+  saved benchmark, captions every scene as a replay, and writes
+  `artifacts/demo-video/unspoiled-replay.webm`. This is the proof to use when live calls are off
+  limits.
+- `node scripts/record-demo.mjs` (needs a key and a warm cache). The older live-UI capture, which
+  asks a real question and writes `unspoiled-demo.webm`.
 
-- `unspoiled-demo.webm` (original Playwright capture)
-- `unspoiled-demo.mp4` (H.264, ready for X)
+Convert with:
+`ffmpeg -i unspoiled-replay.webm -c:v libx264 -crf 20 -pix_fmt yuv420p unspoiled-replay.mp4`
 
-Convert with: `ffmpeg -i unspoiled-demo.webm -c:v libx264 -crf 20 -pix_fmt yuv420p unspoiled-demo.mp4`
+Current artifacts in `artifacts/demo-video/`:
+
+- `unspoiled-replay.webm` / `unspoiled-replay.mp4`: captioned replay, Dec 14, no model calls.
+- `unspoiled-demo.webm` / `unspoiled-demo.mp4`: live-UI capture, Dec 10.
 
 ## Notes
 
