@@ -114,6 +114,7 @@ export const api = {
   universe: (corpus: string) => fetchJson<Universe>(`/api/${corpus}/universe`),
   units: (corpus: string) => fetchJson<UnitMeta[]>(`/api/${corpus}/units`),
   unit: (corpus: string, index: number) => fetchJson<UnitText>(`/api/${corpus}/unit/${index}`),
+  capabilities: (corpus: string) => fetchJson<{ ask: boolean }>(`/api/${corpus}/capabilities`),
   ask: (corpus: string, unit: number, question: string) =>
     postJson<AskResponse>(`/api/${corpus}/ask`, { unit, question }),
   recap: (corpus: string, unit: number) => postJson<AskResponse>(`/api/${corpus}/recap`, { unit }),

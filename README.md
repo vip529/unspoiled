@@ -75,7 +75,7 @@ apps/web (Vite + React + React Flow)
 ```
 packages/core   schemas, ingest, Savant client, compiler, grounding, audit, domain slice, benchmark
 packages/cli    ingest / compile / enrich / audit / ask / recap / bench commands
-apps/web        Cinema UI (React, React Flow) + local API plugin
+apps/web        Reader UI (React, React Flow) + local API plugin
 examples/       offline key-free example universe
 scripts/        demo recorder, offline walkthrough, label audit
 corpora/        raw public-domain texts (gitignored)

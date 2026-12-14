@@ -11,7 +11,7 @@ All URLs are local: `http://localhost:5173/...`.
 
 ## Scenes
 
-**1. Cold open, 0-8s.** `?corpus=mahabharata&tab=web&unit=116`
+**1. Cold open, 0-8s.** `?corpus=mahabharata&tab=connections&unit=116`
 Reader shows the Kuru assembly. The graph is dense with characters present so far.
 Narration: "The Mahabharata is 3 million tokens. This reader compiles it with one 4M pass, and
 then refuses to tell you anything you have not reached."
@@ -21,7 +21,7 @@ The mystery card "Draupadi in the assembly" flips OPEN to SOLVED at the exact re
 Narration: "Every fact is stamped with the unit where a reader first learns it. Scrubbing is a
 filter, not a model call."
 
-**3. Dossier redaction, 20-32s.** `?corpus=mahabharata&tab=dossier&unit=400&char=arjuna`
+**3. People redaction, 20-32s.** `?corpus=mahabharata&tab=people&unit=400&char=arjuna`
 Select Arjuna. Show two blurred `[REDACTED]` bars for future milestones.
 Narration: "Future milestones are not hidden with a prompt. They are not rendered at all."
 Scrub past an unlock: the bar animates open.
@@ -32,7 +32,7 @@ Answer cites units up to 400 and does not reveal Kunti's disclosure at 413.
 Then jump to unit 413 with the same question. The answer changes.
 Narration: "Same model, same question. The only difference is where the book is cut."
 
-**5. RAG vs Savant proof, 50-70s.** `?corpus=mahabharata&unit=900&proof=1`
+**5. Details, 50-70s.** `?corpus=mahabharata&unit=900&proof=1`
 Show the exact citation metrics from the historical Dec 10 run: BM25 RAG cited future units in
 70% of answers and the gold callback in 20%; Savant cited future units in 0% and the gold
 callback in 90%. The drawer keeps these separate from the judged semantic metrics.

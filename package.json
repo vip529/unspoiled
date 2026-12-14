@@ -11,7 +11,7 @@
     "test": "vitest run",
     "cli": "tsx packages/cli/src/index.ts",
     "dev": "npm run dev --workspace @unspoiled/web",
-    "demo:offline": "UNSPOILED_DATA_DIR=examples/offline-sherlock/data npm run dev",
+    "demo:offline": "UNSPOILED_DATA_DIR=examples/offline-sherlock/data UNSPOILED_OFFLINE=1 npm run dev",
     "demo:offline:walkthrough": "tsx scripts/offline-walkthrough.ts",
     "build:web": "npm run build --workspace @unspoiled/web"
   },

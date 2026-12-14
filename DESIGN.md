@@ -7,7 +7,7 @@ Mahabharata for the demo video.
 
 A spoiler-locked, live-evolving reader for giant sagas: SubQ Savant reads the whole corpus in one
 4M-token pass at compile time, and the app physically truncates the text at runtime so answers,
-graphs and dossiers stay within the reader's progress.
+graphs and character views stay within the reader's progress.
 
 ## 2. Two-Corpus Strategy
 
@@ -125,49 +125,53 @@ Recap uses the same slice with a structured prompt: who, where, what changed, op
 
 ## 8. Web App Design
 
-Cinema dark theme: near-black background, warm amber accent, serif reading font, mono labels.
+The interface is a reading surface first. Warm ivory page, plum ink, botanical teal for people and
+interaction, saffron for position, muted rose for relationships. A comfortable night view mirrors
+the same hierarchy on a deep plum ground. Graceful serif for prose, quiet sans for controls. No
+badges, no dense cards, one clear focus per screen.
 
 ```
-+-----------------------------------------------------------------+
-| Unspoiled    Mahabharata    corpus: demo      [Proof drawer]     |
-+-------------------------------+---------------------------------+
-|                               | [Web] [Dossier] [Mysteries] [Ask]|
-|  Reader pane                  |                                 |
-|  Sabha Parva, Section 45      |                                 |
-|                               |   right pane, strictly locked   |
-|  text with character and      |   to current unit               |
-|  faction highlights           |                                 |
-|                               |                                 |
-+-------------------------------+---------------------------------+
-|  scrubber:  Adi .... Sabha [45] .... Udyoga .... Final           |
-|  prev / next unit        current: Sabha 45 of 1,842             |
-+-----------------------------------------------------------------+
++------------------------------------------------------------------+
+| Unspoiled                          [Night]  Details  [Companions] |
+|                                                                  |
+|   Section 122                                                    |
+|   Book 3 (122)                                                   |
+|   ornament                                                       |
+|                                                                  |
+|   reading column, 680px, serif 19px, generous leading             |
+|                                                                  |
+|       ‹     Book 3 (122) · 123 of 2792     ›                     |
++------------------------------------------------------------------+
 ```
 
-**Reader pane.** Current unit text, character and faction names highlighted. Clicking a name
-opens the dossier. Callback markers jump to the earlier quote.
+**Reading surface.** Section label, title, a small botanical ornament, and the text reflowed into
+paragraphs with character names as teal inline buttons. The leading unit label is removed so it is
+not repeated. Progress uses the actual section label and "N of M", never a percentage.
 
-**Timeline scrubber.** Range input over unit indices with parva or book ticks. On change it
-recomputes the slice synchronously. 60fps because it is a filter over an in-memory object.
+**Chapter control.** One compact bar: previous, current section, next, plus a slim range input with
+faint parva ticks. Scrubbing is a pure filter over the compiled universe; no model call.
 
-**Tab 1, relationship web.** React Flow. Nodes appear at `firstAppearanceUnit`, edges appear at
-their `unlockUnit`, latest edge type sets the color (ally green, rival amber, betrayal red,
-family blue, mentor violet). Deceased characters dim. Level of detail cap: 40 nodes, 80 edges,
-ranked by recency and degree, so the graph stays readable at 2,000 units.
+**Companion panel (optional).** Four plain tabs: People, Connections, Mysteries, Ask.
 
-**Tab 2, dossier.** Selected character's bio entries up to n. Future milestones render as
-blurred classified bars with the unlock label. When the scrubber crosses the unlock unit, the bar
-animates open (height, blur and opacity transitions) and becomes text.
+- People: a person picker, plain-word status (Alive, Dead, Missing), known-so-far bio and moments.
+  Unlocked moments quote the source with a section reference; future moments are a soft rose bar
+  with a lock and "Still ahead", never a future unit name.
+- Connections: React Flow map of the present cast. Edge type is encoded by dash pattern and a text
+  legend, not color alone. New nodes and edges fade in at their unlock unit.
+- Mysteries: open and solved threads with plain status words, source quotes, and an Echoes list
+  that jumps back to earlier sections.
+- Ask: a quiet field with Ask and Recap. When the server has no model key it shows a read-only
+  message before any typing. Answers render citations as section links; the server has already
+  stripped references past the checkpoint. Changing the section clears the old answer.
 
-**Tab 3, mystery and callback board.** Open mysteries flip to SOLVED exactly at `resolvedUnit`.
-Callback cards show the verbatim earlier quote with a jump button.
+**Details (secondary view).** Model facts and evaluation numbers live behind one quiet link: exact
+citation metrics, semantic judged metrics, the historical-run notice and the label-audit caveat.
+No aggregate claims on the reading screen.
 
-**Tab 4, ask and recap.** Free-form question or one-click "Previously on". Answer shows citation
-chips `[UNIT 12]` that jump the reader. If the server stripped a citation, the UI shows a small
-"future reference removed" note, which is itself a nice demo moment.
-
-**Proof drawer.** Side-by-side benchmark table: question, BM25 answer, Savant answer, leak and
-recall verdicts, aggregate numbers on top.
+**Responsive.** At 390px there is one reading surface; the companion becomes a full-screen sheet
+with a close button, and the reading position is preserved because the reader never unmounts.
+Touch targets are at least 44px, focus is always visible, and motion respects
+`prefers-reduced-motion`.
 
 ## 9. Benchmark Design
 
@@ -218,18 +222,18 @@ without the CLI.
 1. Dec 10: scaffold, `.txt` ingester, Savant client, cache, schemas, Sherlock fixture (10 units).
 2. Dec 11: Sherlock compile end to end, grounding, auditor, `universe.json` inspected.
 3. Dec 12: Mahabharata compile while Savant is free, benchmark questions, first bench run.
-4. Dec 12 to 13: Cinema UI on Sherlock (fast), then dress rehearsal on Mahabharata.
-5. Dec 14: Q&A, recap, proof drawer, final benchmark.
+4. Dec 12 to 13: Reader UI on Sherlock (fast), then dress rehearsal on Mahabharata.
+5. Dec 14: Q&A, recap, Details view, final benchmark.
 6. Dec 15: README, 90s video on Mahabharata, X post, entry form.
 7. Dec 16 before 1:29 PM IST: buffer and submit.
 
 ## 13. What The Judge Sees In 90 Seconds
 
 1. Open on Mahabharata, early parva. Scrub: the reader and graph change instantly.
-2. A betrayal edge turns red. Dossier shows blurred `[REDACTED]` bars, then unlocks as the
+2. A betrayal edge appears. People shows a locked bar, then unlocks as the
    scrubber crosses the exact unit.
 3. A mystery flips OPEN to SOLVED at the reveal. Callback card jumps back to an earlier quote.
-4. Ask "Who is the real threat so far?" The answer cites only past units. The proof drawer shows
+4. Ask "Who is the real threat so far?" The answer cites only past units. Details shows
    the exact citation comparison: BM25 citing future units and missing the distant connection,
    Savant doing neither in this historical run.
 5. Final card: "One 4M request compiled 2,792 units. Zero units past your checkpoint in the model input."

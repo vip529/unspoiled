@@ -19,7 +19,7 @@ const dataRoot = process.env.UNSPOILED_DATA_DIR
   : join(repoRoot, "data");
 
 const envPath = join(repoRoot, ".env.local");
-if (existsSync(envPath)) process.loadEnvFile(envPath);
+if (!process.env.UNSPOILED_OFFLINE && existsSync(envPath)) process.loadEnvFile(envPath);
 
 const unitsCache = new Map<string, StoredUnit[]>();
 
@@ -86,6 +86,11 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   const corpus = rest[0];
   if (!corpus || !validCorpus(corpus)) {
     sendJson(res, 400, { error: "Invalid corpus" });
+    return;
+  }
+
+  if (rest.length === 2 && rest[1] === "capabilities") {
+    sendJson(res, 200, { ask: Boolean(process.env.SUBQ_API_KEY) });
     return;
   }
 

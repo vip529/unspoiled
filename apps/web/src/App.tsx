@@ -1,43 +1,93 @@
-import { useEffect, useMemo, useState } from "react";
-import { nextUnlockUnit, sliceAtUnit } from "@unspoiled/core/domain";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { sliceAtUnit } from "@unspoiled/core/domain";
 import type { Universe } from "@unspoiled/core/schema";
 import { api, type UnitMeta, type UnitText } from "./api.ts";
 import { ReaderPane } from "./components/ReaderPane.tsx";
-import { Timeline } from "./components/Timeline.tsx";
-import { RelationshipWeb } from "./components/RelationshipWeb.tsx";
-import { Dossier } from "./components/Dossier.tsx";
-import { MysteryBoard } from "./components/MysteryBoard.tsx";
-import { AskPanel } from "./components/AskPanel.tsx";
-import { ProofDrawer } from "./components/ProofDrawer.tsx";
+import { ChapterControl } from "./components/ChapterControl.tsx";
+import { Connections } from "./components/Connections.tsx";
+import { People } from "./components/People.tsx";
+import { Mysteries } from "./components/Mysteries.tsx";
+import { Ask } from "./components/Ask.tsx";
+import { Details } from "./components/Details.tsx";
 
-type Tab = "web" | "dossier" | "mysteries" | "ask";
+type Tab = "people" | "connections" | "mysteries" | "ask";
+type Theme = "day" | "night";
 
 const PARAMS = new URLSearchParams(window.location.search);
 const CORPUS = PARAMS.get("corpus") ?? "sherlock";
 const RAW_TAB = PARAMS.get("tab");
 const INITIAL_TAB: Tab =
-  RAW_TAB === "dossier" || RAW_TAB === "mysteries" || RAW_TAB === "ask" ? RAW_TAB : "web";
+  RAW_TAB === "people" || RAW_TAB === "dossier"
+    ? "people"
+    : RAW_TAB === "connections" || RAW_TAB === "web"
+      ? "connections"
+      : RAW_TAB === "mysteries"
+        ? "mysteries"
+        : RAW_TAB === "ask"
+          ? "ask"
+          : "connections";
 const RAW_UNIT = Number(PARAMS.get("unit"));
 const HAS_UNIT = PARAMS.get("unit") !== null && Number.isFinite(RAW_UNIT);
 const INITIAL_CHAR = PARAMS.get("char");
-const INITIAL_PROOF = PARAMS.get("proof") === "1";
+const INITIAL_DETAILS = PARAMS.get("proof") === "1";
+const INITIAL_PANEL = PARAMS.get("panel") === "1" || RAW_TAB !== null;
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "web", label: "Web" },
-  { id: "dossier", label: "Dossier" },
+  { id: "people", label: "People" },
+  { id: "connections", label: "Connections" },
   { id: "mysteries", label: "Mysteries" },
   { id: "ask", label: "Ask" },
 ];
 
+function initialTheme(): Theme {
+  const stored = window.localStorage.getItem("unspoiled-theme");
+  if (stored === "day" || stored === "night") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+}
+
+function SunIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+    </svg>
+  );
+}
+
+function PanelIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M15 4v16" />
+    </svg>
+  );
+}
+
 export function App() {
   const [universe, setUniverse] = useState<Universe | null>(null);
   const [units, setUnits] = useState<UnitMeta[]>([]);
-  const [currentUnit, setCurrentUnit] = useState(0);
+  const [currentUnit, setCurrentUnit] = useState(HAS_UNIT ? RAW_UNIT : 0);
   const [unitText, setUnitText] = useState<UnitText | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(INITIAL_CHAR);
   const [tab, setTab] = useState<Tab>(INITIAL_TAB);
-  const [proofOpen, setProofOpen] = useState(INITIAL_PROOF);
+  const [companionOpen, setCompanionOpen] = useState(INITIAL_PANEL);
+  const [detailsOpen, setDetailsOpen] = useState(INITIAL_DETAILS);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
   const [error, setError] = useState<string | null>(null);
+  const readerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("unspoiled-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,8 +97,7 @@ export function App() {
         setUniverse(nextUniverse);
         setUnits(nextUnits);
         const max = Math.min(nextUniverse.meta.unitCount, nextUnits.length) - 1;
-        const start = HAS_UNIT ? RAW_UNIT : Math.floor(max * 0.2);
-        setCurrentUnit(Math.max(0, Math.min(start, max)));
+        setCurrentUnit(Math.max(0, Math.min(HAS_UNIT ? RAW_UNIT : 0, max)));
       })
       .catch((caught: unknown) => {
         if (!cancelled) setError(caught instanceof Error ? caught.message : String(caught));
@@ -82,18 +131,6 @@ export function App() {
     () => (universe ? sliceAtUnit(universe, currentUnit) : null),
     [universe, currentUnit],
   );
-  const nextUnlock = useMemo(
-    () => (universe ? nextUnlockUnit(universe, currentUnit) : null),
-    [universe, currentUnit],
-  );
-
-  const unitLabel = (index: number): string => {
-    const label = units[index]?.label ?? `Unit ${index}`;
-    const clean = label.replace(/\s+/g, " ").trim();
-    return clean.length > 44 ? `${clean.slice(0, 44)}...` : clean;
-  };
-
-  const jumpTo = (index: number): void => setCurrentUnit(Math.max(0, Math.min(index, maxUnit)));
 
   const ticks = useMemo(() => {
     const result: { index: number; label: string }[] = [];
@@ -120,108 +157,194 @@ export function App() {
     return result.slice(0, 24);
   }, [units]);
 
+  const sectionLabel = (index: number): string => {
+    const label = units[index]?.label ?? `Section ${index + 1}`;
+    return label.replace(/\s+/g, " ").trim();
+  };
+
+  const shortLabel = (index: number, max = 58): string => {
+    const label = sectionLabel(index);
+    return label.length > max ? `${label.slice(0, max - 1)}…` : label;
+  };
+
+  const jumpTo = (index: number): void => {
+    setCurrentUnit(Math.max(0, Math.min(index, maxUnit)));
+  };
+
+  useEffect(() => {
+    readerRef.current?.scrollTo({ top: 0, behavior: "auto" });
+  }, [currentUnit]);
+
   useEffect(() => {
     if (!universe) return;
     const next = new URLSearchParams(window.location.search);
     next.set("unit", String(currentUnit));
     next.set("tab", tab);
     if (selectedId) next.set("char", selectedId);
+    else next.delete("char");
+    if (companionOpen) next.set("panel", "1");
+    else next.delete("panel");
+    if (detailsOpen) next.set("proof", "1");
+    else next.delete("proof");
     window.history.replaceState(null, "", `${window.location.pathname}?${next.toString()}`);
-  }, [universe, currentUnit, tab, selectedId]);
+  }, [universe, currentUnit, tab, selectedId, companionOpen, detailsOpen]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        if (detailsOpen) {
+          setDetailsOpen(false);
+          return;
+        }
+        if (companionOpen) setCompanionOpen(false);
+        return;
+      }
       if (event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement) return;
+      if (event.target instanceof HTMLSelectElement) return;
       if (event.key === "ArrowRight") setCurrentUnit((value) => Math.min(value + 1, maxUnit));
       if (event.key === "ArrowLeft") setCurrentUnit((value) => Math.max(value - 1, 0));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [maxUnit]);
+  }, [maxUnit, companionOpen, detailsOpen]);
 
-  if (error && !universe) return <div className="boot-error">{error}</div>;
-  if (!universe || !sliced) return <div className="boot">Opening the story...</div>;
+  const openTab = (next: Tab): void => {
+    setTab(next);
+    setCompanionOpen(true);
+  };
+
+  if (error && !universe) {
+    return (
+      <div className="app">
+        <div className="empty-state">{error}</div>
+      </div>
+    );
+  }
+
+  if (!universe || !sliced) {
+    return (
+      <div className="app">
+        <div className="empty-state">Opening the book…</div>
+      </div>
+    );
+  }
 
   return (
-    <div className="app">
+    <div className="app" data-unit={currentUnit} data-theme={theme}>
       <header className="topbar">
         <div className="brand">
-          UNSPOILED<span className="brand-dot" />
+          Unspoiled
+          <span className="brand-mark" aria-hidden="true">
+            ❧
+          </span>
         </div>
-        <div className="corpus-name">{universe.meta.title}</div>
-        <div className="lock-badge">
-          SPOILER LOCK · {currentUnit + 1}/{maxUnit + 1}
+        <div className="topbar-actions">
+          <button
+            className="icon-button"
+            onClick={() => setTheme((value) => (value === "day" ? "night" : "day"))}
+            aria-label={theme === "day" ? "Switch to night view" : "Switch to day view"}
+            aria-pressed={theme === "night"}
+          >
+            {theme === "day" ? <MoonIcon /> : <SunIcon />}
+            <span className="button-text">{theme === "day" ? "Night" : "Day"}</span>
+          </button>
+          <button className="text-button" onClick={() => setDetailsOpen(true)}>
+            Details
+          </button>
+          <button
+            className="icon-button"
+            onClick={() => setCompanionOpen((value) => !value)}
+            aria-label="Companions"
+            aria-expanded={companionOpen}
+            aria-controls="companion"
+          >
+            <PanelIcon />
+            <span className="button-text">Companions</span>
+          </button>
         </div>
-        <button className="ghost-button" onClick={() => setProofOpen(true)}>
-          RAG vs Savant proof
-        </button>
       </header>
 
-      <main className="main">
-        <section className="reader-pane">
+      <main className={companionOpen ? "main companions-open" : "main"}>
+        <div className="reader-scroll" ref={readerRef}>
           <ReaderPane
             unit={unitText}
             characters={sliced.characters}
             onSelect={(id) => {
               setSelectedId(id);
-              setTab("dossier");
+              openTab("people");
             }}
           />
-        </section>
+        </div>
 
-        <aside className="side-pane">
-          <nav className="tabs">
-            {TABS.map((entry) => (
+        {companionOpen && (
+          <aside id="companion" className="companion" aria-label="Companions">
+            <div className="companion-head">
+              <nav className="companion-tabs" role="tablist" aria-label="Companions">
+                {TABS.map((entry) => (
+                  <button
+                    key={entry.id}
+                    role="tab"
+                    aria-selected={tab === entry.id}
+                    className={`companion-tab ${tab === entry.id ? "active" : ""}`}
+                    onClick={() => setTab(entry.id)}
+                  >
+                    {entry.label}
+                  </button>
+                ))}
+              </nav>
               <button
-                key={entry.id}
-                className={`tab ${tab === entry.id ? "active" : ""}`}
-                onClick={() => setTab(entry.id)}
+                className="icon-button companion-close"
+                onClick={() => setCompanionOpen(false)}
+                aria-label="Close companions"
               >
-                {entry.label}
+                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
               </button>
-            ))}
-          </nav>
-          <div className="tab-body">
-            {tab === "web" && (
-              <RelationshipWeb
-                characters={sliced.characters}
-                edges={sliced.edges}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
-              />
-            )}
-            {tab === "dossier" && (
-              <Dossier
-                characters={sliced.characters}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
-                unitLabel={unitLabel}
-              />
-            )}
-            {tab === "mysteries" && (
-              <MysteryBoard
-                mysteries={sliced.mysteries}
-                callbacks={sliced.callbacks}
-                onJump={jumpTo}
-                unitLabel={unitLabel}
-              />
-            )}
-            {tab === "ask" && <AskPanel corpus={CORPUS} currentUnit={currentUnit} onJump={jumpTo} />}
-          </div>
-        </aside>
+            </div>
+            <div className="companion-body">
+              {tab === "people" && (
+                <People
+                  characters={sliced.characters}
+                  selectedId={selectedId}
+                  onSelect={setSelectedId}
+                  sectionLabel={sectionLabel}
+                  onJump={jumpTo}
+                />
+              )}
+              {tab === "connections" && (
+                <Connections
+                  characters={sliced.characters}
+                  edges={sliced.edges}
+                  selectedId={selectedId}
+                  onSelect={setSelectedId}
+                />
+              )}
+              {tab === "mysteries" && (
+                <Mysteries
+                  mysteries={sliced.mysteries}
+                  callbacks={sliced.callbacks}
+                  onJump={jumpTo}
+                  sectionLabel={sectionLabel}
+                />
+              )}
+              {tab === "ask" && (
+                <Ask corpus={CORPUS} currentUnit={currentUnit} sectionLabel={sectionLabel} onJump={jumpTo} />
+              )}
+            </div>
+          </aside>
+        )}
       </main>
 
-      <Timeline
+      <ChapterControl
         current={currentUnit}
         max={maxUnit}
         onChange={jumpTo}
-        label={unitLabel(currentUnit)}
-        nextUnlock={nextUnlock}
-        nextUnlockLabel={nextUnlock !== null ? unitLabel(nextUnlock) : null}
+        label={shortLabel(currentUnit)}
         ticks={ticks}
       />
 
-      {proofOpen && <ProofDrawer corpus={CORPUS} onClose={() => setProofOpen(false)} />}
+      {detailsOpen && <Details corpus={CORPUS} onClose={() => setDetailsOpen(false)} />}
     </div>
   );
 }
