@@ -33,14 +33,14 @@ Then jump to unit 413 with the same question. The answer changes.
 Narration: "Same model, same question. The only difference is where the book is cut."
 
 **5. RAG vs Savant proof, 50-70s.** `?corpus=mahabharata&unit=900&proof=1`
-Show the scorecards: BM25 RAG cites future units in 70% of answers and finds the gold callback
-20% of the time. Savant cites future units 0% of the time and finds the gold callback 90% of the
-time.
+Show the exact citation metrics from the historical Dec 10 run: BM25 RAG cited future units in
+70% of answers and the gold callback in 20%; Savant cited future units in 0% and the gold
+callback in 90%. The drawer keeps these separate from the judged semantic metrics.
 Narration: "BM25 searches the whole book, so it can quote a chapter you have not reached.
-Savant only ever sees the pages you have."
+Savant only receives the checkpoint slice."
 
 **6. Close, 70-90s.** Scrub to unit 1200, full graph.
-Narration: "One 4M request compiled 2,792 units. Zero tokens past your progress at runtime."
+Narration: "One 4M request compiled 2,792 units. Zero units past your checkpoint in the input."
 
 ## Recording
 
