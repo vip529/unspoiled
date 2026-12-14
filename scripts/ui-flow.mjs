@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 
-const BASE = "http://localhost:5173";
+const BASE = process.env.DEMO_URL ?? "http://localhost:5173";
 const OUT = "artifacts/design";
 await mkdir(OUT, { recursive: true });
 
@@ -37,7 +37,10 @@ async function desktop() {
 
   await page.locator(".hl").first().click();
   await page.waitForSelector(".person-detail");
-  check("desktop: clicking a name opens that person", (await page.locator(".person-name").count()) === 1);
+  check(
+    "desktop: clicking a name opens that person",
+    (await page.locator(".person-name").count()) === 1,
+  );
 
   await page.goto(`${BASE}/?corpus=sherlock&unit=7&tab=mysteries`);
   await page.waitForSelector(".mystery-item");
@@ -55,6 +58,11 @@ async function desktop() {
   await page.waitForSelector(".react-flow");
   check("desktop: connections map renders", (await page.locator(".react-flow__node").count()) > 0);
 
+  const person = await page.locator(".react-flow__node").first().boundingBox();
+  check(
+    "desktop: first connection is on screen",
+    person && person.y >= 0 && person.y + person.height <= 900,
+  );
   await page.getByRole("button", { name: "Switch to night view" }).click();
   await page.waitForTimeout(400);
   check(
@@ -110,16 +118,19 @@ async function mobile() {
   await page.getByRole("button", { name: "Close companions", exact: true }).click();
   await page.waitForTimeout(400);
   check("mobile: sheet closes", (await page.locator(".companion").count()) === 0);
-  check(
-    "mobile: position kept after closing",
-    (await page.getAttribute(".app", "data-unit")) === "2",
-  );
+  check("mobile: position kept after closing", (await page.getAttribute(".app", "data-unit")) === "2");
   check("mobile: passage unchanged", (await page.locator(".reader").innerText()) === textBefore);
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth <= window.innerWidth + 1,
   );
   check("mobile: no horizontal overflow", overflow);
+  await page.reload();
+  await page.waitForSelector(".reader-text");
+  check(
+    "mobile: closed companion stays closed on reload",
+    (await page.locator(".companion").count()) === 0,
+  );
   await page.screenshot({ path: `${OUT}/after-390.png` });
   check("mobile: no page errors", errors.length === 0, errors.join(" | "));
   await page.close();

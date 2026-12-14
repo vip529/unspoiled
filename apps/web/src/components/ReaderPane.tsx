@@ -1,3 +1,4 @@
+import { Vignette } from "./Vignette.tsx";
 import type { CharacterView } from "@unspoiled/core/domain";
 import type { UnitText } from "../api.ts";
 
@@ -6,10 +7,12 @@ function escapeRegExp(value: string): string {
 }
 
 export function ReaderPane({
+  london,
   unit,
   characters,
   onSelect,
 }: {
+  london: boolean;
   unit: UnitText | null;
   characters: CharacterView[];
   onSelect: (id: string) => void;
@@ -21,7 +24,12 @@ export function ReaderPane({
     : unit.text;
   const paragraphs = body
     .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").replace(/\s{2,}/g, " ").trim())
+    .map((paragraph) =>
+      paragraph
+        .replace(/\s*\n\s*/g, " ")
+        .replace(/\s{2,}/g, " ")
+        .trim(),
+    )
     .filter((paragraph) => paragraph.length > 0);
 
   const names = characters
@@ -65,13 +73,9 @@ export function ReaderPane({
 
   return (
     <article className="reader" data-unit={unit.index}>
+      <Vignette london={london} />
       <div className="reader-kicker">Section {unit.index + 1}</div>
-      <h1>{unit.label}</h1>
-      <div className="reader-ornament" aria-hidden="true">
-        <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" strokeWidth="1.1">
-          <path d="M1 7c4-6 8-6 12 0 4-6 8-6 12 0-4 6-8 6-12 0-4 6-8 6-12 0Z" />
-        </svg>
-      </div>
+      <h1>{unit.label.replace(/^CHAPTER ([IVXLCDM]+)\. \((\d+)\)$/, "Chapter $1 · $2")}</h1>
       <div className="reader-text">
         {paragraphs.map((paragraph, index) => (
           <p key={index}>{renderLine(paragraph, index)}</p>
