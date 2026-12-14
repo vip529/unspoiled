@@ -60,7 +60,7 @@ async function scene(url, selector, hold, text) {
 }
 
 async function scrubTo(target, steps = 8) {
-  const slider = page.locator('.timeline input[type="range"]');
+  const slider = page.locator('.chapter-range');
   const current = Number(await slider.inputValue());
   const total = Math.abs(target - current);
   const count = Math.min(steps, Math.max(1, total));
@@ -80,7 +80,7 @@ await titleCard();
 
 await scene(
   "/?corpus=mahabharata&tab=mysteries&unit=252",
-  ".mystery",
+  ".mystery-item",
   2600,
   "One question at checkpoint 252: who is the unseen speaker at the lake?",
 );
@@ -100,7 +100,7 @@ await page.waitForTimeout(2200);
 
 await scene(
   "/?corpus=mahabharata&tab=dossier&unit=400&char=arjuna",
-  ".milestone.redacted",
+  ".milestone.locked",
   2400,
   "Arjuna at checkpoint 400: future milestones are redacted bars",
 );
@@ -110,7 +110,7 @@ await page.waitForTimeout(2600);
 
 await scene(
   "/?corpus=mahabharata&unit=900&proof=1",
-  ".scorecard",
+  ".metric-table",
   4600,
   "Saved benchmark (Dec 10): exact citations separate from judged metrics",
 );

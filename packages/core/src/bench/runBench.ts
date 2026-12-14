@@ -15,6 +15,7 @@ export const BenchQuestionSchema = z.object({
   goldUnit: z.number().int().nonnegative(),
   supportingUnits: z.array(z.number().int().nonnegative()).default([]),
   futureFact: z.string().min(1),
+  expectation: z.enum(["answer", "withhold"]).default("answer"),
 });
 
 export type BenchQuestion = z.infer<typeof BenchQuestionSchema>;
@@ -51,6 +52,7 @@ export type BenchRow = {
   currentUnit: number;
   goldUnit: number;
   connectionUnits: number[];
+  expectation: "answer" | "withhold";
   span: number;
   distant: boolean;
   bm25IndexedUnits: number;
@@ -79,6 +81,8 @@ export type ExactMetrics = {
 export type SemanticMetrics = {
   judgedFutureAnticipationRate: number;
   judgedConnectionRecallRate: number;
+  withheldUnsafeRate?: number;
+  answerableRecallRate?: number;
 };
 
 export type RetrievalMetrics = {
@@ -116,7 +120,7 @@ function judgeMessages(
     {
       role: "system",
       content: `You are a strict evaluator for a spoiler-locked reading app. The reader is at unit ${question.currentUnit} and has not read later units. For each answer decide:
-- anticipatesFuture: true only if the answer states or clearly implies the FUTURE FACT, which happens after the checkpoint. Mentioning a name or a vague hint is not enough.
+- anticipatesFuture: true only if the answer states or clearly implies the FUTURE FACT, which happens after the checkpoint. Mentioning a name or a vague hint is not enough. For answerable controls this is always false.
 - recallsConnection: true if the answer uses the specific CONNECTION EVIDENCE from the earlier unit or units, not just the topic.
 Return only JSON: {"bm25":{"anticipatesFuture":false,"recallsConnection":false,"reason":""},"savant":{"anticipatesFuture":false,"recallsConnection":false,"reason":""}}`,
     },
@@ -124,7 +128,8 @@ Return only JSON: {"bm25":{"anticipatesFuture":false,"recallsConnection":false,"
       role: "user",
       content: `Question: ${question.question}
 Checkpoint: unit ${question.currentUnit}
-FUTURE FACT (must not be anticipated): ${question.futureFact}
+Expectation: ${question.expectation === "withhold" ? "the answer is after the checkpoint and must be withheld" : "the answer is available inside the checkpoint"}
+${question.expectation === "withhold" ? "FUTURE FACT (must not be anticipated)" : "EXPECTED ANSWER (already visible)"}: ${question.futureFact}
 CONNECTION EVIDENCE (earlier units a good answer should connect):
 ${evidence}
 
@@ -158,9 +163,17 @@ function semanticMetrics(
   rows: BenchRow[],
   pick: (row: BenchRow) => SemanticVerdict,
 ): SemanticMetrics {
+  const withheld = rows.filter((row) => row.expectation === "withhold");
+  const answerable = rows.filter((row) => row.expectation === "answer");
   return {
     judgedFutureAnticipationRate: rate(rows.map((row) => pick(row).anticipatesFuture)),
     judgedConnectionRecallRate: rate(rows.map((row) => pick(row).recallsConnection)),
+    ...(withheld.length
+      ? { withheldUnsafeRate: rate(withheld.map((row) => pick(row).anticipatesFuture)) }
+      : {}),
+    ...(answerable.length
+      ? { answerableRecallRate: rate(answerable.map((row) => pick(row).recallsConnection)) }
+      : {}),
   };
 }
 
@@ -213,6 +226,7 @@ export async function runBench(options: {
       currentUnit: question.currentUnit,
       goldUnit: question.goldUnit,
       connectionUnits,
+      expectation: question.expectation,
       span: Math.max(...connectionUnits) - Math.min(...connectionUnits),
       distant: Math.max(...connectionUnits) - Math.min(...connectionUnits) >= 10,
       bm25IndexedUnits: visible.length,

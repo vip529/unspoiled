@@ -21,7 +21,24 @@ Open the local URL printed in the terminal. Move to section 4 and open **Compani
 
 Savant reads the whole story in order and marks when each character detail, relationship or clue first becomes known. Unspoiled checks quotes against the source and reveals entries as you read.
 
-Live questions and recaps use only the text through your current section. Unspoiled withholds answers when a quote fails to match its cited passage. The model can still infer a twist or mark a detail too early. See the [audit](AUDIT.md) for limitations.
+Live questions and recaps use only the text through your current section. Each answer must quote its cited passage verbatim, and a second Savant check asks whether the claim follows from that quote. Unsupported claims are withheld, and a partly supported answer keeps only the verified parts with a short note. The model can still infer a twist or mark a detail too early. See the [audit](AUDIT.md) for limitations.
+
+## Errors you may see
+
+Payment, access, rate limit, timeout and outage failures each produce one short message: add credit, check the key, wait and retry, or retry later. A 429 is always treated as a rate limit, never as a zero balance. Completed calls are cached, so a rerun resumes instead of paying twice.
+
+## Evaluation
+
+Details in the app separates exact citation counts from judged semantic labels. The historical 10-question run reported 90% target citation and 0% future citations for Savant, versus 20% and 70% for BM25. Those labels were later audited: 8 of 10 were already disclosed before their checkpoint ([AUDIT.md](AUDIT.md)), so the run is historical, not a boundary proof.
+
+A rebuilt set uses only first-disclosure-checked questions ([docs/bench-valid.md](docs/bench-valid.md)). On 4 questions (2 withheld, 2 answerable), both arms at the same checkpoint:
+
+| Arm | Future citation | Target cited | Withheld unsafe | Answerable recall |
+|---|---|---|---|---|
+| Savant, full context | 0% | 50% | 50% | 100% |
+| Savant, BM25 retrieval | 0% | 0% | 50% | 0% |
+
+These are the Dec 14 run on this branch. The set is small, one withheld answer anticipated the future, and the opening summary still limits what counts as a clean spoiler test. The original 10 questions are kept separately and unchanged.
 
 [Read your own book and enable live questions](docs/usage.md)
 

@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import {
   PROMPT_VERSION,
   SavantClient,
+  describeSavantFailure,
   readerAnswer,
   qaMessages,
   recapMessages,
@@ -171,7 +172,33 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     }
     const messages =
       rest[1] === "ask" ? qaMessages(sliced, current, question) : recapMessages(sliced, current);
-    const result = await readerAnswer(client, messages, sliced, unitIndex);
+    let result: Awaited<ReturnType<typeof readerAnswer>>;
+    try {
+      result = await readerAnswer(client, messages, sliced, unitIndex);
+    } catch (error) {
+      const failure = describeSavantFailure(error);
+      const status =
+        failure.kind === "billing"
+          ? 402
+          : failure.kind === "access"
+            ? 401
+            : failure.kind === "rate-limit"
+              ? 429
+              : failure.kind === "timeout"
+                ? 504
+                : failure.kind === "unavailable"
+                  ? 503
+                  : failure.kind === "invalid-request"
+                    ? 400
+                    : 500;
+      sendJson(res, status, {
+        error: failure.message,
+        kind: failure.kind,
+        title: failure.title,
+        retryable: failure.retryable,
+      });
+      return;
+    }
     sendJson(res, 200, {
       answer: result.text,
       cached: result.cached,

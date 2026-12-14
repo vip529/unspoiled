@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type AskResponse } from "../api.ts";
 
 function renderAnswer(
@@ -41,6 +41,7 @@ export function Ask({
   const [response, setResponse] = useState<AskResponse | null>(null);
   const [loading, setLoading] = useState<"ask" | "recap" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const requestRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -58,21 +59,27 @@ export function Ask({
   }, [corpus]);
 
   useEffect(() => {
+    requestRef.current += 1;
     setResponse(null);
     setError(null);
+    setLoading(null);
   }, [currentUnit, corpus]);
 
   const run = async (mode: "ask" | "recap") => {
+    const requestId = requestRef.current + 1;
+    requestRef.current = requestId;
     setLoading(mode);
     setError(null);
     try {
       const result =
         mode === "ask" ? await api.ask(corpus, currentUnit, question) : await api.recap(corpus, currentUnit);
-      setResponse(result);
+      if (requestId === requestRef.current) setResponse(result);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught));
+      if (requestId === requestRef.current) {
+        setError(caught instanceof Error ? caught.message : String(caught));
+      }
     } finally {
-      setLoading(null);
+      if (requestId === requestRef.current) setLoading(null);
     }
   };
 

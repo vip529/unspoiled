@@ -1,11 +1,14 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   BenchQuestionFileSchema,
   UniverseSchema,
   applyLeakFixes,
   auditDeterministic,
   auditWithSavant,
+  correctUnlockMetadata,
+  describeSavantFailure,
   enrichUniverse,
+  formatSavantFailure,
   ingestCorpus,
   loadManifest,
   loadUnits,
@@ -169,6 +172,28 @@ async function main(): Promise<void> {
     return;
   }
 
+
+  if (command === "audit-meta") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const universePath = str(flags.universe) ?? `${dataDir}/universe.json`;
+    const universe = UniverseSchema.parse(JSON.parse(await readFile(universePath, "utf8")));
+    const units = await loadUnits(dataDir);
+    const { universe: corrected, report } = correctUnlockMetadata(universe, units);
+    const outDir = `.unspoiled/audits/${corpusId}`;
+    await mkdir(outDir, { recursive: true });
+    await writeFile(`${outDir}/metadata-audit.json`, JSON.stringify(report, null, 2), "utf8");
+    await writeFile(`${outDir}/universe.audited.json`, JSON.stringify(corrected, null, 2), "utf8");
+    console.log(
+      `metadata audit: ${report.corrected.length} corrected, ${report.review.length} for review -> ${outDir}`,
+    );
+    if (flags.write) {
+      await writeFile(universePath, JSON.stringify(corrected, null, 2), "utf8");
+      console.log(`wrote corrected universe -> ${universePath}`);
+    }
+    return;
+  }
+
   if (command === "audit") {
     const corpusId = str(flags.corpus) ?? "sherlock";
     const dataDir = str(flags.data) ?? `data/${corpusId}`;
@@ -201,6 +226,7 @@ Usage:
   unspoiled compile --corpus <id> [--data data/<id>] [--max-units N] [--out <file>]
   unspoiled enrich  --corpus <id> [--universe <file>] [--out <file>]
   unspoiled audit   --corpus <id> [--llm] [--universe <file>] [--out <file>]
+  unspoiled audit-meta --corpus <id> [--universe <file>] [--write]
   unspoiled ask     --corpus <id> --unit N --question "..." [--data data/<id>]
   unspoiled recap   --corpus <id> --unit N [--data data/<id>]
   unspoiled bench   --corpus <id> [--questions <file>] [--limit N] [--out <file>]
@@ -208,6 +234,7 @@ Usage:
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
+  const failure = describeSavantFailure(error);
+  console.error(formatSavantFailure(failure));
+  process.exit(failure.kind === "billing" ? 2 : 1);
 });

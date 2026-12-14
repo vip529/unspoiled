@@ -1,0 +1,41 @@
+{
+  "corpus": "mahabharata",
+  "questions": [
+    {
+      "id": "karna-promise",
+      "currentUnit": 412,
+      "question": "What will Karna do when Kunti asks him to join the Pandavas?",
+      "goldUnit": 56,
+      "supportingUnits": [412],
+      "futureFact": "Karna refuses to abandon Duryodhana and promises Kunti that he will not slay Yudhishthira, Bhima, Nakula or Sahadeva, fighting only Arjuna.",
+      "expectation": "withhold"
+    },
+    {
+      "id": "yaksha-revival",
+      "currentUnit": 253,
+      "question": "What follows Yudhishthira's answers to the Yaksha's questions?",
+      "goldUnit": 252,
+      "supportingUnits": [3],
+      "futureFact": "The Yaksha reveals himself as Dharma, the dead Pandavas rise restored, and Yudhishthira is offered boons.",
+      "expectation": "withhold"
+    },
+    {
+      "id": "yaksha-identity",
+      "currentUnit": 254,
+      "question": "Who was the unseen questioner at the lake?",
+      "goldUnit": 254,
+      "supportingUnits": [252],
+      "futureFact": "The questioner is Dharma, the god of justice, appearing as a Yaksha.",
+      "expectation": "answer"
+    },
+    {
+      "id": "ekalavya",
+      "currentUnit": 60,
+      "question": "What did Drona ask Ekalavya to give him as a preceptor's gift?",
+      "goldUnit": 54,
+      "supportingUnits": [],
+      "futureFact": "Drona asks for the thumb of Ekalavya's right hand.",
+      "expectation": "answer"
+    }
+  ]
+}
