@@ -13,6 +13,7 @@ export type MetadataFinding = {
     | "unknown-faction-member";
   detail: string;
   severity: "corrected" | "review";
+  resolution?: string;
 };
 
 export type MetadataAuditReport = {
@@ -64,6 +65,13 @@ export function correctUnlockMetadata(
       });
       character.firstAppearanceUnit = mention;
     }
+    character.aliasesAtUnit = character.aliases.map((alias) => ({
+      alias,
+      unlockUnit: Math.max(
+        character.firstAppearanceUnit,
+        firstMention(units, [alias]) ?? character.firstAppearanceUnit,
+      ),
+    }));
     for (const alias of character.aliases) {
       const aliasMention = firstMention(units, [alias]);
       if (aliasMention !== undefined && aliasMention > character.firstAppearanceUnit) {
@@ -72,6 +80,7 @@ export function correctUnlockMetadata(
           code: "alias-after-appearance",
           detail: `"${alias}" first appears at ${aliasMention}, after ${character.firstAppearanceUnit}`,
           severity: "review",
+          resolution: "gated: the reader shows this alias only from its first mention (aliasesAtUnit)",
         });
       }
     }

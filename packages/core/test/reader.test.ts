@@ -107,3 +107,15 @@ it("keeps anti-injection and abstention rules in the reader prompt", () => {
   expect(system).toMatch(/do not confirm or deny guesses about later events/i);
   expect(system).toMatch(/prior knowledge/i);
 });
+
+it("fails closed when the support verifier is unavailable", async () => {
+  const client = {
+    chat: async () => ({ cached: false, text: JSON.stringify({ facts: [fact] }) }),
+    json: async () => {
+      throw new Error("verifier down");
+    },
+  };
+  const result = await readerAnswer(client, [], [source], 3);
+  expect(result.status).toBe("support-unavailable");
+  expect(result.text).not.toContain("Watson");
+});

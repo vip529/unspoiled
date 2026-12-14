@@ -125,3 +125,17 @@ describe("sliceAtUnit", () => {
     expect(nextUnlockUnit(universe, 19)).toBeNull();
   });
 });
+
+describe("alias unlocks", () => {
+  it("hides an alias until its first mention", () => {
+    const withAliases = JSON.parse(JSON.stringify(universe)) as Universe;
+    const holmes = withAliases.characters[0];
+    if (!holmes) throw new Error("missing holmes");
+    holmes.aliasesAtUnit = [
+      { alias: "The detective", unlockUnit: 0 },
+      { alias: "Sigerson", unlockUnit: 9 },
+    ];
+    expect(sliceAtUnit(withAliases, 5).characters[0]?.aliases).toEqual(["The detective"]);
+    expect(sliceAtUnit(withAliases, 9).characters[0]?.aliases).toEqual(["The detective", "Sigerson"]);
+  });
+});

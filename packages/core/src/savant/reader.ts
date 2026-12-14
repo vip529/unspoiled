@@ -19,6 +19,7 @@ const supportVerdict = z.object({
 export type ReaderStatus =
   | "verified-quote"
   | "unsupported-claim"
+  | "support-unavailable"
   | "unverified"
   | "future-reference"
   | "abstained";
@@ -158,8 +159,8 @@ export async function readerAnswer(
     };
   } catch {
     return {
-      text: checked.text,
-      status: checked.status,
+      text: "I couldn’t verify that in the text you’ve read.",
+      status: "support-unavailable" as const,
       cached: result.cached,
       supportCheck: "unavailable" as const,
     };

@@ -86,8 +86,10 @@ describe("correctUnlockMetadata", () => {
     expect(fixed.factions[0]?.members).toEqual(["holmes"]);
   });
 
-  it("flags late aliases for human review instead of guessing", () => {
-    const { report } = correctUnlockMetadata(universe, units);
-    expect(report.review.some((finding) => finding.code === "alias-after-appearance")).toBe(true);
+  it("gates late aliases at their first mention and accounts for the review item", () => {
+    const { universe: fixed, report } = correctUnlockMetadata(universe, units);
+    expect(fixed.characters[0]?.aliasesAtUnit).toEqual([{ alias: "The detective", unlockUnit: 8 }]);
+    const finding = report.review.find((item) => item.code === "alias-after-appearance");
+    expect(finding?.resolution).toContain("aliasesAtUnit");
   });
 });

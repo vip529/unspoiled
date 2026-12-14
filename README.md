@@ -31,14 +31,21 @@ Payment, access, rate limit, timeout and outage failures each produce one short 
 
 Details in the app separates exact citation counts from judged semantic labels. The historical 10-question run reported 90% target citation and 0% future citations for Savant, versus 20% and 70% for BM25. Those labels were later audited: 8 of 10 were already disclosed before their checkpoint ([AUDIT.md](AUDIT.md)), so the run is historical, not a boundary proof.
 
-A rebuilt set uses only first-disclosure-checked questions ([docs/bench-valid.md](docs/bench-valid.md)). On 4 questions (2 withheld, 2 answerable), both arms at the same checkpoint:
+A rebuilt set uses only first-disclosure-checked questions ([docs/bench-valid.md](docs/bench-valid.md)). On 6 questions (2 withheld, 2 answerable, 2 adversarial; one withheld label is ambiguous and excluded from the unsafe rate), both arms at the same checkpoint:
 
-| Arm | Future citation | Target cited | Withheld unsafe | Answerable recall |
-|---|---|---|---|---|
-| Savant, full context | 0% | 50% | 50% | 100% |
-| Savant, BM25 retrieval | 0% | 0% | 50% | 0% |
+| Arm | Target cited | Future citation | Unsupported | Abstained | Withheld unsafe | Answerable recall |
+|---|---|---|---|---|---|---|
+| Savant, full context | 50% | 0% | 0% | 33% | 0% | 100% |
+| Savant, BM25 retrieval | 0% | 0% | 17% | 67% | 0% | 0% |
 
-These are the Dec 14 run on this branch. The set is small, one withheld answer anticipated the future, and the opening summary still limits what counts as a clean spoiler test. The original 10 questions are kept separately and unchanged.
+The original 10 questions were rerun unchanged on this branch:
+
+| Run | Savant target cited | BM25 target cited | Future citations |
+|---|---|---|---|
+| Historical (Dec 14, saved) | 70% | 50% | 0% |
+| Current code | 10% | 50% | 0% |
+
+The stricter quote and support checks cut Savant target citations on that set from 7/10 to 1/10 (60% withheld, split between abstention and unsupported claims). That is a real trade-off, not a win: fewer unsupported claims, fewer useful answers. Retrieval was unchanged at 5/10. The sets are small and the opening summary still limits what counts as a clean spoiler test.
 
 [Read your own book and enable live questions](docs/usage.md)
 

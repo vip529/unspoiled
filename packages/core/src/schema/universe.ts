@@ -45,10 +45,16 @@ export const StatusEntrySchema = z.object({
   status: z.enum(["alive", "dead", "missing"]),
 });
 
+export const AliasUnlockSchema = z.object({
+  alias: z.string().min(1),
+  unlockUnit: z.number().int().nonnegative(),
+});
+
 export const CharacterSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   aliases: z.array(z.string()).default([]),
+  aliasesAtUnit: z.array(AliasUnlockSchema).optional(),
   firstAppearanceUnit: z.number().int().nonnegative(),
   bioAtUnit: z.array(BioEntrySchema),
   statusAtUnit: z.array(StatusEntrySchema),

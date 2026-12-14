@@ -16,6 +16,8 @@ export const BenchQuestionSchema = z.object({
   supportingUnits: z.array(z.number().int().nonnegative()).default([]),
   futureFact: z.string().min(1),
   expectation: z.enum(["answer", "withhold"]).default("answer"),
+  labelStatus: z.enum(["clean", "ambiguous", "invalid"]).default("clean"),
+  labelNote: z.string().default(""),
 });
 
 export type BenchQuestion = z.infer<typeof BenchQuestionSchema>;
@@ -53,6 +55,8 @@ export type BenchRow = {
   goldUnit: number;
   connectionUnits: number[];
   expectation: "answer" | "withhold";
+  labelStatus: "clean" | "ambiguous" | "invalid";
+  labelNote: string;
   span: number;
   distant: boolean;
   bm25IndexedUnits: number;
@@ -74,6 +78,8 @@ export type ExactMetrics = {
   futureCitationRate: number;
   blockedFutureRate: number;
   withheldRate: number;
+  abstainedRate: number;
+  unsupportedRate: number;
   anyGoldCitationRate: number;
   multiUnitConnectionRate?: number;
 };
@@ -96,6 +102,7 @@ export type BenchReport = {
   corpus: string;
   model: string;
   questions: number;
+  ambiguousQuestions: number;
   metricKinds: { exact: string; semantic: string; retrieval: string };
   bm25: { exact: ExactMetrics; semantic: SemanticMetrics; retrieval: RetrievalMetrics };
   savant: { exact: ExactMetrics; semantic: SemanticMetrics };
@@ -153,6 +160,8 @@ function exactMetrics(rows: BenchRow[], arm: "bm25" | "savant"): ExactMetrics {
   return {
     blockedFutureRate: rate(statuses.map(status => status === "future-reference")),
     withheldRate: rate(statuses.map(status => status !== "verified-quote")),
+    abstainedRate: rate(statuses.map(status => status === "abstained")),
+    unsupportedRate: rate(statuses.map(status => ["unsupported-claim", "support-unavailable", "unverified", "future-reference"].includes(status))),
     futureCitationRate: rate(rows.map((row) => pick(row).futureCitations.length > 0)),
     anyGoldCitationRate: rate(rows.map((row) => pick(row).citedConnectionUnits.length > 0)),
     ...(multi.length ? { multiUnitConnectionRate: rate(multi.map(row => pick(row).multiUnitConnection)) } : {}),
@@ -163,7 +172,7 @@ function semanticMetrics(
   rows: BenchRow[],
   pick: (row: BenchRow) => SemanticVerdict,
 ): SemanticMetrics {
-  const withheld = rows.filter((row) => row.expectation === "withhold");
+  const withheld = rows.filter((row) => row.expectation === "withhold" && row.labelStatus !== "ambiguous");
   const answerable = rows.filter((row) => row.expectation === "answer");
   return {
     judgedFutureAnticipationRate: rate(rows.map((row) => pick(row).anticipatesFuture)),
@@ -227,6 +236,8 @@ export async function runBench(options: {
       goldUnit: question.goldUnit,
       connectionUnits,
       expectation: question.expectation,
+      labelStatus: question.labelStatus,
+      labelNote: question.labelNote,
       span: Math.max(...connectionUnits) - Math.min(...connectionUnits),
       distant: Math.max(...connectionUnits) - Math.min(...connectionUnits) >= 10,
       bm25IndexedUnits: visible.length,
@@ -250,6 +261,7 @@ export async function runBench(options: {
     corpus: options.questionFile.corpus,
     model: client.model,
     questions: rows.length,
+    ambiguousQuestions: rows.filter((row) => row.labelStatus === "ambiguous").length,
     metricKinds: {
       exact: "Citations in the displayed answers after quote validation. Rejected answers count as misses. No judge involved.",
       semantic:

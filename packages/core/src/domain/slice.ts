@@ -65,7 +65,12 @@ export function sliceAtUnit(universe: Universe, unitIndex: number): SlicedUniver
     .map((character) => ({
       id: character.id,
       name: character.name,
-      aliases: character.aliases,
+      aliases:
+        (character.aliasesAtUnit?.length ?? 0) > 0
+          ? (character.aliasesAtUnit ?? [])
+              .filter((entry) => entry.unlockUnit <= n)
+              .map((entry) => entry.alias)
+          : character.aliases,
       firstAppearanceUnit: character.firstAppearanceUnit,
       present: true,
       status: latestStatus(character.statusAtUnit, n),

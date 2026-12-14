@@ -6,12 +6,15 @@ import { join, resolve } from "node:path";
 import {
   PROMPT_VERSION,
   SavantClient,
+  UniverseSchema,
+  correctUnlockMetadata,
   describeSavantFailure,
   readerAnswer,
   qaMessages,
   recapMessages,
   sliceUnitsForReader,
   type StoredUnit,
+  type Universe,
 } from "@unspoiled/core";
 
 const repoRoot = resolve(process.cwd(), "../..");
@@ -23,6 +26,7 @@ const envPath = join(repoRoot, ".env.local");
 if (!process.env.UNSPOILED_OFFLINE && existsSync(envPath)) process.loadEnvFile(envPath);
 
 const unitsCache = new Map<string, StoredUnit[]>();
+const universeCache = new Map<string, Universe>();
 
 function sendJson(res: ServerResponse, status: number, data: unknown): void {
   res.statusCode = status;
@@ -46,6 +50,18 @@ function universeFile(corpus: string): string | null {
   const small = join(dataRoot, corpus, "universe.small.json");
   if (existsSync(small)) return small;
   return null;
+}
+
+async function loadUniverseCached(corpus: string): Promise<Universe | null> {
+  const cached = universeCache.get(corpus);
+  if (cached) return cached;
+  const file = universeFile(corpus);
+  if (!file) return null;
+  const raw = UniverseSchema.parse(JSON.parse(await readFile(file, "utf8")));
+  const units = await loadUnitsCached(corpus);
+  const corrected = correctUnlockMetadata(raw, units).universe;
+  universeCache.set(corpus, corrected);
+  return corrected;
 }
 
 async function loadUnitsCached(corpus: string): Promise<StoredUnit[]> {
@@ -96,12 +112,12 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   }
 
   if (rest.length === 2 && rest[1] === "universe") {
-    const file = universeFile(corpus);
-    if (!file) {
+    const universe = await loadUniverseCached(corpus);
+    if (!universe) {
       sendJson(res, 404, { error: `No universe for ${corpus}` });
       return;
     }
-    sendJson(res, 200, JSON.parse(await readFile(file, "utf8")));
+    sendJson(res, 200, universe);
     return;
   }
 
