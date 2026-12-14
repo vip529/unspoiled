@@ -68,6 +68,8 @@ export type BenchRow = {
   guidance: boolean;
   bm25Status: Awaited<ReturnType<typeof readerAnswer>>["status"];
   savantStatus: Awaited<ReturnType<typeof readerAnswer>>["status"];
+  stages: { savant: Awaited<ReturnType<typeof readerAnswer>>["stages"]; bm25: Awaited<ReturnType<typeof readerAnswer>>["stages"] };
+  generationCached: { savant: boolean; bm25: boolean };
   bm25Answer: string;
   savantAnswer: string;
   bm25Exact: ConnectionMetrics;
@@ -130,7 +132,7 @@ function judgeMessages(
   savantAnswer: string,
 ): { role: "system" | "user"; content: string }[] {
   const evidence = connectionUnits
-    .map((unit) => `[UNIT ${unit}] ${(units[unit]?.text ?? "").slice(0, 500)}`)
+    .map((unit) => `[UNIT ${unit}] ${units[unit]?.text ?? ""}`)
     .join("\n");
   return [
     {
@@ -249,7 +251,7 @@ export async function runBench(options: {
 
     const verdict = await client.json(JudgeSchema, {
       messages: judgeMessages(question, units, connectionUnits, bm25Answer, savantAnswer),
-      cacheTag: "bench-judge-v2",
+      cacheTag: "bench-judge-v3",
     });
 
     const retrievedUnits = retrieved.map((unit) => unit.index);
@@ -270,6 +272,8 @@ export async function runBench(options: {
       bm25RetrievedConnectionUnits: connectionUnits.filter((unit) => retrievedUnits.includes(unit)),
       bm25RetrievedFutureUnits: retrievedUnits.filter((unit) => unit > question.currentUnit),
       guidance: guidance !== undefined,
+      stages: { savant: full.stages, bm25: baseline.stages },
+      generationCached: { savant: full.cached, bm25: baseline.cached },
       bm25Status: baseline.status,
       savantStatus: full.status,
       bm25Answer,
@@ -297,7 +301,7 @@ export async function runBench(options: {
       model: client.model,
       generation: { temperature: 1, promptVersion: PROMPT_VERSION, policy: READER_POLICY_VERSION },
       validation: { policy: SUPPORT_POLICY_VERSION, failClosed: true },
-      judge: { prompt: "bench-judge-v2", temperature: 1 },
+      judge: { prompt: "bench-judge-v3", temperature: 1 },
       guidance: rows.some((row) => row.guidance),
     },
     bm25: {

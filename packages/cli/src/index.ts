@@ -70,11 +70,12 @@ function makeClient(): SavantClient {
   });
 }
 
-async function guidanceAt(dataDir: string, checkpoint: number): Promise<string | undefined> {
+async function loadGuidance(dataDir: string, units: Awaited<ReturnType<typeof loadUnits>>) {
   const path = `${dataDir}/universe.json`;
   if (!existsSync(path)) return undefined;
-  const universe = UniverseSchema.parse(JSON.parse(await readFile(path, "utf8")));
-  return formatGuidance(buildReaderGuidance(universe, checkpoint));
+  const raw = UniverseSchema.parse(JSON.parse(await readFile(path, "utf8")));
+  const { universe } = correctUnlockMetadata(raw, units);
+  return (checkpoint: number) => formatGuidance(buildReaderGuidance(universe, checkpoint));
 }
 
 async function main(): Promise<void> {
@@ -126,7 +127,7 @@ async function main(): Promise<void> {
     if (!current) throw new Error(`Unit ${unitIndex} not found (corpus has ${units.length})`);
     const question = str(flags.question) ?? "What has happened so far?";
     const sliced = reader.units;
-    const guidance = await guidanceAt(dataDir, unitIndex);
+    const guidance = (await loadGuidance(dataDir, units))?.(unitIndex);
     const result = await readerAnswer(
       makeClient(),
       qaMessages(sliced, current, question, guidance),
@@ -146,7 +147,7 @@ async function main(): Promise<void> {
     const unitIndex = reader.currentUnit;
     const current = reader.units[reader.units.length - 1];
     if (!current) throw new Error(`Unit ${unitIndex} not found`);
-    const guidance = await guidanceAt(dataDir, unitIndex);
+    const guidance = (await loadGuidance(dataDir, units))?.(unitIndex);
     const result = await readerAnswer(
       makeClient(),
       recapMessages(reader.units, current, guidance),
@@ -167,7 +168,9 @@ async function main(): Promise<void> {
       "utf8",
     );
     const questionFile = BenchQuestionFileSchema.parse(JSON.parse(questionRaw));
+    const guidanceFor = await loadGuidance(dataDir, units);
     await runBench({
+      ...(guidanceFor && { guidanceFor }),
       units,
       client: makeClient(),
       questionFile,

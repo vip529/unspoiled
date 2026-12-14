@@ -147,7 +147,16 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       sendJson(res, 404, { error: "No benchmark yet" });
       return;
     }
-    sendJson(res, 200, JSON.parse(await readFile(file, "utf8")));
+    const report = JSON.parse(await readFile(file, "utf8"));
+    // Evaluation prompts, answers and rejected claims may contain later events.
+    // Only return the numeric results and statuses used by the reader.
+    const results = report.results?.map((row: Record<string, unknown>, index: number) => ({
+      question: `Question ${index + 1}`,
+      bm25Status: row.bm25Status, savantStatus: row.savantStatus,
+      bm25Exact: row.bm25Exact ?? row.bm25Citations,
+      savantExact: row.savantExact ?? row.savantCitations,
+    }));
+    sendJson(res, 200, { ...report, results });
     return;
   }
 
