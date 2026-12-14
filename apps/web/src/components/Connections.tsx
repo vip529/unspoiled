@@ -1,24 +1,26 @@
-import { useMemo } from "react";
-import { Background, ReactFlow, type Edge as FlowEdge, type Node } from "@xyflow/react";
+import { ReactFlow, type Node, type Edge, type EdgeProps } from "@xyflow/react";
 import type { SlicedUniverse } from "@unspoiled/core/domain";
 
-const DASH: Record<string, string | undefined> = {
-  ally: undefined,
-  rival: "6 4",
-  betrayal: "2 3",
-  family: "10 3 2 3",
-  mentor: "14 4",
+// A shared vertical stem keeps every name readable without scaling the labels.
+function Stem({ targetY }: EdgeProps) {
+  return (
+    <path
+      d={`M14 84 V${targetY + 27} q0 15 15 15 H36`}
+      stroke="var(--teal)"
+      fill="none"
+      strokeWidth={1.25}
+    />
+  );
+}
+const edgeTypes = { stem: Stem };
+
+const hues: Record<string, string> = {
+  ally: "var(--teal)",
+  rival: "var(--rose)",
+  family: "var(--violet)",
+  betrayal: "var(--rose)",
+  mentor: "var(--saffron)",
 };
-
-const LEGEND: { type: string; label: string }[] = [
-  { type: "ally", label: "Ally" },
-  { type: "rival", label: "Rival" },
-  { type: "betrayal", label: "Betrayal" },
-  { type: "family", label: "Family" },
-  { type: "mentor", label: "Mentor" },
-];
-
-type PersonNode = Node<{ label: string }>;
 
 export function Connections({
   characters,
@@ -31,65 +33,97 @@ export function Connections({
   selectedId: string | null;
   onSelect: (id: string) => void;
 }) {
-  const nodes = useMemo<PersonNode[]>(() => {
-    const visible = characters.slice(0, 40);
-    return visible.map((character, index, all) => {
-      const angle = (2 * Math.PI * index) / Math.max(all.length, 1) - Math.PI / 2;
-      const radius = 150 + (index % 3) * 62;
-      const classes = ["person-node"];
-      if (character.id === selectedId) classes.push("selected");
-      if (character.status === "dead") classes.push("dead");
-      return {
-        id: character.id,
-        position: { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius },
-        data: { label: character.name },
-        className: classes.join(" "),
-      };
-    });
-  }, [characters, selectedId]);
-
-  const flowEdges = useMemo<FlowEdge[]>(() => {
-    const ids = new Set(nodes.map((node) => node.id));
-    return edges
-      .filter((edge) => ids.has(edge.from) && ids.has(edge.to))
-      .slice(0, 80)
-      .map((edge, index) => ({
-        id: `${edge.from}-${edge.to}-${edge.unlockUnit}-${index}`,
-        source: edge.from,
-        target: edge.to,
-        className: "edge-reveal",
-        style: { strokeDasharray: DASH[edge.type] },
-      }));
-  }, [edges, nodes]);
-
-  if (characters.length === 0) {
-    return <div className="empty-state">No connections have formed yet.</div>;
-  }
-
+  const focus = characters.find((c) => c.id === selectedId) ?? characters[0];
+  if (!focus) return <div className="empty-state">No connections have formed yet.</div>;
+  const ties = edges.filter((e) => e.from === focus.id || e.to === focus.id);
+  const related = characters.filter(
+    (c) => c.id !== focus.id && ties.some((e) => e.from === c.id || e.to === c.id),
+  );
+  const people = [focus, ...related];
+  const nodes: Node[] = people.map((person, i) => {
+    const initials = person.name
+      .split(/\s+/)
+      .filter((_, i, a) => i === 0 || i === a.length - 1)
+      .map((w) => w.charAt(0))
+      .join("");
+    const labels = [
+      ...new Set(ties.filter((t) => t.from === person.id || t.to === person.id).map((t) => t.type)),
+    ];
+    return {
+      id: person.id,
+      position: { x: 0, y: i * 126 },
+      className: i === 0 ? "book-person chosen" : "book-person",
+      ariaLabel: person.name,
+      data: {
+        label: (
+          <>
+            <span className="monogram">{initials}</span>
+            <span>{person.name}</span>
+            {i > 0 && (
+              <span className="relation">
+                {labels.map((type) => (
+                  <span key={type} style={{ color: hues[type] }}>
+                    {type}
+                  </span>
+                ))}
+              </span>
+            )}
+          </>
+        ),
+      },
+    };
+  });
+  const links: Edge[] = related.map((person) => ({
+    id: person.id,
+    source: focus.id,
+    target: person.id,
+    type: "stem",
+  }));
   return (
-    <div className="graph-wrap">
-      <div className="graph-canvas">
-        <ReactFlow
-          nodes={nodes}
-          edges={flowEdges}
-          fitView
-          fitViewOptions={{ padding: 0.3 }}
-          onNodeClick={(_, node) => onSelect(node.id)}
-          nodesConnectable={false}
-          minZoom={0.35}
-          proOptions={{ hideAttribution: true }}
-        >
-          <Background color="var(--hairline)" gap={26} />
-        </ReactFlow>
-      </div>
-      <div className="graph-legend" aria-label="Connection types">
-        {LEGEND.map((entry) => (
-          <span key={entry.type} className="legend-item">
-            <span className={`legend-line ${entry.type}`} aria-hidden="true" />
-            {entry.label}
-          </span>
+    <div className="relationships">
+      <select
+        className="person-select"
+        aria-label="Explore relationships for"
+        value={focus.id}
+        onChange={(e) => onSelect(e.target.value)}
+      >
+        {characters.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name}
+          </option>
         ))}
+      </select>
+      <div className="book-tree" style={{ height: people.length * 126 + 8 }}>
+        <ReactFlow
+          key={focus.id}
+          nodes={nodes}
+          edges={links}
+          edgeTypes={edgeTypes}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          panOnDrag={false}
+          zoomOnScroll={false}
+          zoomOnPinch={false}
+          zoomOnDoubleClick={false}
+          preventScrolling={false}
+          elementsSelectable={false}
+          onNodeClick={(_, node) => onSelect(node.id)}
+          proOptions={{ hideAttribution: true }}
+        />
       </div>
+      {related.length === 0 && <p className="empty-state">No ties revealed for {focus.name} yet.</p>}
+      {ties.length > 0 && (
+        <details className="tie-details">
+          <summary>Relationship details</summary>
+          {ties.map((tie, i) => (
+            <div key={i} className="tie">
+              <span>{characters.find((p) => p.id === tie.from)?.name}</span>
+              <em style={{ color: hues[tie.type] }}>{tie.type}</em>
+              <span>{characters.find((p) => p.id === tie.to)?.name}</span>
+            </div>
+          ))}
+        </details>
+      )}
     </div>
   );
 }

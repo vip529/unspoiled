@@ -42,12 +42,20 @@ const TABS: { id: Tab; label: string }[] = [
 function initialTheme(): Theme {
   const stored = window.localStorage.getItem("unspoiled-theme");
   if (stored === "day" || stored === "night") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+  return "day";
 }
 
 function SunIcon() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <svg
+      className="icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
     </svg>
@@ -56,7 +64,16 @@ function SunIcon() {
 
 function MoonIcon() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
     </svg>
   );
@@ -64,7 +81,15 @@ function MoonIcon() {
 
 function PanelIcon() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <path d="M15 4v16" />
     </svg>
@@ -159,7 +184,10 @@ export function App() {
 
   const sectionLabel = (index: number): string => {
     const label = units[index]?.label ?? `Section ${index + 1}`;
-    return label.replace(/\s+/g, " ").trim();
+    return label
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^CHAPTER ([IVXLCDM]+)\. \((\d+)\)$/, "Chapter $1 · $2");
   };
 
   const shortLabel = (index: number, max = 58): string => {
@@ -172,22 +200,23 @@ export function App() {
   };
 
   useEffect(() => {
-    readerRef.current?.scrollTo({ top: 0, behavior: "auto" });
+    readerRef.current?.scrollTo({ top: 0, behavior: "instant" });
   }, [currentUnit]);
 
   useEffect(() => {
     if (!universe) return;
     const next = new URLSearchParams(window.location.search);
     next.set("unit", String(currentUnit));
-    next.set("tab", tab);
-    if (selectedId) next.set("char", selectedId);
+    if (companionOpen) next.set("tab", tab);
+    else next.delete("tab");
+    if (selectedId && sliced?.characters.some((c) => c.id === selectedId)) next.set("char", selectedId);
     else next.delete("char");
     if (companionOpen) next.set("panel", "1");
     else next.delete("panel");
     if (detailsOpen) next.set("proof", "1");
     else next.delete("proof");
     window.history.replaceState(null, "", `${window.location.pathname}?${next.toString()}`);
-  }, [universe, currentUnit, tab, selectedId, companionOpen, detailsOpen]);
+  }, [universe, currentUnit, tab, selectedId, companionOpen, detailsOpen, sliced]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
@@ -199,7 +228,8 @@ export function App() {
         if (companionOpen) setCompanionOpen(false);
         return;
       }
-      if (event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement) return;
+      if (event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement)
+        return;
       if (event.target instanceof HTMLSelectElement) return;
       if (event.key === "ArrowRight") setCurrentUnit((value) => Math.min(value + 1, maxUnit));
       if (event.key === "ArrowLeft") setCurrentUnit((value) => Math.max(value - 1, 0));
@@ -233,11 +263,13 @@ export function App() {
     <div className="app" data-unit={currentUnit} data-theme={theme}>
       <header className="topbar">
         <div className="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="10" r="7" fill="#ff985e" />
+            <path d="M1 10q9 0 14 7v13q-6-6-14-6zm30 0q-9 0-14 7v13q6-6 14-6z" fill="var(--teal)" />
+          </svg>
           Unspoiled
-          <span className="brand-mark" aria-hidden="true">
-            ❧
-          </span>
         </div>
+        <div className="book-title">{universe.meta.title.replace(" (opening excerpt)", "")}</div>
         <div className="topbar-actions">
           <button
             className="icon-button"
@@ -267,6 +299,7 @@ export function App() {
       <main className={companionOpen ? "main companions-open" : "main"}>
         <div className="reader-scroll" ref={readerRef}>
           <ReaderPane
+            london={CORPUS === "sherlock"}
             unit={unitText}
             characters={sliced.characters}
             onSelect={(id) => {
@@ -297,7 +330,15 @@ export function App() {
                 onClick={() => setCompanionOpen(false)}
                 aria-label="Close companions"
               >
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                <svg
+                  className="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
               </button>
@@ -329,7 +370,13 @@ export function App() {
                 />
               )}
               {tab === "ask" && (
-                <Ask corpus={CORPUS} currentUnit={currentUnit} sectionLabel={sectionLabel} onJump={jumpTo} />
+                <Ask
+                  key={currentUnit}
+                  corpus={CORPUS}
+                  currentUnit={currentUnit}
+                  sectionLabel={sectionLabel}
+                  onJump={jumpTo}
+                />
               )}
             </div>
           </aside>

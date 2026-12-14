@@ -56,7 +56,9 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 220ms ease, color 220ms ease;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
 }
 
 button,
@@ -1127,5 +1129,376 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* A fixed reading frame keeps both the page and the companion in reach. */
+.app[data-theme="day"] {
+  --page: #fffdf8;
+  --page-raised: #f7f6ef;
+  --ink: #27232f;
+  --ink-soft: #46414b;
+  --muted: #6c6366;
+  --hairline: #e6e3d9;
+  --hairline-strong: #cfc9bd;
+  --teal: #08645b;
+  --teal-soft: #def2ec;
+  --saffron: #975017;
+  --saffron-soft: #ffebd2;
+  --rose: #ac425a;
+  --violet: #7045a1;
+}
+.app[data-theme="night"] {
+  --violet: #ddbdff;
+  --page: #17252a;
+  --page-raised: #1e3036;
+  --hairline: #34484c;
+  --muted: #c5bec8;
+  --ink: #fff7e8;
+  --teal: #86dfc9;
+}
+.app {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--ink);
+}
+.topbar {
+  position: relative;
+  border-bottom: 1px solid var(--hairline);
+  padding: 14px 3.2%;
+}
+.brand {
+  align-items: center;
+  font:
+    600 25px Georgia,
+    serif;
+  letter-spacing: -1px;
+  gap: 10px;
+}
+.book-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    italic 18px Georgia,
+    serif;
+  max-width: 33%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+.icon-button,
+.text-button {
+  font-size: 14px;
+}
+.icon-button[aria-label="Companions"] {
+  margin-left: 10px;
+  padding: 0 17px;
+  border-radius: 24px;
+  color: var(--page);
+  background: var(--teal);
+}
+.main.companions-open {
+  grid-template-columns: minmax(0, 1fr) clamp(385px, 33vw, 490px);
+}
+.reader-scroll {
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+  padding: clamp(18px, 4vh, 48px) 36px 62px;
+  scrollbar-width: thin;
+}
+.reader {
+  max-width: 680px;
+}
+.vignette {
+  display: block;
+  margin: 0 auto 22px;
+  width: min(100%, 490px);
+  color: var(--teal);
+}
+.reader-kicker {
+  text-align: center;
+  color: var(--saffron);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.reader h1 {
+  text-align: center;
+  font:
+    400 clamp(31px, 3.3vw, 46px) / 1.12 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 10px 0 34px;
+}
+.reader-text {
+  font:
+    20px/1.77 Georgia,
+    serif;
+}
+.reader-text p:first-child::first-letter {
+  float: left;
+  font:
+    3.1em/0.85 Georgia,
+    serif;
+  margin: 8px 6px 0 0;
+  color: var(--teal);
+}
+.hl {
+  background: linear-gradient(transparent 64%, var(--teal-soft) 64%);
+  border-bottom: 0;
+}
+.chapter-control {
+  border-top: 1px solid var(--hairline);
+  background: var(--page);
+  padding: 12px 18px 10px;
+}
+.chapter-inner {
+  gap: 23px;
+}
+.chapter-center {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  text-align: left;
+}
+.chapter-meta {
+  font: 13px var(--sans);
+}
+.chapter-label {
+  font: 14px var(--sans);
+  text-transform: capitalize;
+}
+.chapter-range,
+.chapter-ticks {
+  grid-column: 1/-1;
+}
+.chapter-range {
+  margin: 3px 0 0;
+  cursor: pointer;
+}
+.chapter-range::-webkit-slider-thumb {
+  background: var(--teal);
+  width: 15px;
+  height: 15px;
+  margin-top: -6px;
+}
+.chapter-button {
+  background: var(--teal-soft);
+  border: 0;
+  color: var(--teal);
+}
+.chapter-button:hover:not(:disabled) {
+  background: var(--teal);
+  color: var(--page);
+}
+.companion-head {
+  padding: 14px 15px 0 22px;
+  justify-content: space-between;
+}
+.companion-tabs {
+  justify-content: space-between;
+  gap: 4px;
+}
+.companion-tab {
+  font-size: 14px;
+}
+.companion-tab.active {
+  color: var(--teal);
+  border-color: var(--teal);
+  font-weight: 600;
+}
+.companion-body {
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+.person-select {
+  font-size: 16px;
+  background: var(--page);
+  border-color: var(--hairline-strong);
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  width: 100%;
+}
+.book-tree {
+  margin: 22px auto 0;
+  width: 100%;
+  max-width: 360px;
+}
+.book-tree .react-flow__viewport {
+  width: 100%;
+  height: 100%;
+}
+.book-tree .react-flow__pane {
+  cursor: default;
+}
+.book-tree .react-flow__node.book-person {
+  background: var(--page);
+  border: 1px solid var(--hairline);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  color: var(--ink);
+  padding: 13px 16px;
+  cursor: pointer;
+  font:
+    18px/1.2 Georgia,
+    serif;
+  height: 85px;
+  width: calc(100% - 36px);
+  margin-left: 36px;
+  box-shadow: 0 3px 10px #29232106;
+}
+.book-tree .react-flow__node.chosen {
+  margin-left: 0;
+  background: var(--teal);
+  color: var(--page);
+  width: 100%;
+  font-size: 21px;
+}
+.book-tree .react-flow__node:focus-visible,
+.book-tree .react-flow__node:hover {
+  border-color: var(--teal);
+  box-shadow: 0 4px 18px #25353514;
+}
+.book-tree .react-flow__handle {
+  visibility: hidden;
+}
+.tie-details summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-size: 15px;
+  padding: 12px 0;
+}
+.monogram {
+  border-radius: 50%;
+  color: #225450;
+  background: #ccece3;
+  display: grid;
+  place-items: center;
+  font:
+    16px Georgia,
+    serif;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.book-tree .chosen .monogram {
+  background: #ffe7c9;
+  color: #81421e;
+}
+.book-tree .book-person:nth-child(3n) .monogram {
+  background: #e9defb;
+  color: #63368c;
+}
+.book-tree .book-person:nth-child(4n) .monogram {
+  background: #ffdfdb;
+  color: #8a3447;
+}
+.relation {
+  margin-left: auto;
+  display: grid;
+  gap: 4px;
+  font: 600 13px var(--sans);
+  text-transform: capitalize;
+}
+.tie {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  border-top: 1px solid var(--hairline);
+  padding: 13px 0;
+  font-size: 14px;
+}
+.tie em {
+  font:
+    italic 15px Georgia,
+    serif;
+}
+.bio-entry,
+.mystery-item p,
+.ask-intro,
+.person-first,
+.section-ref {
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (max-width: 860px) {
+  .book-title {
+    display: none;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .topbar {
+    padding: 9px 15px;
+    gap: 4px;
+  }
+  .topbar-actions {
+    gap: 0;
+  }
+  .topbar .icon-button,
+  .text-button {
+    padding: 0 8px;
+  }
+  .icon-button[aria-label="Companions"] {
+    margin-left: 6px;
+  }
+  .main.companions-open {
+    grid-template-columns: 1fr;
+  }
+  .reader-scroll {
+    padding: 24px 23px 48px;
+  }
+  .reader-text {
+    font-size: 18px;
+    line-height: 1.72;
+  }
+  .reader h1 {
+    margin: 8px 0 24px;
+  }
+  .vignette {
+    margin: 0 auto 18px;
+  }
+  .chapter-inner {
+    gap: 13px;
+  }
+  .chapter-control {
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  }
+  .companion-head {
+    padding: 10px 8px 0 16px;
+  }
+  .companion-body {
+    padding: 18px;
+  }
+  .book-tree .react-flow__node.book-person {
+    font-size: 16px;
+    padding: 9px;
+    gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .companion-tab {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .monogram {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
   }
 }
