@@ -57,6 +57,6 @@ export function connectionCitationMetrics(
     citedConnectionUnits,
     citedGold: gold !== undefined && citedUnits.includes(gold),
     multiUnitConnection:
-      unique.length > 1 ? citedConnectionUnits.length >= 2 : citedConnectionUnits.length === 1,
+      citedConnectionUnits.length >= 2,
   };
 }

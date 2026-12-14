@@ -136,8 +136,96 @@ async function mobile() {
   await page.close();
 }
 
+
+async function mockedAsk() {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  let mode = "slow";
+  await page.route("**/api/sherlock/ask", async (route) => {
+    if (mode === "billing") {
+      await route.fulfill({
+        status: 402,
+        json: { error: "The SubQ API rejected this request for billing reasons. Add credit or check your plan; it was not retried.", kind: "billing" },
+      });
+      return;
+    }
+    if (mode === "rate") {
+      await route.fulfill({
+        status: 429,
+        json: { error: "Rate limited. Wait and try again. If it persists, check your plan limits in the SubQ console.", kind: "rate-limit" },
+      });
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await route.fulfill({
+      json: {
+        answer: "MOCK-ANSWER-MARKER [UNIT 2]",
+        cached: false,
+        lock: { from: 0, to: 2, label: "Chapter 1" },
+        promptTokensEstimate: 10,
+      },
+    });
+  });
+  await page.route("**/api/sherlock/recap", async (route) => {
+    await route.fulfill({
+      json: {
+        answer: "MOCK-RECAP-MARKER [UNIT 2]",
+        cached: false,
+        lock: { from: 0, to: 2, label: "Chapter 1" },
+        promptTokensEstimate: 10,
+      },
+    });
+  });
+
+  await page.goto(`${BASE}/?corpus=sherlock&unit=2&tab=ask`);
+  await page.waitForSelector(".ask-field");
+  await page.fill(".ask-field", "What happened so far?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.getByRole("button", { name: "Next section" }).click();
+  await page.waitForTimeout(1900);
+  check(
+    "ask: in-flight answer discarded after moving on",
+    (await page.locator("text=MOCK-ANSWER-MARKER").count()) === 0,
+  );
+  check(
+    "ask: prior answer cleared on section change",
+    (await page.locator(".answer").count()) === 0,
+  );
+
+  mode = "fast";
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.waitForSelector(".answer");
+  check("ask: verified answer renders", (await page.locator(".answer").innerText()).includes("MOCK-ANSWER-MARKER"));
+  await page.getByRole("button", { name: "Next section" }).click();
+  await page.waitForTimeout(400);
+  check("ask: answer cleared on next section", (await page.locator(".answer").count()) === 0);
+
+  await page.getByRole("button", { name: "Recap" }).click();
+  await page.waitForSelector(".answer");
+  check("ask: recap renders", (await page.locator(".answer").innerText()).includes("MOCK-RECAP-MARKER"));
+
+  mode = "billing";
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.waitForSelector(".ask-error");
+  const billing = await page.locator(".ask-error").innerText();
+  check("ask: billing error is actionable", /billing|credit/i.test(billing));
+  check("ask: billing error does not invent a zero balance", !/zero|balance/i.test(billing));
+
+  mode = "rate";
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.waitForSelector(".ask-error");
+  const rate = await page.locator(".ask-error").innerText();
+  check("ask: rate limit is actionable", /rate limit/i.test(rate));
+  check("ask: rate limit is not called a billing failure", !/balance|zero/i.test(rate));
+
+  check("ask: no page errors", errors.length === 0, errors.join(" | "));
+  await page.close();
+}
+
 await desktop();
 await mobile();
+await mockedAsk();
 await browser.close();
 
 const failed = results.filter((result) => !result.ok);

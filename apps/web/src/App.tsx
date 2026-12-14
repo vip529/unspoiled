@@ -371,7 +371,6 @@ export function App() {
               )}
               {tab === "ask" && (
                 <Ask
-                  key={currentUnit}
                   corpus={CORPUS}
                   currentUnit={currentUnit}
                   sectionLabel={sectionLabel}

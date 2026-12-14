@@ -24,6 +24,8 @@ export type ChatRequest = {
   maxTokens?: number;
   temperature?: number;
   cache?: boolean;
+  cacheOnly?: boolean;
+  cacheTag?: string;
 };
 
 export type ChatResult = {
@@ -204,12 +206,14 @@ export class SavantClient {
       kind: "chat",
       model: this.model,
       promptVersion: this.promptVersion,
+      cacheTag: request.cacheTag ?? null,
       body,
     });
 
     if (useCache) {
       const hit = await this.cache!.get<ChatResult>(key);
       if (hit) return { ...hit, cached: true };
+      if (request.cacheOnly) throw new SavantError("Cache miss in cache-only mode");
     }
 
     const result = await this.request(body);

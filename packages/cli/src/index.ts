@@ -1,11 +1,17 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   BenchQuestionFileSchema,
   UniverseSchema,
   applyLeakFixes,
   auditDeterministic,
   auditWithSavant,
+  correctUnlockMetadata,
+  buildReaderGuidance,
+  describeSavantFailure,
   enrichUniverse,
+  formatGuidance,
+  formatSavantFailure,
   ingestCorpus,
   loadManifest,
   loadUnits,
@@ -13,7 +19,7 @@ import {
 } from "@unspoiled/core";
 import { compileUniverse } from "@unspoiled/core";
 import { SavantClient } from "@unspoiled/core";
-import { PROMPT_VERSION, clampCitations, qaMessages, recapMessages, sliceUnitsForReader } from "@unspoiled/core";
+import { PROMPT_VERSION, readerAnswer, qaMessages, recapMessages, sliceUnitsForReader } from "@unspoiled/core";
 
 function parseArgs(argv: string[]): { command?: string; flags: Record<string, string | boolean> } {
   const [command, ...rest] = argv;
@@ -62,6 +68,14 @@ function makeClient(): SavantClient {
     promptVersion: PROMPT_VERSION,
     logger: (line) => console.log(line),
   });
+}
+
+async function loadGuidance(dataDir: string, units: Awaited<ReturnType<typeof loadUnits>>) {
+  const path = `${dataDir}/universe.json`;
+  if (!existsSync(path)) return undefined;
+  const raw = UniverseSchema.parse(JSON.parse(await readFile(path, "utf8")));
+  const { universe } = correctUnlockMetadata(raw, units);
+  return (checkpoint: number) => formatGuidance(buildReaderGuidance(universe, checkpoint));
 }
 
 async function main(): Promise<void> {
@@ -113,14 +127,15 @@ async function main(): Promise<void> {
     if (!current) throw new Error(`Unit ${unitIndex} not found (corpus has ${units.length})`);
     const question = str(flags.question) ?? "What has happened so far?";
     const sliced = reader.units;
-    const result = await makeClient().chat({
-      messages: qaMessages(sliced, current, question),
-    });
-    const clamped = clampCitations(result.text, unitIndex);
-    if (clamped.stripped.length > 0) {
-      console.log(`[stripped future citations: ${clamped.stripped.join(", ")}]`);
-    }
-    console.log(clamped.text);
+    const guidance = (await loadGuidance(dataDir, units))?.(unitIndex);
+    const result = await readerAnswer(
+      makeClient(),
+      qaMessages(sliced, current, question, guidance),
+      sliced,
+      unitIndex,
+      { question, guidance },
+    );
+    console.log(result.text);
     return;
   }
 
@@ -132,14 +147,15 @@ async function main(): Promise<void> {
     const unitIndex = reader.currentUnit;
     const current = reader.units[reader.units.length - 1];
     if (!current) throw new Error(`Unit ${unitIndex} not found`);
-    const result = await makeClient().chat({
-      messages: recapMessages(reader.units, current),
-    });
-    const clamped = clampCitations(result.text, unitIndex);
-    if (clamped.stripped.length > 0) {
-      console.log(`[stripped future citations: ${clamped.stripped.join(", ")}]`);
-    }
-    console.log(clamped.text);
+    const guidance = (await loadGuidance(dataDir, units))?.(unitIndex);
+    const result = await readerAnswer(
+      makeClient(),
+      recapMessages(reader.units, current, guidance),
+      reader.units,
+      unitIndex,
+      { question: "", guidance },
+    );
+    console.log(result.text);
     return;
   }
 
@@ -152,7 +168,9 @@ async function main(): Promise<void> {
       "utf8",
     );
     const questionFile = BenchQuestionFileSchema.parse(JSON.parse(questionRaw));
+    const guidanceFor = await loadGuidance(dataDir, units);
     await runBench({
+      ...(guidanceFor && { guidanceFor }),
       units,
       client: makeClient(),
       questionFile,
@@ -178,6 +196,28 @@ async function main(): Promise<void> {
     const outPath = str(flags.out) ?? universePath;
     await writeFile(outPath, JSON.stringify(enriched, null, 2), "utf8");
     console.log(`enriched universe written -> ${outPath}`);
+    return;
+  }
+
+
+  if (command === "audit-meta") {
+    const corpusId = str(flags.corpus) ?? "sherlock";
+    const dataDir = str(flags.data) ?? `data/${corpusId}`;
+    const universePath = str(flags.universe) ?? `${dataDir}/universe.json`;
+    const universe = UniverseSchema.parse(JSON.parse(await readFile(universePath, "utf8")));
+    const units = await loadUnits(dataDir);
+    const { universe: corrected, report } = correctUnlockMetadata(universe, units);
+    const outDir = `.unspoiled/audits/${corpusId}`;
+    await mkdir(outDir, { recursive: true });
+    await writeFile(`${outDir}/metadata-audit.json`, JSON.stringify(report, null, 2), "utf8");
+    await writeFile(`${outDir}/universe.audited.json`, JSON.stringify(corrected, null, 2), "utf8");
+    console.log(
+      `metadata audit: ${report.corrected.length} corrected, ${report.review.length} for review -> ${outDir}`,
+    );
+    if (flags.write) {
+      await writeFile(universePath, JSON.stringify(corrected, null, 2), "utf8");
+      console.log(`wrote corrected universe -> ${universePath}`);
+    }
     return;
   }
 
@@ -213,6 +253,7 @@ Usage:
   unspoiled compile --corpus <id> [--data data/<id>] [--max-units N] [--out <file>]
   unspoiled enrich  --corpus <id> [--universe <file>] [--out <file>]
   unspoiled audit   --corpus <id> [--llm] [--universe <file>] [--out <file>]
+  unspoiled audit-meta --corpus <id> [--universe <file>] [--write]
   unspoiled ask     --corpus <id> --unit N --question "..." [--data data/<id>]
   unspoiled recap   --corpus <id> --unit N [--data data/<id>]
   unspoiled bench   --corpus <id> [--questions <file>] [--limit N] [--out <file>]
@@ -220,6 +261,7 @@ Usage:
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
+  const failure = describeSavantFailure(error);
+  console.error(formatSavantFailure(failure));
+  process.exit(failure.kind === "billing" ? 2 : 1);
 });

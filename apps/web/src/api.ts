@@ -21,10 +21,10 @@ export type AskResponse = {
   cached: boolean;
   lock: { from: number; to: number; label: string };
   promptTokensEstimate: number;
-  strippedCitations?: number[];
 };
 
 export type ExactBlock = {
+  blockedFutureRate?: number;
   futureCitationRate?: number;
   anyGoldCitationRate?: number;
   multiUnitConnectionRate?: number;
@@ -65,6 +65,8 @@ export type BenchmarkRow = {
   currentUnit?: number;
   goldUnit?: number;
   connectionUnits?: number[];
+  bm25Status?: string;
+  savantStatus?: string;
   bm25Answer?: string;
   savantAnswer?: string;
   bm25Exact?: BenchExact;
@@ -79,6 +81,7 @@ export type Benchmark = {
   generatedAt?: string;
   corpus?: string;
   questions?: number;
+  ambiguousQuestions?: number;
   metricKinds?: { exact?: string; semantic?: string; retrieval?: string };
   bm25?: SystemScores;
   savant?: SystemScores;

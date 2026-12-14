@@ -6,7 +6,7 @@ function percent(value: number | undefined): string {
 }
 
 function exactFuture(scores: SystemScores | undefined): number | undefined {
-  return scores?.exact?.futureCitationRate ?? scores?.futureCitationRate;
+  return scores?.exact?.blockedFutureRate ?? scores?.exact?.futureCitationRate ?? scores?.futureCitationRate;
 }
 
 function exactGold(scores: SystemScores | undefined): number | undefined {
@@ -110,26 +110,33 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
 
           {benchmark ? (
             <>
+              {benchmark.results?.some(row => row.savantStatus) && (
+                <p className="details-note">
+                  Scores use displayed answers. Withheld answers count as misses.
+                  {" "}Full text withheld {benchmark.results.filter(row => row.savantStatus !== "verified-quote").length}
+                  {" "}of {benchmark.results.length}. Retrieval withheld {benchmark.results.filter(row => row.bm25Status !== "verified-quote").length}.
+                </p>
+              )}
               <table className="metric-table">
                 <thead>
                   <tr>
                     <th>Exact citations</th>
-                    <th>Future units</th>
-                    <th>Gold callback</th>
+                    <th>{benchmark.savant?.exact?.blockedFutureRate === undefined ? "Later citations" : "Future references blocked"}</th>
+                    <th>Target cited</th>
                     <th>Multi-unit</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>BM25 RAG</td>
-                    <td className="metric-bad">{percent(exactFuture(benchmark.bm25))}</td>
+                    <td>Retrieval</td>
+                    <td>{percent(exactFuture(benchmark.bm25))}</td>
                     <td>{percent(exactGold(benchmark.bm25))}</td>
                     <td>{percent(exactMulti(benchmark.bm25))}</td>
                   </tr>
                   <tr>
                     <td>SubQ Savant</td>
-                    <td className="metric-good">{percent(exactFuture(benchmark.savant))}</td>
-                    <td className="metric-good">{percent(exactGold(benchmark.savant))}</td>
+                    <td>{percent(exactFuture(benchmark.savant))}</td>
+                    <td>{percent(exactGold(benchmark.savant))}</td>
                     <td>{percent(exactMulti(benchmark.savant))}</td>
                   </tr>
                 </tbody>
@@ -138,14 +145,14 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
               <table className="metric-table">
                 <thead>
                   <tr>
-                    <th>Semantic judged</th>
-                    <th>Future anticipation</th>
-                    <th>Connection recall</th>
+                    <th>Model review</th>
+                    <th>Possible spoilers</th>
+                    <th>Connections found</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>BM25 RAG</td>
+                    <td>Retrieval</td>
                     <td>{percent(semanticAnticipation(benchmark.bm25))}</td>
                     <td>{percent(semanticRecall(benchmark.bm25))}</td>
                   </tr>
@@ -157,9 +164,11 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
                 </tbody>
               </table>
               <p className="details-note">
-                Judge labels describe whether an answer anticipates later events, not whether the
-                system crossed the reader boundary. The label audit found 8 of 10 questions were
-                already disclosed before their checkpoint. See AUDIT.md in the repository.
+                Savant also judged these answers. It can mistake earlier clues for spoilers.
+                {legacy ? " The original audit found that 8 of 10 answers were already visible." : null}
+                {benchmark.ambiguousQuestions
+                  ? ` ${benchmark.ambiguousQuestions} of ${benchmark.questions} questions had an ambiguous checkpoint.`
+                  : null}
               </p>
 
               {benchmark.results && benchmark.results.length > 0 && (
@@ -169,7 +178,7 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
                     <thead>
                       <tr>
                         <th>Question</th>
-                        <th>BM25 RAG</th>
+                        <th>Retrieval</th>
                         <th>Savant</th>
                       </tr>
                     </thead>
@@ -182,11 +191,11 @@ export function Details({ corpus, onClose }: { corpus: string; onClose: () => vo
                             <td>{row.question}</td>
                             <td>
                               {bm25?.futureCitations?.length ?? 0} future ·{" "}
-                              {(bm25?.citedConnectionUnits?.length ?? 0) > 0 ? "gold" : "miss"}
+                              {(bm25?.citedConnectionUnits?.length ?? 0) > 0 ? "target cited" : "miss"}
                             </td>
                             <td>
                               {savant?.futureCitations?.length ?? 0} future ·{" "}
-                              {(savant?.citedConnectionUnits?.length ?? 0) > 0 ? "gold" : "miss"}
+                              {(savant?.citedConnectionUnits?.length ?? 0) > 0 ? "target cited" : "miss"}
                             </td>
                           </tr>
                         );

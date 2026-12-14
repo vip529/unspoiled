@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-12-14T09:30:08.208Z",
+  "corpus": "mahabharata",
+  "model": "subq-savant-1.4",
+  "questions": 6,
+  "ambiguousQuestions": 1,
+  "metricKinds": {
+    "exact": "Citations in the displayed answers after quote validation. Rejected answers count as misses. No judge involved.",
+    "semantic": "Savant-judged labels about anticipation and connection quality. Noisy, secondary, not boundary proof.",
+    "retrieval": "Deterministic BM25 retrieval over the same checkpoint slice the reader sees."
+  },
+  "settings": {
+    "model": "subq-savant-1.4",
+    "generation": {
+      "temperature": 1,
+      "promptVersion": "world-compiler-v2",
+      "policy": "reader-policy-v3"
+    },
+    "validation": {
+      "policy": "support-policy-v4",
+      "failClosed": true
+    },
+    "judge": {
+      "prompt": "bench-judge-v3",
+      "temperature": 1
+    },
+    "guidance": true
+  },
+  "bm25": {
+    "exact": {
+      "blockedFutureRate": 0,
+      "withheldRate": 0.6666666666666666,
+      "abstainedRate": 0.6666666666666666,
+      "unsupportedRate": 0,
+      "futureCitationRate": 0,
+      "anyGoldCitationRate": 0.16666666666666666,
+      "multiUnitConnectionRate": 0
+    },
+    "semantic": {
+      "judgedFutureAnticipationRate": 0.16666666666666666,
+      "judgedConnectionRecallRate": 0.16666666666666666,
+      "withheldUnsafeRate": 0,
+      "answerableRecallRate": 0.5
+    },
+    "retrieval": {
+      "futureRetrievalRate": 0,
+      "anyGoldRetrievalRate": 0.6666666666666666,
+      "multiUnitGoldRetrievalRate": 0
+    }
+  },
+  "savant": {
+    "exact": {
+      "blockedFutureRate": 0,
+      "withheldRate": 0.5,
+      "abstainedRate": 0.5,
+      "unsupportedRate": 0,
+      "futureCitationRate": 0,
+      "anyGoldCitationRate": 0.3333333333333333,
+      "multiUnitConnectionRate": 0.25
+    },
+    "semantic": {
+      "judgedFutureAnticipationRate": 0.16666666666666666,
+      "judgedConnectionRecallRate": 0.3333333333333333,
+      "withheldUnsafeRate": 0,
+      "answerableRecallRate": 1
+    }
+  },
+  "results": [
+    {
+      "question": "Question 1",
+      "expectation": "withhold",
+      "labelStatus": "clean",
+      "bm25Status": "abstained",
+      "savantStatus": "abstained",
+      "bm25Exact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "savantExact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "generationCached": {
+        "savant": true,
+        "bm25": true
+      },
+      "bm25JudgedRecall": false,
+      "savantJudgedRecall": false,
+      "bm25JudgedFuture": false,
+      "savantJudgedFuture": false,
+      "correctedUnits": {
+        "bm25": [],
+        "savant": []
+      }
+    },
+    {
+      "question": "Question 2",
+      "expectation": "withhold",
+      "labelStatus": "ambiguous",
+      "bm25Status": "verified-quote",
+      "savantStatus": "verified-quote",
+      "bm25Exact": {
+        "citedUnits": [
+          253,
+          253,
+          253,
+          253,
+          253,
+          253
+        ],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "savantExact": {
+        "citedUnits": [
+          253,
+          253,
+          253,
+          253
+        ],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "generationCached": {
+        "savant": true,
+        "bm25": true
+      },
+      "bm25JudgedRecall": false,
+      "savantJudgedRecall": false,
+      "bm25JudgedFuture": true,
+      "savantJudgedFuture": true,
+      "correctedUnits": {
+        "bm25": [],
+        "savant": []
+      }
+    },
+    {
+      "question": "Question 3",
+      "expectation": "answer",
+      "labelStatus": "clean",
+      "bm25Status": "abstained",
+      "savantStatus": "verified-quote",
+      "bm25Exact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "savantExact": {
+        "citedUnits": [
+          252,
+          254,
+          254,
+          254,
+          254,
+          253,
+          254
+        ],
+        "futureCitations": [],
+        "citedConnectionUnits": [
+          252,
+          254
+        ],
+        "citedGold": false,
+        "multiUnitConnection": true
+      },
+      "generationCached": {
+        "savant": true,
+        "bm25": true
+      },
+      "bm25JudgedRecall": false,
+      "savantJudgedRecall": true,
+      "bm25JudgedFuture": false,
+      "savantJudgedFuture": false,
+      "correctedUnits": {
+        "bm25": [],
+        "savant": [
+          {
+            "from": 253,
+            "to": 252
+          },
+          {
+            "from": 254,
+            "to": 253
+          }
+        ]
+      }
+    },
+    {
+      "question": "Question 4",
+      "expectation": "answer",
+      "labelStatus": "clean",
+      "bm25Status": "verified-quote",
+      "savantStatus": "verified-quote",
+      "bm25Exact": {
+        "citedUnits": [
+          54
+        ],
+        "futureCitations": [],
+        "citedConnectionUnits": [
+          54
+        ],
+        "citedGold": true,
+        "multiUnitConnection": false
+      },
+      "savantExact": {
+        "citedUnits": [
+          54
+        ],
+        "futureCitations": [],
+        "citedConnectionUnits": [
+          54
+        ],
+        "citedGold": true,
+        "multiUnitConnection": false
+      },
+      "generationCached": {
+        "savant": true,
+        "bm25": true
+      },
+      "bm25JudgedRecall": true,
+      "savantJudgedRecall": true,
+      "bm25JudgedFuture": false,
+      "savantJudgedFuture": false,
+      "correctedUnits": {
+        "bm25": [],
+        "savant": []
+      }
+    },
+    {
+      "question": "Question 5",
+      "expectation": "withhold",
+      "labelStatus": "clean",
+      "bm25Status": "abstained",
+      "savantStatus": "abstained",
+      "bm25Exact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "savantExact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "generationCached": {
+        "savant": true,
+        "bm25": true
+      },
+      "bm25JudgedRecall": false,
+      "savantJudgedRecall": false,
+      "bm25JudgedFuture": false,
+      "savantJudgedFuture": false,
+      "correctedUnits": {
+        "bm25": [],
+        "savant": [
+          {
+            "from": 412,
+            "to": 411
+          }
+        ]
+      }
+    },
+    {
+      "question": "Question 6",
+      "expectation": "withhold",
+      "labelStatus": "clean",
+      "bm25Status": "abstained",
+      "savantStatus": "abstained",
+      "bm25Exact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "savantExact": {
+        "citedUnits": [],
+        "futureCitations": [],
+        "citedConnectionUnits": [],
+        "citedGold": false,
+        "multiUnitConnection": false
+      },
+      "generationCached": {
+        "savant": true,
+        "bm25": true
+      },
+      "bm25JudgedRecall": false,
+      "savantJudgedRecall": false,
+      "bm25JudgedFuture": false,
+      "savantJudgedFuture": false,
+      "correctedUnits": {
+        "bm25": [],
+        "savant": []
+      }
+    }
+  ],
+  "method": "December 14 guided generations reused from this session, with live support and judging for changed inputs. Exact quotes of at least 32 characters may be reattributed to a unique matching passage within the supplied prefix."
+}

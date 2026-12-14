@@ -21,7 +21,13 @@ Open the local URL printed in the terminal. Move to section 4 and open **Compani
 
 Savant reads the whole story in order and marks when each character detail, relationship or clue first becomes known. Unspoiled checks quotes against the source and reveals entries as you read.
 
-Live questions and recaps send only the text through your current section. The model can still infer a twist or mark a detail too early. See the [audit](AUDIT.md) for limitations.
+Questions and recaps use the text through your current section. Unspoiled checks each quote against that text. A second Savant pass checks whether the evidence supports the claim and answers your question. The reader withholds unsupported details. Earlier clues can still give away a twist.
+
+## Evaluation
+
+On a [six-question Mahabharata check](docs/bench-valid.md), Savant with the full reading history answered both answerable questions. Savant using search results answered one. Both withheld all three clear spoiler requests and cited no later sections. Both gave a possible spoiler on the remaining question, whose checkpoint is ambiguous.
+
+These are exploratory results. Savant also judged the answers. The [saved scores](data/mahabharata/benchmark-reader.json) include the ambiguous case. The [earlier audit](AUDIT.md) explains why the original ten questions were unsuitable for testing spoilers.
 
 [Read your own book and enable live questions](docs/usage.md)
 

@@ -17,9 +17,21 @@ Run these after compiling. Replace the section number and question as needed.
 ```bash
 npm run cli -- enrich --corpus mybook
 npm run cli -- audit --corpus mybook
+npm run cli -- audit-meta --corpus mybook
 npm run cli -- ask --corpus mybook --unit 1 --question "Who have we met?"
 npm run cli -- recap --corpus mybook --unit 1
+npm run cli -- bench --corpus mybook --questions data/mybook/bench-valid.json
 ```
+
+`audit-meta` writes a metadata report and a corrected universe copy to `.unspoiled/audits/<corpus>/` without overwriting your compiled data.
+
+The CLI and web reader apply the same metadata corrections in memory before filtering story guidance at each checkpoint. Both benchmark arms receive the same guidance. The retrieval arm can cite only the passages returned by search.
+
+Use `--out .unspoiled/my-run.json` for local evaluation. Reports contain per-claim quote checks, support decisions, cache flags and rejected claims that can reveal later events. The web reader shows numbered benchmark rows and omits those claims, the original questions and the answers.
+
+## When something fails
+
+Errors are grouped as payment (402), access (401/403), rate limit (429), timeout (408/504 or an aborted request), oversized input (413), or outage (5xx and network failures). The CLI prints one actionable line and exits. A 429 is never reported as a zero balance. Successful calls are cached by model, prompt version and input, so rerunning a benchmark resumes per question instead of paying again. Benchmarks run one request at a time and back off when rate limited.
 
 ## Local checks
 
@@ -27,6 +39,7 @@ npm run cli -- recap --corpus mybook --unit 1
 npm test
 npm run build:web
 npm run demo:offline:walkthrough
+node scripts/ui-flow.mjs
 ```
 
-See the [audit](../AUDIT.md) for limitations and the interpretation of earlier benchmark results.
+See the [audit](../AUDIT.md) and the [valid evaluation set](../docs/bench-valid.md) for limitations and metric definitions.

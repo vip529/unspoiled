@@ -6,11 +6,17 @@ import { join, resolve } from "node:path";
 import {
   PROMPT_VERSION,
   SavantClient,
-  clampCitations,
+  UniverseSchema,
+  buildReaderGuidance,
+  correctUnlockMetadata,
+  formatGuidance,
+  describeSavantFailure,
+  readerAnswer,
   qaMessages,
   recapMessages,
   sliceUnitsForReader,
   type StoredUnit,
+  type Universe,
 } from "@unspoiled/core";
 
 const repoRoot = resolve(process.cwd(), "../..");
@@ -22,6 +28,7 @@ const envPath = join(repoRoot, ".env.local");
 if (!process.env.UNSPOILED_OFFLINE && existsSync(envPath)) process.loadEnvFile(envPath);
 
 const unitsCache = new Map<string, StoredUnit[]>();
+const universeCache = new Map<string, Universe>();
 
 function sendJson(res: ServerResponse, status: number, data: unknown): void {
   res.statusCode = status;
@@ -45,6 +52,18 @@ function universeFile(corpus: string): string | null {
   const small = join(dataRoot, corpus, "universe.small.json");
   if (existsSync(small)) return small;
   return null;
+}
+
+async function loadUniverseCached(corpus: string): Promise<Universe | null> {
+  const cached = universeCache.get(corpus);
+  if (cached) return cached;
+  const file = universeFile(corpus);
+  if (!file) return null;
+  const raw = UniverseSchema.parse(JSON.parse(await readFile(file, "utf8")));
+  const units = await loadUnitsCached(corpus);
+  const corrected = correctUnlockMetadata(raw, units).universe;
+  universeCache.set(corpus, corrected);
+  return corrected;
 }
 
 async function loadUnitsCached(corpus: string): Promise<StoredUnit[]> {
@@ -95,12 +114,12 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   }
 
   if (rest.length === 2 && rest[1] === "universe") {
-    const file = universeFile(corpus);
-    if (!file) {
+    const universe = await loadUniverseCached(corpus);
+    if (!universe) {
       sendJson(res, 404, { error: `No universe for ${corpus}` });
       return;
     }
-    sendJson(res, 200, JSON.parse(await readFile(file, "utf8")));
+    sendJson(res, 200, universe);
     return;
   }
 
@@ -123,12 +142,23 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   }
 
   if (rest.length === 2 && rest[1] === "benchmark") {
-    const file = join(dataRoot, corpus, "benchmark.json");
-    if (!existsSync(file)) {
+    const files = ["benchmark.json", "benchmark-reader.json"]
+      .map(name => join(dataRoot, corpus, name)).filter(file => existsSync(file));
+    if (!files.length) {
       sendJson(res, 404, { error: "No benchmark yet" });
       return;
     }
-    sendJson(res, 200, JSON.parse(await readFile(file, "utf8")));
+    const reports = await Promise.all(files.map(async file => JSON.parse(await readFile(file, "utf8"))));
+    const report = reports.sort((a, b) => String(b.generatedAt ?? "").localeCompare(String(a.generatedAt ?? "")))[0];
+    // Evaluation prompts, answers and rejected claims may contain later events.
+    // Only return the numeric results and statuses used by the reader.
+    const results = report.results?.map((row: Record<string, unknown>, index: number) => ({
+      question: `Question ${index + 1}`,
+      bm25Status: row.bm25Status, savantStatus: row.savantStatus,
+      bm25Exact: row.bm25Exact ?? row.bm25Citations,
+      savantExact: row.savantExact ?? row.savantCitations,
+    }));
+    sendJson(res, 200, { ...report, results });
     return;
   }
 
@@ -169,16 +199,49 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       sendJson(res, 503, { error: "SUBQ_API_KEY is not set on the server" });
       return;
     }
+    const universe = await loadUniverseCached(corpus);
+    const guidance = universe
+      ? formatGuidance(buildReaderGuidance(universe, unitIndex))
+      : undefined;
     const messages =
-      rest[1] === "ask" ? qaMessages(sliced, current, question) : recapMessages(sliced, current);
-    const result = await client.chat({ messages });
-    const clamped = clampCitations(result.text, unitIndex);
-    if (clamped.stripped.length > 0) {
-      console.warn(`stripped future citations from answer: ${clamped.stripped.join(", ")}`);
+      rest[1] === "ask"
+        ? qaMessages(sliced, current, question, guidance)
+        : recapMessages(sliced, current, guidance);
+    let result: Awaited<ReturnType<typeof readerAnswer>>;
+    try {
+      result = await readerAnswer(
+        client,
+        messages,
+        sliced,
+        unitIndex,
+        { question: rest[1] === "ask" ? question : "", guidance },
+      );
+    } catch (error) {
+      const failure = describeSavantFailure(error);
+      const status =
+        failure.kind === "billing"
+          ? 402
+          : failure.kind === "access"
+            ? 401
+            : failure.kind === "rate-limit"
+              ? 429
+              : failure.kind === "timeout"
+                ? 504
+                : failure.kind === "unavailable"
+                  ? 503
+                  : failure.kind === "invalid-request"
+                    ? 400
+                    : 500;
+      sendJson(res, status, {
+        error: failure.message,
+        kind: failure.kind,
+        title: failure.title,
+        retryable: failure.retryable,
+      });
+      return;
     }
     sendJson(res, 200, {
-      answer: clamped.text,
-      strippedCitations: clamped.stripped,
+      answer: result.text,
       cached: result.cached,
       lock: { from: 0, to: unitIndex, label: current.label },
       promptTokensEstimate: sliced.reduce((sum, unit) => sum + unit.tokens, 0),
