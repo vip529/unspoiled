@@ -1502,3 +1502,140 @@ button {
     font-size: 13px;
   }
 }
+
+.ask-saved {
+  display: grid;
+  gap: 8px;
+}
+.ask-suggestion {
+  text-align: left;
+  width: 100%;
+  white-space: normal;
+}
+
+.book-picker {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 36%;
+}
+.book-picker select {
+  appearance: none;
+  max-width: 100%;
+  font: italic 18px Georgia, serif;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.4'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  padding: 6px 32px 6px 14px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.book-picker select:hover,
+.book-picker select:focus-visible {
+  border-color: var(--hairline);
+  background-color: var(--saffron-soft);
+}
+.add-book-backdrop {
+  justify-content: center;
+  align-items: center;
+}
+.add-book {
+  width: min(520px, calc(100% - 32px));
+  background: var(--page);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 26px 28px 28px;
+  display: grid;
+  gap: 10px;
+  animation: fadeIn 180ms ease;
+}
+.add-book h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 26px;
+  margin: 0;
+}
+.add-book-note {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.add-book-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.add-book-file {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px dashed var(--hairline);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.add-book-file input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.add-book-file:focus-within {
+  outline: 2px solid var(--teal);
+}
+.add-book-input {
+  font: inherit;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+}
+.add-book .primary-button {
+  margin-top: 12px;
+  justify-self: start;
+}
+.add-book-error {
+  margin: 4px 0 0;
+  color: #b4462c;
+}
+.add-book-progress {
+  display: grid;
+  gap: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.add-book-progress p {
+  margin: 0;
+}
+.add-book-progress code {
+  font-size: 12px;
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.add-book-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: book-pulse 1.2s ease-in-out infinite;
+}
+@keyframes book-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (max-width: 720px) {
+  .book-picker {
+    display: none;
+  }
+}

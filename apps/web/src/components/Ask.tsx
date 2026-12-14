@@ -37,6 +37,7 @@ export function Ask({
   onJump: (index: number) => void;
 }) {
   const [available, setAvailable] = useState<boolean | null>(null);
+  const [saved, setSaved] = useState<string[]>([]);
   const [question, setQuestion] = useState("");
   const [response, setResponse] = useState<AskResponse | null>(null);
   const [loading, setLoading] = useState<"ask" | "recap" | null>(null);
@@ -48,7 +49,9 @@ export function Ask({
     api
       .capabilities(corpus)
       .then((capabilities) => {
-        if (!cancelled) setAvailable(capabilities.ask);
+        if (cancelled) return;
+        setAvailable(capabilities.ask);
+        setSaved(capabilities.saved ?? []);
       })
       .catch(() => {
         if (!cancelled) setAvailable(false);
@@ -65,14 +68,14 @@ export function Ask({
     setLoading(null);
   }, [currentUnit, corpus]);
 
-  const run = async (mode: "ask" | "recap") => {
+  const run = async (mode: "ask" | "recap", asked: string = question) => {
     const requestId = requestRef.current + 1;
     requestRef.current = requestId;
     setLoading(mode);
     setError(null);
     try {
       const result =
-        mode === "ask" ? await api.ask(corpus, currentUnit, question) : await api.recap(corpus, currentUnit);
+        mode === "ask" ? await api.ask(corpus, currentUnit, asked) : await api.recap(corpus, currentUnit);
       if (requestId === requestRef.current) setResponse(result);
     } catch (caught) {
       if (requestId === requestRef.current) {
@@ -88,7 +91,24 @@ export function Ask({
       <p className="ask-intro">Ask about what you have read.</p>
       <div className="ask-checkpoint">At {sectionLabel(currentUnit)}</div>
 
-      {available === false ? (
+      {available === false && saved.length > 0 ? (
+        <div className="ask-saved">
+          <div className="ask-checkpoint">This offline copy has saved answers. Try one, then move ahead and ask again.</div>
+          {saved.map((entry) => (
+            <button
+              key={entry}
+              className="quiet-button ask-suggestion"
+              onClick={() => {
+                setQuestion(entry);
+                void run("ask", entry);
+              }}
+              disabled={loading !== null}
+            >
+              {entry}
+            </button>
+          ))}
+        </div>
+      ) : available === false ? (
         <div className="ask-unavailable">
           <strong>Ask is unavailable here.</strong>
           This copy runs offline without a model connection. Reading, People, Connections and
@@ -106,7 +126,7 @@ export function Ask({
             className="ask-field"
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
-            placeholder="Who is Karna, really?"
+            placeholder={corpus === "mahabharata" ? "Who is Karna, really?" : "How did Holmes know about Afghanistan?"}
             rows={3}
           />
           <div className="ask-actions">

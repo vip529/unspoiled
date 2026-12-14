@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Plugin } from "vite";
-import { readFile, readdir } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
@@ -29,6 +30,102 @@ if (!process.env.UNSPOILED_OFFLINE && existsSync(envPath)) process.loadEnvFile(e
 
 const unitsCache = new Map<string, StoredUnit[]>();
 const universeCache = new Map<string, Universe>();
+
+interface SavedAnswer {
+  unit: number;
+  label: string;
+  question: string;
+  answer: string;
+}
+
+async function loadSavedAnswers(corpus: string): Promise<SavedAnswer[]> {
+  const file = join(dataRoot, corpus, "saved-answers.json");
+  if (!existsSync(file)) return [];
+  return JSON.parse(await readFile(file, "utf8")) as SavedAnswer[];
+}
+
+interface BookJob {
+  status: "running" | "done" | "failed";
+  corpus: string;
+  log: string[];
+}
+
+const bookJobs = new Map<string, BookJob>();
+
+function runCli(args: string[], job: BookJob): Promise<boolean> {
+  return new Promise((done) => {
+    const child = spawn(process.execPath, ["--import", "tsx", "packages/cli/src/index.ts", ...args], {
+      cwd: repoRoot,
+      env: process.env,
+    });
+    const onData = (chunk: Buffer) => {
+      for (const line of chunk.toString("utf8").split("\n")) if (line.trim()) job.log.push(line.trim());
+      job.log = job.log.slice(-40);
+    };
+    child.stdout.on("data", onData);
+    child.stderr.on("data", onData);
+    child.on("close", (code) => done(code === 0));
+    child.on("error", () => done(false));
+  });
+}
+
+async function addBook(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (process.env.UNSPOILED_OFFLINE || !process.env.SUBQ_API_KEY) {
+    sendJson(res, 400, { error: "Set SUBQ_API_KEY in .env.local and run npm run dev to add a book." });
+    return;
+  }
+  if ([...bookJobs.values()].some((job) => job.status === "running")) {
+    sendJson(res, 409, { error: "Another book is still being read." });
+    return;
+  }
+  let body: { title?: unknown; text?: unknown };
+  try {
+    body = JSON.parse(await readBody(req)) as typeof body;
+  } catch {
+    sendJson(res, 400, { error: "Invalid request" });
+    return;
+  }
+  const title = typeof body.title === "string" ? body.title.trim().slice(0, 120) : "";
+  const text = typeof body.text === "string" ? body.text : "";
+  if (!title || text.trim().length < 2000) {
+    sendJson(res, 400, { error: "Give the book a title and at least a few pages of plain text." });
+    return;
+  }
+  const corpus = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "book";
+  if (existsSync(join(dataRoot, corpus, "universe.json"))) {
+    sendJson(res, 409, { error: `${title} is already in your library.` });
+    return;
+  }
+  const inputDir = join(repoRoot, "corpora", corpus);
+  await mkdir(inputDir, { recursive: true });
+  await writeFile(join(inputDir, "01-book.txt"), text);
+  const id = `book-${Date.now().toString(36)}`;
+  const job: BookJob = { status: "running", corpus, log: ["Splitting the book into sections"] };
+  bookJobs.set(id, job);
+  void (async () => {
+    const dataDir = join(dataRoot, corpus);
+    const ingested = await runCli(["ingest", "--corpus", corpus, "--title", title, "--input", inputDir, "--out", dataDir], job);
+    if (!ingested) {
+      job.status = "failed";
+      return;
+    }
+    job.log.push("Savant is reading the whole book");
+    const compiled = await runCli(["compile", "--corpus", corpus, "--data", dataDir], job);
+    job.status = compiled && existsSync(join(dataDir, "universe.json")) ? "done" : "failed";
+  })();
+  sendJson(res, 202, { id, corpus });
+}
+
+async function corpusTitle(corpus: string): Promise<string> {
+  const file = universeFile(corpus);
+  if (!file) return corpus;
+  try {
+    const parsed = JSON.parse(await readFile(file, "utf8")) as { meta?: { title?: string } };
+    return (parsed.meta?.title ?? corpus).replace(" (opening excerpt)", "");
+  } catch {
+    return corpus;
+  }
+}
 
 function sendJson(res: ServerResponse, status: number, data: unknown): void {
   res.statusCode = status;
@@ -95,10 +192,31 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
 
   if (rest.length === 1 && rest[0] === "corpora") {
     const entries = await readdir(dataRoot, { withFileTypes: true });
-    const corpora = entries
-      .filter((entry) => entry.isDirectory() && universeFile(entry.name))
-      .map((entry) => ({ id: entry.name }));
-    sendJson(res, 200, corpora);
+    const ready = entries.filter(
+      (entry) =>
+        entry.isDirectory() && universeFile(entry.name) && existsSync(join(dataRoot, entry.name, "units.jsonl")),
+    );
+    const corpora = await Promise.all(ready.map(async (entry) => ({ id: entry.name, title: await corpusTitle(entry.name) })));
+    sendJson(res, 200, {
+      corpora,
+      canAdd: Boolean(process.env.SUBQ_API_KEY) && !process.env.UNSPOILED_OFFLINE,
+    });
+    return;
+  }
+
+  if (rest.length === 1 && rest[0] === "books" && req.method === "POST") {
+    await addBook(req, res);
+    return;
+  }
+
+  if (rest.length === 2 && rest[0] === "books") {
+    const job = bookJobs.get(rest[1] ?? "");
+    if (!job) {
+      sendJson(res, 404, { error: "Unknown job" });
+      return;
+    }
+    if (job.status === "done") universeCache.delete(job.corpus);
+    sendJson(res, 200, job);
     return;
   }
 
@@ -109,7 +227,11 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   }
 
   if (rest.length === 2 && rest[1] === "capabilities") {
-    sendJson(res, 200, { ask: Boolean(process.env.SUBQ_API_KEY) });
+    const saved = await loadSavedAnswers(corpus);
+    sendJson(res, 200, {
+      ask: Boolean(process.env.SUBQ_API_KEY),
+      saved: [...new Set(saved.map((entry) => entry.question))],
+    });
     return;
   }
 
@@ -187,6 +309,24 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const question = (body.question ?? "").trim();
     if (rest[1] === "ask" && question.length === 0) {
       sendJson(res, 400, { error: "Empty question" });
+      return;
+    }
+    if (!process.env.SUBQ_API_KEY && rest[1] === "ask") {
+      const match = (await loadSavedAnswers(corpus))
+        .filter((entry) => entry.question === question && entry.unit <= unitIndex)
+        .sort((a, b) => b.unit - a.unit)[0];
+      if (match) {
+        sendJson(res, 200, {
+          answer: match.answer,
+          cached: true,
+          lock: { from: 0, to: match.unit, label: match.label },
+          promptTokensEstimate: sliced.slice(0, match.unit + 1).reduce((sum, unit) => sum + unit.tokens, 0),
+        });
+        return;
+      }
+      sendJson(res, 409, {
+        error: "This offline copy has no saved answer at this point. Read further and try again.",
+      });
       return;
     }
     let client: SavantClient;
